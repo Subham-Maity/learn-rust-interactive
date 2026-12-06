@@ -1,0 +1,60 @@
+Rust Mastery Source-Available License
+Copyright (c) 2026 Subham Maity. All rights reserved.
+
+1. Definitions
+   "Work" means all source code, curriculum lessons, interactive challenges,
+   project specifications, graphics, icons, screenshots, text, and associated
+   documentation made available in this repository.
+   "Licensor" means Subham Maity (https://github.com/Subham-Maity).
+
+2. Permitted Personal Use
+   Subject to full compliance with all terms of this License, Licensor grants
+   you a free, non-exclusive, non-transferable, revocable license to view,
+   clone, build, and execute the Work locally on your personal device strictly
+   for your own private, non-commercial study and individual Rust learning.
+
+3. Prohibited Uses (No Competing Courses, Commercial Use, or Redistribution)
+   Without a prior written license signed by the Licensor, you may NOT,
+   directly or indirectly:
+
+   a. Course, Video, & Teaching Restrictions: Use, copy, adapt, translate,
+      record, screen-capture, teach, or incorporate any portion of the Work
+      (including its source code, curriculum sequence, exercises, Compiler
+      Fights, Predict It or Build It challenges, or prose) to create, record,
+      market, or deliver any course, video tutorial, livestream, bootcamp,
+      cohort, workshop, book, or educational program — whether free or paid —
+      on YouTube, Udemy, Coursera, Skillshare, Twitch, Substack, personal
+      websites, institutional portals, or any other platform.
+
+   b. Public Rehosting & Redistribution: Rehost, mirror, fork for public
+      re-deployment, white-label, resell, sublicense, rent, or redistribute the
+      Work (in original or modified form) as a website, application, SaaS
+      product, or downloadable package.
+
+   c. Commercial Exploitation & AI Training: Use the Work for any commercial
+      purpose, commercial training, or revenue-generating service, or scrape,
+      ingest, or use the Work to train, fine-tune, or build AI/ML models,
+      datasets, or automated tutoring products.
+
+   d. Notice Preservation: Remove, obscure, or alter any copyright notice,
+      branding, attribution, or copy of this License from the Work.
+
+4. Obtaining a Teaching or Commercial License
+   Creators, instructors, institutions, and organizations wishing to use any
+   part of the Work for courses, videos, public teaching, deployments, or
+   commercial purposes must obtain explicit written authorization from the
+   Licensor in advance via https://github.com/Subham-Maity.
+
+5. Termination
+   This License and all rights granted hereunder terminate automatically upon
+   any breach of Section 3. Upon termination, you must immediately cease all
+   use and destroy all local copies of the Work. All rights not expressly
+   granted herein remain strictly reserved by the Licensor.
+
+6. Disclaimer of Warranty & Limitation of Liability
+   THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL
+   THE LICENSOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER
+   IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+   CONNECTION WITH THE WORK OR THE USE OR OTHER DEALINGS IN THE WORK.
