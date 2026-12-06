@@ -53,37 +53,7 @@ Use `rustc` only for quick single-file checks. Use `cargo` (`cargo new`, `cargo 
 />
 
 <Checkpoint>
-  <Q
-    id="cp-1"
-    prompt="Why does `rustc hello.rs` generate a `.pdb` file alongside `.exe` on Windows?"
-    options={[
-      "It stores debug symbols (line numbers and function names) separately for debuggers and stack traces",
-      "It is a required runtime library needed to execute the `.exe`",
-      "It contains the Rust standard library bytecode"
-    ]}
-    answer={0}
-    explain="A Program Database (.pdb) file holds debug symbols for MSVC so debuggers and panic backtraces can map addresses to source lines without bloating the .exe."
-  />
-  <Q
-    id="cp-2"
-    prompt="When should you use `rustc` directly instead of `cargo`?"
-    options={[
-      "For quick single-file verification or tiny standalone experiments",
-      "For managing dependencies in Cargo.toml",
-      "For building multi-file applications like taskctl"
-    ]}
-    answer={0}
-    explain="rustc compiles a single .rs file directly; cargo is Rust's project manager and build system for multi-file projects and dependencies."
-  />
-  <Q
-    id="cp-3"
-    prompt="Which command creates a new Cargo project directory with `Cargo.toml` and `src/main.rs`?"
-    options={[
-      "cargo new taskctl",
-      "rustc new taskctl",
-      "cargo run taskctl"
-    ]}
-    answer={0}
-    explain="cargo new <name> scaffolds a new Cargo package with Cargo.toml and src/main.rs."
-  />
+  <Q id="cp-1">Why does `rustc hello.rs` generate a `.pdb` file alongside `.exe` on Windows?</Q>
+  <Q id="cp-2">When should you use `rustc` directly instead of `cargo`?</Q>
+  <Q id="cp-3">Which command creates a new Cargo project directory with `Cargo.toml` and `src/main.rs`?</Q>
 </Checkpoint>
