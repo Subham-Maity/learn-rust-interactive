@@ -314,6 +314,16 @@ function buildPhaseZero(): PhaseMeta {
         status: isMdxPublished(path.join(dir, `0.2-${t2Slug}.mdx`)) ? 'live' : 'planned',
         checkpointCount: 3,
       },
+      {
+        id: '0.3',
+        phase: 0,
+        order: 3,
+        slug: 'first-binary-rustc-vs-cargo',
+        title: 'Your First Binary: rustc, .exe/.pdb, and Cargo',
+        xp: 10,
+        status: isMdxPublished(path.join(dir, '0.3-first-binary-rustc-vs-cargo.mdx')) ? 'live' : 'planned',
+        checkpointCount: 3,
+      },
     ],
     boss: {
       title: 'Local Toolchain & First Native Binary',

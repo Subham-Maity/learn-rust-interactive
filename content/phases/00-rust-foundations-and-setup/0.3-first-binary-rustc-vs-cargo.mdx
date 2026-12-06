@@ -1,0 +1,89 @@
+---
+id: "0.3"
+phase: 0
+order: 3
+title: "Your First Binary: rustc, .exe/.pdb, and Cargo"
+summary: "Compile and run hello.rs with rustc, understand why .exe and .pdb files are generated, and see how rustc differs from cargo."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- **Step 1 - Verify Rust works with `rustc`:** Create a file named `hello.rs` containing:
+  ```rust
+  fn main() {
+      println!("Hello, Rust!");
+  }
+  ```
+  Compile it directly with `rustc hello.rs`, then run it:
+  - **Windows (PowerShell/CMD):** `.\hello.exe`
+  - **macOS / Linux:** `./hello`
+  You should see `Hello, Rust!` printed with exit code `0`.
+
+- **What `rustc hello.rs` generates under the hood:**
+  - **`hello.exe` (Windows) or `hello` (macOS/Linux):** A standalone native machine-code executable. `rustc` compiles your Rust code to LLVM IR, optimizes it, and invokes your OS linker (MSVC `link.exe` on Windows, `ld` on Linux/macOS) to produce a binary that runs directly on your CPU without a VM or runtime.
+  - **`hello.pdb` (Windows MSVC only):** A **Program Database** file. It stores debug symbols (function names, source file paths, and line numbers) separately from `hello.exe` so debuggers (`CodeLLDB`, WinDbg) and panic backtraces can map machine addresses back to your Rust source lines without bloating the `.exe`.
+
+- **Step 2 - `rustc` vs `cargo` (what happens next):**
+  - **`rustc`** compiles a **single `.rs` file** directly. It is ideal for verifying your toolchain works, but impractical for real projects with multiple files, dependencies, or tests.
+  - **`cargo`** is Rust's **project manager and build system**. Starting in **Phase 1**, you will build `taskctl` using Cargo:
+    - `cargo new taskctl` creates `taskctl/Cargo.toml` and `taskctl/src/main.rs`
+    - `cargo build` compiles a debug binary into `target/debug/`
+    - `cargo run` compiles and runs your project in one step
+    - `cargo build --release` compiles an optimized binary into `target/release/`
+</Learn>
+
+<Why>
+Understanding what `rustc` outputs on your OS demystifies native compilation: `.exe` is your runnable machine code, `.pdb` is Windows debug symbol metadata, and `cargo` automates this entire pipeline as soon as your project grows beyond one file.
+</Why>
+
+<DropHabit ts="Trying to compile multi-file projects or external crates by invoking rustc manually.">
+Use `rustc` only for quick single-file checks. Use `cargo` (`cargo new`, `cargo run`, `cargo build`) for every real Rust project.
+</DropHabit>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "rustc hello.rs", expect: "Creates hello.exe + hello.pdb on Windows (or hello on macOS/Linux)" },
+    { cmd: ".\\hello.exe", expect: "Prints Hello, Rust! (use ./hello on macOS/Linux)" }
+  ]}
+  winCondition="hello.rs compiles with rustc and prints Hello, Rust! with exit code 0."
+/>
+
+<Checkpoint>
+  <Q
+    id="cp-1"
+    prompt="Why does `rustc hello.rs` generate a `.pdb` file alongside `.exe` on Windows?"
+    options={[
+      "It stores debug symbols (line numbers and function names) separately for debuggers and stack traces",
+      "It is a required runtime library needed to execute the `.exe`",
+      "It contains the Rust standard library bytecode"
+    ]}
+    answer={0}
+    explain="A Program Database (.pdb) file holds debug symbols for MSVC so debuggers and panic backtraces can map addresses to source lines without bloating the .exe."
+  />
+  <Q
+    id="cp-2"
+    prompt="When should you use `rustc` directly instead of `cargo`?"
+    options={[
+      "For quick single-file verification or tiny standalone experiments",
+      "For managing dependencies in Cargo.toml",
+      "For building multi-file applications like taskctl"
+    ]}
+    answer={0}
+    explain="rustc compiles a single .rs file directly; cargo is Rust's project manager and build system for multi-file projects and dependencies."
+  />
+  <Q
+    id="cp-3"
+    prompt="Which command creates a new Cargo project directory with `Cargo.toml` and `src/main.rs`?"
+    options={[
+      "cargo new taskctl",
+      "rustc new taskctl",
+      "cargo run taskctl"
+    ]}
+    answer={0}
+    explain="cargo new <name> scaffolds a new Cargo package with Cargo.toml and src/main.rs."
+  />
+</Checkpoint>

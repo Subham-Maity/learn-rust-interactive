@@ -34,6 +34,16 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "xp": 10,
         "status": "live",
         "checkpointCount": 3
+      },
+      {
+        "id": "0.3",
+        "phase": 0,
+        "order": 3,
+        "slug": "first-binary-rustc-vs-cargo",
+        "title": "Your First Binary: rustc, .exe/.pdb, and Cargo",
+        "xp": 10,
+        "status": "live",
+        "checkpointCount": 3
       }
     ],
     "boss": {
