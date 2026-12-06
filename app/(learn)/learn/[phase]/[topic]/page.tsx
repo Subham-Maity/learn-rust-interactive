@@ -163,6 +163,7 @@ export default async function TopicPage({
               source={loaded.content}
               components={mdxComponents}
               options={{
+                blockJS: false,
                 mdxOptions: {
                   remarkPlugins: [remarkGfm, remarkGameCode as never],
                 },

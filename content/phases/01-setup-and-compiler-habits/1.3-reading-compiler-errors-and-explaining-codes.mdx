@@ -72,7 +72,7 @@ fn main() {
   type="code"
   goalStdout="port=8080"
   require={["u16"]}
-  hint="Change the string literal \"8080\" to the integer 8080 so it matches u16."
+  hint='Change the string literal "8080" to the integer 8080 so it matches u16.'
   starterCode={'fn main() {\n    let port: u16 = "8080";\n    println!("port={}", port);\n}'}
   solution={'fn main() {\n    let port: u16 = 8080;\n    println!("port={}", port);\n}'}
 >Trigger and fix this `E0308` type-mismatch error so `port` is a `u16` and prints `port=8080`:</Q>

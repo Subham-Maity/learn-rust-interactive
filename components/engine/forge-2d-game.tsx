@@ -33,8 +33,8 @@ export interface Forge2DGameProps {
   title?: string;
   mode?: 'pipeline' | 'memory' | 'streams';
   subtitle?: string;
-  nodes: readonly Forge2DNode[];
-  waves: readonly Forge2DWave[];
+  nodes?: readonly Forge2DNode[];
+  waves?: readonly Forge2DWave[];
 }
 
 interface Point {
@@ -69,8 +69,8 @@ export function Forge2DGame({
   title = '2D Forge Arena',
   mode = 'pipeline',
   subtitle = 'Click the matching 2D station to route each packet safely to the forge anvil.',
-  nodes,
-  waves,
+  nodes = [],
+  waves = [],
 }: Forge2DGameProps) {
   const reduce = useReducedMotion();
   const { topicId, requirements } = useTopicContext();
