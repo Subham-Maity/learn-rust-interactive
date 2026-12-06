@@ -1,0 +1,51 @@
+---
+id: "1.5"
+phase: 1
+order: 5
+title: "Automatic Formatting with `cargo fmt`"
+summary: "Format Rust code consistently with cargo fmt and enforce style checks in CI using cargo fmt --check."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- `cargo fmt` reformats Rust files to match official style rules (4-space indents, brace layout, line wrapping).
+- `cargo fmt --check` checks formatting without editing files and exits non-zero if anything differs.
+- Consistent formatting ends style arguments and highlights unclosed blocks right away.
+</Learn>
+
+<Why>
+One built-in formatter makes every Rust repository readable without team Prettier configs.
+</Why>
+
+<DropHabit ts="Hand-tuning ESLint or Prettier configs across projects.">
+Run `cargo fmt` after edits and `cargo fmt --check` in CI - zero config files required.
+</DropHabit>
+
+<PredictIt
+  id="predict-it-a"
+  expectStdout="1 2"
+>
+```rust
+fn main(){
+let x=1;let y=2;
+println!("{} {}",x,y);}
+```
+</PredictIt>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo fmt --check", expect: "Exits non-zero when scrambled, then exits 0 after formatting" },
+    { cmd: "cargo fmt", expect: "Reformats src/main.rs in place" }
+  ]}
+  winCondition="cargo fmt --check exits 0 with no diff output."
+/>
+
+<Checkpoint>
+<Q id="q-1">Which command checks formatting in CI without rewriting files?</Q>
+<Q id="q-2">Does `cargo fmt` change program behavior or only layout?</Q>
+</Checkpoint>
+

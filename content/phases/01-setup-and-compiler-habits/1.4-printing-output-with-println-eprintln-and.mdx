@@ -1,0 +1,58 @@
+---
+id: "1.4"
+phase: 1
+order: 4
+title: "Printing Output with `println!`, `eprintln!`, and `{:?}`"
+summary: "Separate stdout from stderr using println! and eprintln!, and inspect values with Display and Debug."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- The `!` on `println!` marks a macro (compile-time code generator), not an ordinary function.
+- `{}` uses `Display` for readable text, `{:?}` uses `Debug` for developer inspection, and `{:#?}` indents across lines.
+- `eprintln!` writes diagnostics to standard error (`stderr`, separate diagnostic stream).
+- Keeping logs on `stderr` leaves standard output (`stdout`, primary program stream) clean for piped output.
+- Compiler checks reject mismatched placeholder and argument counts before the binary runs.
+</Learn>
+
+<Why>
+Separating user output from diagnostic errors stops corrupted stdout streams and format bugs.
+</Why>
+
+<DropHabit ts="Passing arbitrary values to console.log without separating data output from error logs.">
+Use `println!` for program data on `stdout` and `eprintln!` for diagnostics on `stderr`, with `{:?}` for debug inspection.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="format argument"
+  goalStdout='Task 1: "Boot"'
+  require={["id", "\"Boot\""]}
+  goal='Print Task 1: "Boot" without removing "Task" text.'
+  rule='Pass id for {} and "Boot" for {:?}.'
+>
+```rust
+fn main() {
+    let id = 1;
+    println!("Task {}: {:?}");
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet > out.txt", expect: "out.txt captures banner and tuple while DBG: mode=boot prints to terminal" }
+  ]}
+  winCondition="Redirecting stdout to a file captures only the banner and tuple while DBG: mode=boot still prints to the terminal."
+/>
+
+<Checkpoint>
+<Q id="q-1">What does the `!` at the end of `println!` mean?</Q>
+<Q id="q-2">When should you use `eprintln!` instead of `println!`?</Q>
+<Q id="q-3">How do `{}` and `{:?}` differ?</Q>
+</Checkpoint>
+

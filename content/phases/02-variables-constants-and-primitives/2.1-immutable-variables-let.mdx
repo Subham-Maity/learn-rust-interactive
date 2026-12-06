@@ -1,0 +1,54 @@
+---
+id: "2.1"
+phase: 2
+order: 1
+title: "Immutable Variables (`let`)"
+summary: "Immutable Variables (`let`) - Default immutability prevents accidental state changes across long functions."
+published: false
+---
+
+<Learn>
+- `let x = 5;` binds a name to a value that cannot be reassigned by default.
+- Primitive variables live on the stack (fast fixed-size function memory) unless stored on the heap.
+- Type inference (compiler deducing types automatically from surrounding code) saves typing without losing strict safety.
+- Unused bindings trigger warnings unless you start the name with `_`, like `_unused`.
+</Learn>
+
+<Why>
+Default immutability prevents accidental state changes across long functions.
+</Why>
+
+<DropHabit>
+Stop assuming `const` freezes inner object fields or defaulting to `let` expecting reassignment later.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0384"
+  goal="print `3` then `4`."
+  rule="keep bindings immutable by introducing a new variable name or computing directly."
+>
+```rust
+fn main() {
+    let retries = 3;
+    println!("{}", retries);
+    retries = 4;
+    println!("{}", retries);
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo clippy -- -D warnings` and `cargo run` exit `0` printing one line with zero warnings." }
+  ]}
+  winCondition="`cargo clippy -- -D warnings` and `cargo run` exit `0` printing one line with zero warnings."
+/>
+
+<Checkpoint>
+<Q id="q-1">What does `let x = 10;` disallow by default?</Q>
+<Q id="q-2">How do you silence a warning on an intentionally unused binding?</Q>
+<Q id="q-3">Why is immutability the default rather than opt-in?</Q>
+</Checkpoint>

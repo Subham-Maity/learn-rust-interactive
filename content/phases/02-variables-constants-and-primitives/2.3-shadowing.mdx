@@ -1,0 +1,54 @@
+---
+id: "2.3"
+phase: 2
+order: 3
+title: "Shadowing"
+summary: "Shadowing - Shadowing lets you refine values under one clear name while keeping the final binding immutable."
+published: false
+---
+
+<Learn>
+- Re-declaring `let x = expr;` in the same scope (block enclosed by `{}`) creates a brand-new variable hiding the old one.
+- Unlike `mut`, shadowing can change the variable's type (such as turning `"42"` into `42`).
+- Inner block scopes `{ let x = x + 1; }` shadow `x` only until the closing `}`.
+- Once shadowed in the same scope, the previous binding can never be read again.
+</Learn>
+
+<Why>
+Shadowing lets you refine values under one clear name while keeping the final binding immutable.
+</Why>
+
+<DropHabit>
+Stop inventing `rawInput`, `parsedInput`, `cleanInput` variable chains or reusing one mutable variable across types.
+</DropHabit>
+
+<PredictIt
+  id="predict-it-a"
+  expectNote="Predict It: Write down the exact two lines printed by this program before running `cargo run`."
+>
+```rust
+fn main() {
+    let level = 1;
+    {
+        let level = level + 4;
+        println!("inner: {}", level);
+    }
+    let level = level * 10;
+    println!("outer: {}", level);
+}
+```
+</PredictIt>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0`, prints `inner=6` then `final=4`, and uses zero `mut` keywords." }
+  ]}
+  winCondition="`cargo run` exits `0`, prints `inner=6` then `final=4`, and uses zero `mut` keywords."
+/>
+
+<Checkpoint>
+<Q id="q-1">How does shadowing differ from `let mut` regarding types and blocks?</Q>
+<Q id="q-2">What value does an outer binding hold once an inner `{ let x = 9; }` block ends?</Q>
+</Checkpoint>

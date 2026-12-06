@@ -1,0 +1,52 @@
+---
+id: "2.2"
+phase: 2
+order: 2
+title: "Mutability (`mut`)"
+summary: "Mutability (`mut`) - Explicit `mut` lets reviewers spot every mutation site in a function at a glance."
+published: false
+---
+
+<Learn>
+- Writing `let mut count = 0;` lets a binding be reassigned or edited in place.
+- Even with `mut`, a variable can never change its static type after declaration.
+- Mark bindings `mut` only when mutation is needed, signaling mutable state clearly to readers.
+</Learn>
+
+<Why>
+Explicit `mut` lets reviewers spot every mutation site in a function at a glance.
+</Why>
+
+<DropHabit>
+Stop making every variable mutable when an expression or immutable binding works.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0384"
+  goal="compute `5 + 10`."
+  rule="put `mut` only on `total`, not `step`."
+>
+```rust
+fn main() {
+    let total = 5;
+    let step = 10;
+    total = total + step;
+    println!("Total: {}", total);
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0`, prints `0`, `2`, `7`, `6` on separate lines, and compiles with zero `unused_mut` warnings." }
+  ]}
+  winCondition="`cargo run` exits `0`, prints `0`, `2`, `7`, `6` on separate lines, and compiles with zero `unused_mut` warnings."
+/>
+
+<Checkpoint>
+<Q id="q-1">Can `let mut x = 5;` later be assigned `"hello"`? Why or why not?</Q>
+<Q id="q-2">What warning appears if you mark a binding `mut` without mutating it?</Q>
+</Checkpoint>

@@ -1,0 +1,51 @@
+---
+id: "2.8"
+phase: 2
+order: 8
+title: "Primitive Casting (`as`)"
+summary: "Primitive Casting (`as`) - Explicit `as` markers highlight every site where rounding or bit truncation can occur."
+published: false
+---
+
+<Learn>
+- `value as TargetType` explicitly casts between primitive numbers (such as `count as f64`).
+- Narrowing an integer (`300u16 as u8`) silently truncates high bits (`44`).
+- Casting a float to an integer (`3.9_f64 as i32`) saturates and drops the decimal fraction (`3`).
+- `as` works only for primitive casts, not arbitrary custom types.
+</Learn>
+
+<Why>
+Explicit `as` markers highlight every site where rounding or bit truncation can occur.
+</Why>
+
+<DropHabit>
+Stop relying on implicit numeric coercion or TypeScript's zero-runtime `as` assertions.
+</DropHabit>
+
+<PredictIt
+  id="predict-it-a"
+  expectNote="Predict It: Write down the exact two numbers printed before running `cargo run`."
+>
+```rust
+fn main() {
+    let big: u16 = 260;
+    let small: u8 = big as u8;
+    let pi_int: i32 = 3.99_f64 as i32;
+    println!("{} {}", small, pi_int);
+}
+```
+</PredictIt>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and prints `2h 15m (2.25 hours)`." }
+  ]}
+  winCondition="`cargo run` exits `0` and prints `2h 15m (2.25 hours)`."
+/>
+
+<Checkpoint>
+<Q id="q-1">How does `as` in Rust differ from `as` in TypeScript?</Q>
+<Q id="q-2">What numeric value does `300_i32 as u8` produce?</Q>
+</Checkpoint>

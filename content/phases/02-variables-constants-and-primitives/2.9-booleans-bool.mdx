@@ -1,0 +1,53 @@
+---
+id: "2.9"
+phase: 2
+order: 9
+title: "Booleans (`bool`)"
+summary: "Booleans (`bool`) - Strict booleans prevent `0`, empty strings, and `NaN` from slipping past `if` checks."
+published: false
+---
+
+<Learn>
+- `bool` takes 1 byte and holds only `true` or `false`.
+- Rust rejects truthy or falsy values: `if 1` or `if ""` fails to compile.
+- Logical operators are `!` (not), `&&` (short-circuit and), and `||` (short-circuit or).
+- You can cast `true as u8` (`1`), while casting `1 as bool` is forbidden.
+</Learn>
+
+<Why>
+Strict booleans prevent `0`, empty strings, and `NaN` from slipping past `if` checks.
+</Why>
+
+<DropHabit>
+Stop writing `if items.length` or `if flag` on non-boolean expressions.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0308"
+  goal="print `Work remaining` when `pending > 0`."
+  rule="keep `pending` as `u32`."
+>
+```rust
+fn main() {
+    let pending: u32 = 2;
+    if pending {
+        println!("Work remaining");
+    }
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and prints `true 1`." }
+  ]}
+  winCondition="`cargo run` exits `0` and prints `true 1`."
+/>
+
+<Checkpoint>
+<Q id="q-1">Why does `if 1 { }` fail to compile in Rust?</Q>
+<Q id="q-2">Can you write `1 as bool`? Why or why not?</Q>
+</Checkpoint>

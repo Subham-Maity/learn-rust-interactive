@@ -1,0 +1,53 @@
+---
+id: "2.10"
+phase: 2
+order: 10
+title: "Characters (`char`)"
+summary: "Characters (`char`) - Fixed 4-byte scalars avoid UTF-16 surrogate-pair bugs common in JavaScript strings."
+published: false
+---
+
+<Learn>
+- `char` uses single quotes (`'a'`, `'🦀'`) for one 4-byte Unicode scalar value (any valid Unicode code point).
+- Double quotes (`"a"`) create a string slice (`&str`), never a `char`.
+- Built-in `char` methods include `.is_alphabetic()`, `.is_ascii_digit()`, and `.to_ascii_uppercase()`.
+- Because every `char` is 4 bytes, `'a'` and `'🦀'` take identical stack memory.
+</Learn>
+
+<Why>
+Fixed 4-byte scalars avoid UTF-16 surrogate-pair bugs common in JavaScript strings.
+</Why>
+
+<DropHabit>
+Stop mixing single quotes with double quotes or treating UTF-16 code units as characters.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0308"
+  goal="keep both as true `char` values."
+  rule="keep `std::mem::size_of::<char>()`."
+>
+```rust
+fn main() {
+    let flag: char = "R";
+    let double: char = 'ab';
+    println!("Flag: {} {}", flag, double);
+    println!("char bytes: {}", std::mem::size_of::<char>());
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and prints accurate booleans ending with `T`." }
+  ]}
+  winCondition="`cargo run` exits `0` and prints accurate booleans ending with `T`."
+/>
+
+<Checkpoint>
+<Q id="q-1">How do `'x'` and `"x"` differ in type?</Q>
+<Q id="q-2">How many bytes does one `char` occupy?</Q>
+</Checkpoint>

@@ -1,0 +1,53 @@
+---
+id: "2.6"
+phase: 2
+order: 6
+title: "Integer Overflow Semantics"
+summary: "Integer Overflow Semantics - Unintended integer wraparound creates security bugs, while explicit overflow methods state your intent."
+published: false
+---
+
+<Learn>
+- Integer overflow (math exceeding a type's bit range) panics in debug builds to expose bugs immediately.
+- In `--release` builds, `+` and `*` perform two's-complement wraparound (`255u8 + 1` wraps to `0`).
+- Explicit methods remove ambiguity: `checked_add` returns `Option`, `wrapping_add` always wraps, and `saturating_add` clamps at bounds.
+- Never rely on debug panics to validate untrusted inputs.
+</Learn>
+
+<Why>
+Unintended integer wraparound creates security bugs, while explicit overflow methods state your intent.
+</Why>
+
+<DropHabit>
+Stop expecting huge integers to become `Infinity` or lose precision silently.
+</DropHabit>
+
+<PredictIt
+  id="predict-it-a"
+  expectNote="Predict It: Predict the exact exit behavior and output of this program under `cargo run` (debug) vs `cargo run --release`."
+>
+```rust
+fn add_u8(a: u8, b: u8) -> u8 {
+    a + b
+}
+fn main() {
+    let inputs = [250_u8, 10_u8];
+    let total = add_u8(inputs[0], inputs[1]);
+    println!("{}", total);
+}
+```
+</PredictIt>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "both `cargo run` and `cargo run --release` exit `0` and print `wrapping=4 saturating=255`." }
+  ]}
+  winCondition="both `cargo run` and `cargo run --release` exit `0` and print `wrapping=4 saturating=255`."
+/>
+
+<Checkpoint>
+<Q id="q-1">How does `a + b` overflow differ between debug mode and `--release` mode?</Q>
+<Q id="q-2">When should you pick `saturating_add` instead of `wrapping_add`?</Q>
+</Checkpoint>

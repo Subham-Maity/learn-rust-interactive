@@ -1,0 +1,20 @@
+---
+phase: 0
+title: "Local Toolchain & First Native Binary"
+summary: "Verify your local rustup toolchain, VS Code or IDE setup, and run your first native Rust binary."
+published: true
+stages:
+  - id: "stage-1"
+    label: "Install rustup from https://rustup.rs and verify rustc --version & cargo --version"
+  - id: "stage-2"
+    label: "Open a terminal or VS Code with rust-analyzer and compile a minimal main.rs"
+  - id: "stage-3"
+    label: "Run the compiled native binary directly and confirm exit code 0"
+winCondition: "rustc --version, cargo --version, and your first local binary all run with exit code 0."
+---
+
+Verify your local Rust environment on Windows, macOS, or Linux before starting Phase 1 (`taskctl`).
+
+- **CLI single-file test:** Save `fn main() { println!("Hello, Rust!"); }` to `hello.rs`, compile with `rustc hello.rs`, and run `./hello` (or `.\hello.exe` on Windows).
+- **Next step:** Once your toolchain is verified, head into **Phase 1: Setup and Compiler Habits** to build `taskctl` with Cargo.
+

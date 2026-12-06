@@ -1,0 +1,56 @@
+---
+id: "1.2"
+phase: 1
+order: 2
+title: "Cargo Check vs Build vs Run"
+summary: "Compare cargo check, cargo build, cargo build --release, and cargo run for fast compiler feedback."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- `cargo check` verifies syntax, types, and the borrow checker (compile-time memory verifier) without generating a binary.
+- Because it skips machine-code generation, `cargo check` finishes much faster than `cargo build`.
+- `cargo build` writes unoptimized debug binaries with symbols into `target/debug/`.
+- `cargo build --release` enables compiler optimizations into `target/release/`.
+- `cargo run` compiles if needed and executes the binary.
+</Learn>
+
+<Why>
+Skipping code generation during edits keeps compiler feedback fast on large projects.
+</Why>
+
+<DropHabit ts="Waiting on full production or bundler builds just to check syntax and types.">
+Use `cargo check` during tight edit loops, and reserve `cargo build --release` for benchmarking or shipping.
+</DropHabit>
+
+<PredictIt
+  id="predict-it-a"
+  expectNote="fails to compile due to missing semicolon on line 2"
+>
+```rust
+fn main() {
+    let count = 10
+    println!("Count is {}", count);
+}
+```
+</PredictIt>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo check", expect: "Exits 0 with zero warnings" },
+    { cmd: "cargo build", expect: "Exits 0, writes target/debug/taskctl" },
+    { cmd: "cargo build --release", expect: "Exits 0, writes smaller optimized target/release/taskctl" }
+  ]}
+  winCondition="All three commands exit 0 with zero warnings and the release binary is smaller than the debug binary."
+/>
+
+<Checkpoint>
+<Q id="q-1">When should you pick `cargo check` instead of `cargo build`?</Q>
+<Q id="q-2">Where do debug and release binaries land on disk?</Q>
+<Q id="q-3">Why does `--release` compile slower than debug mode?</Q>
+</Checkpoint>
+

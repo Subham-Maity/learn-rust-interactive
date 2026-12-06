@@ -1,0 +1,57 @@
+---
+id: "1.1"
+phase: 1
+order: 1
+title: "Creating and Exploring a Cargo Project"
+summary: "Create a binary crate with cargo new, understand Cargo.toml and src/main.rs, and keep target/ out of git."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- `cargo new name` creates a binary crate (compiled executable program) with `Cargo.toml` (settings file) and `src/main.rs`.
+- Every executable Rust binary starts at `fn main()` with zero required parameters.
+- The `target/` folder stores compiled output and belongs in `.gitignore`.
+- Rust compiles ahead of time to a native binary with no runtime virtual machine.
+</Learn>
+
+<Why>
+One standard build tool replaces separate scripts, package managers, and compiler configs.
+</Why>
+
+<DropHabit ts="Expecting package.json, tsconfig.json, and bundler setup before running one line.">
+One `cargo new` command gives you a manifest (`Cargo.toml`), an entry point (`src/main.rs`), and a working build pipeline out of the box.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0601"
+  goalStdout="Hello, world!"
+  require={["fn main()"]}
+  goal="Restore the entry point so it prints Hello, world!"
+  rule="Keep the println! call and do not edit Cargo.toml."
+>
+```rust
+fn start() {
+    println!("Hello, world!");
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo new taskctl", expect: "Creates taskctl/ with Cargo.toml and src/main.rs" },
+    { cmd: "cargo run --quiet", expect: "Prints 'taskctl v0.1 initialized' then 'Ready for commands' with exit code 0" }
+  ]}
+  winCondition="cargo run --quiet prints those exact two lines with exit code 0."
+/>
+
+<Checkpoint>
+<Q id="q-1">What two items does `cargo new` create by default?</Q>
+<Q id="q-2">Why does `target/` grow large, and why keep it out of git?</Q>
+<Q id="q-3">Which function name is Rust's required binary entry point?</Q>
+</Checkpoint>
+

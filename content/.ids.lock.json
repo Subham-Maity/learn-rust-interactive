@@ -1,0 +1,90 @@
+{
+  "topics": {
+    "1.1": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "1.2": {
+      "gameIds": [
+        "predict-it-a",
+        "build-it-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "1.3": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "1.4": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "1.5": {
+      "gameIds": [
+        "predict-it-a",
+        "build-it-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "1.6": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "0.1": {
+      "gameIds": [
+        "predict-it-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "0.2": {
+      "gameIds": [
+        "build-it-a",
+        "compiler-fight-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+---
+id: "2.7"
+phase: 2
+order: 7
+title: "Floating-Point Numbers (`f32` and `f64`)"
+summary: "Floating-Point Numbers (`f32` and `f64`) - Keeping integer math distinct from approximate binary floats prevents rounding bugs in IDs and totals."
+published: false
+---
+
+<Learn>
+- `f32` (32-bit float) and `f64` (64-bit float, default for literals) represent binary decimals with rounding approximations.
+- Integer division drops fractions toward zero (`5 / 2 == 2`), while float division needs float inputs (`5.0 / 2.0 == 2.5`).
+- Rust rejects mixed `integer + float` arithmetic without explicit conversion.
+- Floats include `NaN` (not-a-number value), so exact equality `==` can misbehave after rounding.
+</Learn>
+
+<Why>
+Keeping integer math distinct from approximate binary floats prevents rounding bugs in IDs and totals.
+</Why>
+
+<DropHabit>
+Stop dividing integers expecting decimals or testing `0.1 + 0.2 == 0.3`.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0277"
+  goal="keep `base = 10` (`i32`) and `bonus = 2.5"
+  rule="convert explicitly on the addition line."
+>
+```rust
+fn main() {
+    let base: i32 = 10;
+    let bonus: f64 = 2.5;
+    let sum = base + bonus;
+    println!("Total weight: {}", sum);
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and ends with `true`." }
+  ]}
+  winCondition="`cargo run` exits `0` and ends with `true`."
+/>
+
+<Checkpoint>
+<Q id="q-1">What is the default type of `3.5`?</Q>
+<Q id="q-2">What does `7 / 2` evaluate to in Rust?</Q>
+</Checkpoint>

@@ -1,0 +1,63 @@
+---
+id: "1.6"
+phase: 1
+order: 6
+title: "Catching Mistakes with `cargo clippy`"
+summary: "Catch unidiomatic patterns and subtle bugs early with cargo clippy and -D warnings."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- `cargo clippy` runs static lints (automated code-quality checks) catching bugs and redundant code.
+- Clippy catches dead bindings, redundant comparisons, performance traps, and unidiomatic patterns.
+- `cargo clippy -- -D warnings` turns every warning into a hard compile failure.
+- Read why Clippy flagged a line before deciding whether to rewrite it.
+</Learn>
+
+<Why>
+Strict linting early catches subtle mistakes and teaches idiomatic Rust faster.
+</Why>
+
+<DropHabit ts="Ignoring compiler warnings or leaving unused variables in committed code.">
+Treat every Clippy warning as a build failure with `cargo clippy -- -D warnings`.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="clippy::approx_constant"
+  require={["if ready"]}
+  forbid={["== true", "3.14159"]}
+  goal="Zero warnings under Clippy -D warnings while keeping the if ready print condition active."
+  rule="Keep the if ready print condition active."
+>
+```rust
+fn main() {
+    let pi = 3.14159;
+    let ready = true;
+    if ready == true {
+        println!("pi={}", pi);
+    }
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo fmt --check", expect: "Exits 0" },
+    { cmd: "cargo check", expect: "Exits 0" },
+    { cmd: "cargo clippy -- -D warnings", expect: "Exits 0 with zero warnings" },
+    { cmd: "cargo run", expect: "Prints {:#?} of (1, 2, 3) and exits 0" }
+  ]}
+  winCondition="cargo fmt --check, cargo check, cargo clippy -- -D warnings, and cargo run all exit 0."
+/>
+
+<Checkpoint>
+<Q id="q-1">Which flag turns Clippy warnings into build failures?</Q>
+<Q id="q-2">Why run `cargo clippy` in addition to `cargo check`?</Q>
+<Q id="q-3">Why does Clippy warn on `if ready == true`?</Q>
+</Checkpoint>
+

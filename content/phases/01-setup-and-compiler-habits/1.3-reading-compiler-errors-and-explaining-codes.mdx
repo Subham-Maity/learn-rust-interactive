@@ -1,0 +1,58 @@
+---
+id: "1.3"
+phase: 1
+order: 3
+title: "Reading Compiler Errors and Explaining Codes"
+summary: "Read rustc error codes and spans top to bottom, and inspect offline explanations with rustc --explain."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- Compiler errors show an error code such as `E0308` (type mismatch) and highlight exact source spans (failing code ranges).
+- Running `rustc --explain E0308` opens a local offline explanation for any error code.
+- Fix the first error from the top first because later errors often cascade from it.
+- Compiler lines starting with `help:` often print the exact fix you need.
+</Learn>
+
+<Why>
+Compile-time safety works smoothly only when diagnostics pinpoint exact errors and fixes.
+</Why>
+
+<DropHabit ts="Guessing random fixes or reaching for `any` instead of reading the error top to bottom.">
+Rust has no `any` escape hatch. Read the top `error[E...]` line, inspect its span, and follow the `help:` suggestion.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0425"
+  goalStdout="status: 1"
+  require={["status", "println!"]}
+  goal="Print status: 1 without deleting status."
+  rule="Keep the println! call."
+>
+```rust
+fn main() {
+    let status = 1;
+    println!("status: {}", statuz);
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "rustc --explain E0308", expect: "Prints offline explanation for type mismatch" },
+    { cmd: "cargo check", expect: "Exits 0 with zero warnings after fixing both errors" }
+  ]}
+  winCondition="Trigger E0308 and a missing semicolon in a scratch project, summarize each, and fix both so cargo check exits 0."
+/>
+
+<Checkpoint>
+<Q id="q-1">What command shows an offline guide for any error number?</Q>
+<Q id="q-2">Why should you fix the top error before reading errors further down?</Q>
+<Q id="q-3">How does a compiler `error` line differ from a `help` line?</Q>
+</Checkpoint>
+

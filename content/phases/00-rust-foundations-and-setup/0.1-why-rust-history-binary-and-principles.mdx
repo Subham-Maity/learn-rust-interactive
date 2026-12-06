@@ -1,0 +1,47 @@
+---
+id: "0.1"
+phase: 0
+order: 1
+title: "Why Rust Exists: History, Native Binaries, and C++ Comparison"
+summary: "Learn Rust's history, how it compiles to native machine code without a garbage collector, and why it replaces C/C++ memory bugs."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-06"
+---
+
+<Learn>
+- **Brief history:** Graydon Hoare started Rust as a personal project at Mozilla in **2006**; Mozilla officially sponsored it in **2009**, shipped **Rust 1.0 in May 2015**, and formed the independent **Rust Foundation in 2021**.
+- **Why it was created:** Roughly **70% of high-severity security vulnerabilities** in large C and C++ codebases (browsers, OS kernels, databases) come from memory-safety bugs: use-after-free, buffer overflows, dangling pointers, and data races.
+- **How Rust solves it:** Rust enforces **ownership and borrowing rules at compile time**. Invalid memory access is rejected by `rustc` before your binary ever runs - with **no garbage collector** and **no runtime pause**.
+- **How Rust works in binary:** `rustc` lowers your code to **LLVM** and compiles ahead-of-time (AOT) into a standalone **native machine-code binary** (`.exe` on Windows, ELF on Linux, Mach-O on macOS) with zero VM required.
+- **Why it's better than C++ for new systems:** Same bare-metal speed and deterministic memory layout as C++, but with memory safety guaranteed by default, built-in `cargo` package management, zero header-file `#include` hell, and algebraic `enum` + `Result` error handling.
+- **Where Rust is used:** Operating systems (Linux kernel modules, Windows kernel components), high-speed CLI tools (`ripgrep`, `bat`, `fd`), web backends & proxies (Cloudflare Pingora, Discord), WebAssembly (Figma, browser engines), databases, and embedded firmware.
+</Learn>
+
+<Why>
+Languages usually force a trade-off: manual memory control with crashes/CVEs (C, C++), or safety with a garbage collector and runtime overhead (JS, Go, Java). Rust's core principle is **zero-cost abstractions + compile-time memory safety**: you get C-level binary performance without sacrificing safety.
+</Why>
+
+<DropHabit ts="Assuming you need a runtime (Node.js, V8, JVM) or a garbage collector to get memory safety.">
+Rust compiles directly to native CPU instructions and frees memory deterministically at compile-time scope boundaries - zero runtime, zero GC pauses.
+</DropHabit>
+
+<PredictIt
+  id="predict-it-a"
+  expectStdout="size=24 bytes, binary=native"
+>
+```rust
+fn main() {
+    // String on the stack is just (ptr, len, capacity) = 24 bytes on 64-bit
+    let s = String::from("Rust");
+    println!("size={} bytes, binary=native", std::mem::size_of_val(&s));
+}
+```
+</PredictIt>
+
+<Checkpoint>
+<Q id="q-1">What ~70% C/C++ bug class motivated Rust's ownership model?</Q>
+<Q id="q-2">How does Rust achieve memory safety without a garbage collector?</Q>
+<Q id="q-3">What does `rustc` produce as its final output on Windows, macOS, and Linux?</Q>
+</Checkpoint>
+

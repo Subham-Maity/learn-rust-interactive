@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="forge-bg" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1d252e"/>
+      <stop offset="100%" stop-color="#0f1318"/>
+    </linearGradient>
+    <radialGradient id="forge-glow" cx="0.5" cy="0.28" r="0.52">
+      <stop offset="0%" stop-color="#ff7a33" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#ff7a33" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ember-ingot" x1="48" y1="22" x2="80" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ff9955"/>
+      <stop offset="100%" stop-color="#ff621a"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#forge-bg)" stroke="#2e3945" stroke-width="2"/>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#forge-glow)"/>
+  <path d="M51 24h26l-5.2 13H56.2L51 24Z" fill="url(#ember-ingot)"/>
+  <circle cx="43" cy="24" r="2.2" fill="#e0b04c" opacity="0.85"/>
+  <circle cx="86" cy="28" r="1.8" fill="#ff7a33" opacity="0.75"/>
+  <path d="M24 45h80l-9.5 19H79v16.5h13.5L98 96H30l5.5-15.5H49V64H33.5L24 45Z" fill="#ece7da"/>
+  <path d="M49 80.5h30" stroke="#46cdb0" stroke-width="2.5" stroke-linecap="round" opacity="0.8"/>
+</svg>

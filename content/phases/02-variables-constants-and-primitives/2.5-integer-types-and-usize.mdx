@@ -1,0 +1,55 @@
+---
+id: "2.5"
+phase: 2
+order: 5
+title: "Integer Types and `usize`"
+summary: "Integer Types and `usize` - Fixed integer widths eliminate negative lengths, accidental truncation, and platform size ambiguity."
+published: false
+---
+
+<Learn>
+- Signed integers (`i8` through `i128`) store negative and positive numbers.
+- Unsigned integers (`u8` through `u128`) store zero and positive numbers only.
+- `isize` and `usize` match the machine pointer width (64 bits on 64-bit CPUs); `usize` is required for array indexing.
+- Unannotated integers default to `i32`, while suffixes like `42u64` or `1_000_usize` force exact widths.
+- Mixing different integer types in `+` or `==` fails to compile without explicit conversion.
+</Learn>
+
+<Why>
+Fixed integer widths eliminate negative lengths, accidental truncation, and platform size ambiguity.
+</Why>
+
+<DropHabit>
+Stop treating all numbers as one 64-bit floating-point `number` type.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="E0277"
+  goal="print `15`."
+  rule="convert explicitly on the addition line."
+>
+```rust
+fn main() {
+    let index: usize = 10;
+    let offset: u32 = 5;
+    let result = index + offset;
+    println!("{}", result);
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and prints `1 2 8 16 8` (or `4` on 32-bit for `usize`)." }
+  ]}
+  winCondition="`cargo run` exits `0` and prints `1 2 8 16 8` (or `4` on 32-bit for `usize`)."
+/>
+
+<Checkpoint>
+<Q id="q-1">Which integer type does Rust choose by default for unsuffixed literals?</Q>
+<Q id="q-2">Where is `usize` mandatory in Rust code?</Q>
+<Q id="q-3">Why does `1u8 + 1u16` fail to compile?</Q>
+</Checkpoint>

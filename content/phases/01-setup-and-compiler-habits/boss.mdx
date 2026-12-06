@@ -1,0 +1,20 @@
+---
+phase: 1
+title: "`taskctl` Clean Boot Harness"
+summary: "Build the starting harness for taskctl using fn main(), println!, eprintln!, and strict Cargo gates."
+published: true
+stages:
+  - id: "stage-1"
+    label: "Scaffold and Dual Streams: print taskctl v0.1.0, status: boot, storage: none on stdout and [DIAG] debug_mode=true on stderr"
+  - id: "stage-2"
+    label: "Intentional Break and Recovery: trigger one syntax bug and one Clippy warning, explain with rustc --explain, then fix both"
+  - id: "stage-3"
+    label: "Strict Gate: format and build in release mode so every check passes cleanly"
+winCondition: "cargo fmt --check, cargo clippy -- -D warnings, cargo build --release, and cargo run --quiet all exit 0, printing the 3 header lines on stdout and 1 diagnostic line on stderr."
+---
+
+Build the starting harness for `taskctl` using only `fn main()`, `println!`, `eprintln!`, and Cargo commands.
+
+- **Rules:** Keep all code inside `fn main()`. No external crates. No warning-suppression attributes like `#[allow(clippy::all)]`.
+- **Bonus challenge:** Redirect `stdout` and `stderr` into two separate shell files and verify each file contains only its matching stream.
+

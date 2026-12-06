@@ -1,0 +1,51 @@
+---
+id: "2.4"
+phase: 2
+order: 4
+title: "Constants (`const`)"
+summary: "Constants (`const`) - Compile-time constants carry zero runtime overhead and validate fixed limits during compilation."
+published: false
+---
+
+<Learn>
+- `const MAX_TASKS: usize = 100;` defines a compile-time constant (fixed value inlined directly at build time).
+- Every `const` requires an explicit type annotation; type inference never applies.
+- Constants use `SCREAMING_SNAKE_CASE` and may live outside functions at module scope.
+- A `const` initializer must be computable at compile time, never from runtime calls or inputs.
+</Learn>
+
+<Why>
+Compile-time constants carry zero runtime overhead and validate fixed limits during compilation.
+</Why>
+
+<DropHabit>
+Stop equating JS `const` with true constants when JS `const` accepts runtime values.
+</DropHabit>
+
+<CompilerFight
+  id="compiler-fight-a"
+  expectedError="const globals cannot be mutable"
+  goal="print `Limit: 64`."
+  rule="`MAX_ITEMS` stays a `const`."
+>
+```rust
+const mut MAX_ITEMS = 64;
+fn main() {
+    println!("Limit: {}", MAX_ITEMS);
+}
+```
+</CompilerFight>
+
+<BuildIt
+  id="build-it-a"
+  runner="local"
+  commands={[
+    { cmd: "cargo run --quiet", expect: "`cargo clippy -- -D warnings` and `cargo run` exit `0` printing `256 2 3600`." }
+  ]}
+  winCondition="`cargo clippy -- -D warnings` and `cargo run` exit `0` printing `256 2 3600`."
+/>
+
+<Checkpoint>
+<Q id="q-1">Why must every `const` declare its exact type?</Q>
+<Q id="q-2">Can a `const` ever be marked `mut`?</Q>
+</Checkpoint>
