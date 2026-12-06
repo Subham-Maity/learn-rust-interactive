@@ -50,9 +50,78 @@ fn main() {
   winCondition="Redirecting stdout to a file captures only the banner and tuple while DBG: mode=boot still prints to the terminal."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="streams"
+  title="2D Stream & Formatter Router"
+  subtitle="Route each output packet to the right terminal stream or formatter station."
+  nodes={[
+    { id: "stdout", label: "println! stdout", sublabel: "primary data stream" },
+    { id: "stderr", label: "eprintln! stderr", sublabel: "diagnostic log stream" },
+    { id: "display", label: "{} Display", sublabel: "human-readable text" },
+    { id: "debug", label: "{:?} Debug", sublabel: "developer struct view" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "JSON / CLI output",
+      mission: "Emit clean program output that survives `> out.txt` shell redirection.",
+      targetNodeId: "stdout",
+      outputLabel: "fd 1 stdout ✓",
+      insight: "println! writes to stdout so callers can pipe or redirect clean output."
+    },
+    {
+      id: "w2",
+      packet: "DBG warning",
+      mission: "Print diagnostic status without corrupting piped stdout data.",
+      targetNodeId: "stderr",
+      outputLabel: "fd 2 stderr ✓",
+      insight: "eprintln! writes to stderr so logs stay visible in the terminal."
+    },
+    {
+      id: "w3",
+      packet: "(1, \"ok\") tuple",
+      mission: "Inspect a tuple or Vec that does not implement user-facing Display.",
+      targetNodeId: "debug",
+      outputLabel: "Debug fmt ✓",
+      insight: "{:?} uses the Debug trait, which tuples and collections implement."
+    },
+    {
+      id: "w4",
+      packet: "User greeting",
+      mission: "Format clean end-user text without quotes around strings.",
+      targetNodeId: "display",
+      outputLabel: "Display fmt ✓",
+      insight: "{} uses Display for clean user-facing output."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">What does the `!` at the end of `println!` mean?</Q>
-<Q id="q-2">When should you use `eprintln!` instead of `println!`?</Q>
-<Q id="q-3">How do `{}` and `{:?}` differ?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "It marks a macro (expanded at compile time), not a regular function",
+    "It throws a panic if stdout fails",
+    "It forces immediate asynchronous flushing"
+  ]}
+  correctIndex={0}
+  explain="In Rust, the trailing ! always indicates a macro invocation. println! validates format placeholders against arguments at compile time."
+>What does the `!` at the end of `println!` mean?</Q>
+<Q
+  id="q-2"
+  sampleAnswer="Use eprintln! for errors, progress logs, and debug diagnostics so they go to standard error (stderr) and do not pollute standard output (stdout) when users pipe or redirect output to a file."
+  hint="Think about shell piping (|) and redirection (> out.txt)."
+>When should you use `eprintln!` instead of `println!`?</Q>
+<Q
+  id="q-3"
+  type="code"
+  goalStdout='(1, "ok")'
+  require={["{:?}"]}
+  hint="Use {:?} inside println! to print the tuple with Debug formatting."
+  starterCode={'fn main() {\n    let task = (1, "ok");\n    // Print task using Debug formatting\n}'}
+  solution={'fn main() {\n    let task = (1, "ok");\n    println!("{:?}", task);\n}'}
+>Print the `task` tuple using `{:?}` so stdout is `(1, "ok")`:</Q>
 </Checkpoint>
 

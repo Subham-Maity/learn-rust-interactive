@@ -45,7 +45,21 @@ println!("{} {}",x,y);}
 />
 
 <Checkpoint>
-<Q id="q-1">Which command checks formatting in CI without rewriting files?</Q>
-<Q id="q-2">Does `cargo fmt` change program behavior or only layout?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "cargo fmt --check",
+    "cargo fmt --dry-save",
+    "cargo check --style"
+  ]}
+  correctIndex={0}
+  explain="cargo fmt --check prints formatting diffs and exits non-zero if files are unformatted, without modifying anything on disk."
+>Which command checks formatting in CI without rewriting files?</Q>
+<Q
+  id="q-2"
+  sampleAnswer="cargo fmt only changes whitespace, indentation, line wrapping, and brace placement; it never alters the AST or runtime behavior of your Rust program."
+  hint="Think about whitespace/layout vs program semantics."
+>Does `cargo fmt` change program behavior or only layout?</Q>
 </Checkpoint>
 

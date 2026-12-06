@@ -51,8 +51,30 @@ fn main() {
 />
 
 <Checkpoint>
-<Q id="q-1">What command shows an offline guide for any error number?</Q>
-<Q id="q-2">Why should you fix the top error before reading errors further down?</Q>
-<Q id="q-3">How does a compiler `error` line differ from a `help` line?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "rustc --explain E0308",
+    "cargo help --error E0308",
+    "rustup doc --code E0308"
+  ]}
+  correctIndex={0}
+  explain="rustc --explain <CODE> prints an offline, runnable example and explanation for any Rust compiler error code."
+>What command shows an offline guide for any error number?</Q>
+<Q
+  id="q-2"
+  sampleAnswer="Because the first compiler error often leaves a variable, type, or scope unresolved, causing secondary cascade errors on later lines. Fixing the root error at the top frequently makes multiple downstream errors disappear automatically."
+  hint="Think about cascading type or scope errors."
+>Why should you fix the top error before reading errors further down?</Q>
+<Q
+  id="q-3"
+  type="code"
+  goalStdout="port=8080"
+  require={["u16"]}
+  hint="Change the string literal \"8080\" to the integer 8080 so it matches u16."
+  starterCode={'fn main() {\n    let port: u16 = "8080";\n    println!("port={}", port);\n}'}
+  solution={'fn main() {\n    let port: u16 = 8080;\n    println!("port={}", port);\n}'}
+>Trigger and fix this `E0308` type-mismatch error so `port` is a `u16` and prints `port=8080`:</Q>
 </Checkpoint>
 

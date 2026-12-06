@@ -39,9 +39,80 @@ fn main() {
 ```
 </PredictIt>
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="memory"
+  title="2D Memory Safety Shield"
+  subtitle="Intercept C/C++ hazards on the 2D arena using Rust's compile-time guarantees."
+  nodes={[
+    { id: "ownership", label: "Ownership Move", sublabel: "compile-time drop" },
+    { id: "bounds", label: "Bounds Check", sublabel: "slice length guard" },
+    { id: "option", label: "Option<T>", sublabel: "no raw null" },
+    { id: "aot", label: "AOT Native", sublabel: "no GC pause" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "Use-After-Free",
+      mission: "Block dangling heap pointer access after memory was already freed.",
+      targetNodeId: "ownership",
+      outputLabel: "Safe Drop ✓",
+      insight: "Ownership tracks a single owner and frees memory once at scope exit."
+    },
+    {
+      id: "w2",
+      packet: "Buffer Overflow",
+      mission: "Stop out-of-bounds array read from leaking adjacent stack bytes.",
+      targetNodeId: "bounds",
+      outputLabel: "Checked Slice ✓",
+      insight: "Rust validates slice/array indices before reading memory."
+    },
+    {
+      id: "w3",
+      packet: "Null Deref",
+      mission: "Eliminate null pointer crashes when a value might be absent.",
+      targetNodeId: "option",
+      outputLabel: "Some/None ✓",
+      insight: "Option<T> forces explicit handling of missing values at compile time."
+    },
+    {
+      id: "w4",
+      packet: "GC Stop-World",
+      mission: "Ship deterministic microsecond latency without a garbage collector.",
+      targetNodeId: "aot",
+      outputLabel: "Native ELF/EXE ✓",
+      insight: "rustc lowers directly via LLVM to native CPU instructions with zero GC."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">What ~70% C/C++ bug class motivated Rust's ownership model?</Q>
-<Q id="q-2">How does Rust achieve memory safety without a garbage collector?</Q>
-<Q id="q-3">What does `rustc` produce as its final output on Windows, macOS, and Linux?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "Memory-safety bugs (use-after-free, buffer overflows, dangling pointers, data races)",
+    "Slow string concatenation in JSON parsers",
+    "Missing CSS grid support in desktop GUIs"
+  ]}
+  correctIndex={0}
+  explain="Roughly 70% of high-severity vulnerabilities in large C and C++ codebases stem from memory-safety errors, which Rust prevents at compile time."
+>What ~70% C/C++ bug class motivated Rust's ownership model?</Q>
+<Q
+  id="q-2"
+  sampleAnswer="Rust enforces ownership and borrowing rules at compile time in rustc, freeing memory deterministically at scope exit without needing a garbage collector or runtime pauses."
+  hint="Think about when Rust checks memory access: compile time vs runtime."
+>How does Rust achieve memory safety without a garbage collector?</Q>
+<Q
+  id="q-3"
+  type="mcq"
+  options={[
+    "A standalone native machine-code binary (.exe on Windows, ELF on Linux, Mach-O on macOS)",
+    "Platform-independent bytecode requiring a JVM or V8 runtime",
+    "Transpiled C++ header files that still require manual #include"
+  ]}
+  correctIndex={0}
+  explain="rustc compiles ahead-of-time via LLVM into a native executable for your OS with no virtual machine required."
+>What does `rustc` produce as its final output on Windows, macOS, and Linux?</Q>
 </Checkpoint>
 

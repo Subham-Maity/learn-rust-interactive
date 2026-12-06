@@ -78,7 +78,7 @@ Whether you come from Python, JavaScript/TypeScript, Go, Java, C++, or zero syst
 | `08` | **Collections** | `taskctl` | Dynamic heap storage with `Vec`, `HashMap`, `BTreeMap`, `VecDeque`, and `HashSet`. |
 | `09` | **Modules, Crates, and Testing** | `taskctl` | Multi-file modules, strict `pub` encapsulation, unit/integration tests, and doc tests in Cargo. |
 | `10` | **Generics and Traits** | `taskctl` | Zero-cost polymorphism, trait bounds, standard traits, and static vs dynamic (`dyn Trait`) dispatch. |
-| `11` | **Lifetimes** | `taskctl` | Reading `'a` lifetime annotations as compile-time borrow contracts linking references — not runtime magic. |
+| `11` | **Lifetimes** | `taskctl` | Reading `'a` lifetime annotations as compile-time borrow contracts linking references - not runtime magic. |
 | `12` | **Closures and Iterators** | `taskctl` | `Fn`/`FnMut`/`FnOnce` capture rules, lazy iterator chains, and custom `Iterator` implementations. |
 | `13` | **Smart Pointers and Interior Mutability** | `kvnode` | `Box`, `Rc`, `Arc`, `RefCell`, and `Weak` for heap graphs when single ownership is not enough. |
 | `14` | **Threads and Shared State** | `kvnode` | OS threads, `mpsc` channels, `Mutex`/`RwLock`, `Send`/`Sync`, and compile-time data-race safety. |

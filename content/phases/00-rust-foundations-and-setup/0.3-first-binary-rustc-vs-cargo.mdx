@@ -52,8 +52,77 @@ Use `rustc` only for quick single-file checks. Use `cargo` (`cargo new`, `cargo 
   winCondition="hello.rs compiles with rustc and prints Hello, Rust! with exit code 0."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="pipeline"
+  title="2D Compile & Cargo Pipeline"
+  subtitle="Route each incoming task to the right tool station on the 2D Forge board."
+  nodes={[
+    { id: "rustc", label: "rustc hello.rs", sublabel: "single .rs -> .exe + .pdb" },
+    { id: "cargo-new", label: "cargo new", sublabel: "Cargo.toml + src/" },
+    { id: "cargo-run", label: "cargo run", sublabel: "compile + execute" },
+    { id: "cargo-rel", label: "cargo build --release", sublabel: "optimized binary" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "hello.rs",
+      mission: "Verify your standalone single-file toolchain and emit hello.exe + hello.pdb.",
+      targetNodeId: "rustc",
+      outputLabel: "hello.exe + .pdb",
+      insight: "rustc compiles one .rs file into a native binary plus a .pdb symbol file on Windows."
+    },
+    {
+      id: "w2",
+      packet: "taskctl init",
+      mission: "Scaffold the Phase 1 Cargo project folder with Cargo.toml and src/main.rs.",
+      targetNodeId: "cargo-new",
+      outputLabel: "taskctl/ crate",
+      insight: "cargo new creates the manifest and entry point automatically."
+    },
+    {
+      id: "w3",
+      packet: "dev loop",
+      mission: "Build and run your Cargo project in one terminal command during development.",
+      targetNodeId: "cargo-run",
+      outputLabel: "debug run ✓",
+      insight: "cargo run compiles target/debug/ and executes it right away."
+    },
+    {
+      id: "w4",
+      packet: "ship v1.0",
+      mission: "Produce a fast, fully optimized binary inside target/release/.",
+      targetNodeId: "cargo-rel",
+      outputLabel: "target/release/",
+      insight: "--release turns on full LLVM optimizations for production speed."
+    }
+  ]}
+/>
+
 <Checkpoint>
-  <Q id="cp-1">Why does `rustc hello.rs` generate a `.pdb` file alongside `.exe` on Windows?</Q>
-  <Q id="cp-2">When should you use `rustc` directly instead of `cargo`?</Q>
-  <Q id="cp-3">Which command creates a new Cargo project directory with `Cargo.toml` and `src/main.rs`?</Q>
+  <Q
+    id="cp-1"
+    type="mcq"
+    options={[
+      "It stores debug symbols (line numbers and function names) separately for debuggers and panic backtraces",
+      "It is a mandatory runtime VM needed to launch the .exe",
+      "It holds your Cargo.toml dependencies"
+    ]}
+    correctIndex={0}
+    explain="On Windows MSVC, .pdb (Program Database) holds debug symbols externally so debuggers and crash stack traces map addresses to Rust lines without bloating the .exe."
+  >Why does `rustc hello.rs` generate a `.pdb` file alongside `.exe` on Windows?</Q>
+  <Q
+    id="cp-2"
+    type="code"
+    goalStdout="Hello, Rust!"
+    require={["println!"]}
+    hint="Use println!(\"Hello, Rust!\"); inside fn main()."
+    starterCode={'fn main() {\n    // Print Hello, Rust! to stdout\n}'}
+    solution={'fn main() {\n    println!("Hello, Rust!");\n}'}
+  >Write a working `main` function that prints `Hello, Rust!` using `println!` and run it right here:</Q>
+  <Q
+    id="cp-3"
+    sampleAnswer="Use rustc only for quick single-file checks (like hello.rs). Use cargo for any multi-file project (like taskctl) because cargo manages Cargo.toml, dependencies, debug/release profiles, and builds automatically."
+    hint="Compare single-file compilation vs project management."
+  >In your own words, when should you use `rustc` directly vs `cargo`?</Q>
 </Checkpoint>

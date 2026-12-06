@@ -56,8 +56,32 @@ fn main() {
 </CompilerFight>
 
 <Checkpoint>
-<Q id="q-1">What is the official tool used to install and update Rust on Windows, macOS, and Linux?</Q>
-<Q id="q-2">Which extra prerequisite does Windows need to link native `.exe` binaries?</Q>
-<Q id="q-3">Which VS Code extension provides inline Rust types, diagnostics, and Run lenses?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "rustup (from https://rustup.rs)",
+    "npm install -g rust",
+    "pip install rustc-env"
+  ]}
+  correctIndex={0}
+  explain="rustup is Rust's official toolchain manager that installs rustc, cargo, rustfmt, and clippy together."
+>What is the official tool used to install and update Rust on Windows, macOS, and Linux?</Q>
+<Q
+  id="q-2"
+  type="mcq"
+  options={[
+    "Visual Studio C++ Build Tools (MSVC linker)",
+    "Java Development Kit (JDK 21)",
+    "Docker Desktop daemon"
+  ]}
+  correctIndex={0}
+  explain="On Windows, Rust uses the MSVC linker (link.exe) from Visual Studio C++ Build Tools to produce native .exe binaries."
+>Which extra prerequisite does Windows need to link native `.exe` binaries?</Q>
+<Q
+  id="q-3"
+  sampleAnswer="rust-analyzer gives inline inferred type hints, real-time compiler diagnostics, jump-to-definition, and quick-fix code actions directly inside VS Code."
+  hint="Think about inline types, diagnostics, and Run lenses."
+>Which VS Code extension provides inline Rust types, diagnostics, and Run lenses - and why does it speed up learning?</Q>
 </Checkpoint>
 

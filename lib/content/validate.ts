@@ -151,7 +151,7 @@ export function validateContentTree(options: {
         issues.push({
           file: relPath,
           rule: 'missing-game',
-          message: 'Topic must contain at least one game (<CompilerFight>, <PredictIt>, <BuildIt>, or <RunnableCode>)',
+          message: 'Topic must contain at least one game (<CompilerFight>, <PredictIt>, <BuildIt>, <RunnableCode>, or <Forge2DGame>)',
         });
       }
 

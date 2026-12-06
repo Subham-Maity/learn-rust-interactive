@@ -48,9 +48,80 @@ fn main() {
   winCondition="All three commands exit 0 with zero warnings and the release binary is smaller than the debug binary."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="pipeline"
+  title="2D Cargo Feedback Loop"
+  subtitle="Pick the fastest or right Cargo command for each stage of coding."
+  nodes={[
+    { id: "check", label: "cargo check", sublabel: "types + borrow check" },
+    { id: "build", label: "cargo build", sublabel: "target/debug/" },
+    { id: "release", label: "build --release", sublabel: "target/release/" },
+    { id: "run", label: "cargo run", sublabel: "build + execute" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "rapid edit loop",
+      mission: "Verify syntax, types, and borrow rules as fast as possible without emitting a binary.",
+      targetNodeId: "check",
+      outputLabel: "fast check ✓",
+      insight: "Skipping LLVM machine-code generation makes cargo check much faster."
+    },
+    {
+      id: "w2",
+      packet: "debug binary",
+      mission: "Compile an unoptimized binary with full debug symbols on disk.",
+      targetNodeId: "build",
+      outputLabel: "target/debug/",
+      insight: "cargo build writes fast-to-compile debug executables to target/debug/."
+    },
+    {
+      id: "w3",
+      packet: "execute now",
+      mission: "Compile if source changed and immediately launch the program.",
+      targetNodeId: "run",
+      outputLabel: "stdout ✓",
+      insight: "cargo run combines incremental compilation and execution."
+    },
+    {
+      id: "w4",
+      packet: "benchmark build",
+      mission: "Compile a maximum-speed, optimized executable for production or timing.",
+      targetNodeId: "release",
+      outputLabel: "target/release/",
+      insight: "--release spends more compile time running LLVM optimization passes."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">When should you pick `cargo check` instead of `cargo build`?</Q>
-<Q id="q-2">Where do debug and release binaries land on disk?</Q>
-<Q id="q-3">Why does `--release` compile slower than debug mode?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "During active coding when you want fast syntax, type, and borrow-checker feedback without writing a binary",
+    "When shipping a production binary to end users",
+    "When executing unit tests and running benchmarks"
+  ]}
+  correctIndex={0}
+  explain="cargo check skips machine-code generation, giving you full compiler verification in a fraction of the build time."
+>When should you pick `cargo check` instead of `cargo build`?</Q>
+<Q
+  id="q-2"
+  type="mcq"
+  options={[
+    "target/debug/ for debug builds and target/release/ for --release builds",
+    "dist/dev/ and dist/prod/",
+    "bin/debug/ and out/release/"
+  ]}
+  correctIndex={0}
+  explain="Cargo places debug artifacts in target/debug/ and optimized release artifacts in target/release/."
+>Where do debug and release binaries land on disk?</Q>
+<Q
+  id="q-3"
+  sampleAnswer="In --release mode, rustc and LLVM run full optimization passes (inlining, dead-code elimination, loop vectorization) to make the runtime binary fast and small, which takes longer to compile than unoptimized debug builds."
+  hint="Think about what LLVM does in release mode to maximize runtime speed."
+>Why does `--release` compile slower than debug mode?</Q>
 </Checkpoint>
 

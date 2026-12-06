@@ -8,6 +8,7 @@ import { CompilerFight } from '@/components/engine/compiler-fight';
 import { PredictIt } from '@/components/engine/predict-it';
 import { BuildIt } from '@/components/engine/build-it';
 import { RunnableCode } from '@/components/engine/runnable-code';
+import { Forge2DGame } from '@/components/engine/forge-2d-game';
 import { Checkpoint, Q } from '@/components/engine/checkpoint';
 
 function MdxLink({ href, children, ...props }: AnchorHTMLAttributes<HTMLAnchorElement>) {
@@ -74,6 +75,7 @@ export const mdxComponents = {
   PredictIt,
   BuildIt,
   RunnableCode,
+  Forge2DGame,
   Checkpoint,
   Q,
 };

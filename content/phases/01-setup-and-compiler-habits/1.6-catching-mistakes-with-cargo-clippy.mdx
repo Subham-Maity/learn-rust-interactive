@@ -56,8 +56,31 @@ fn main() {
 />
 
 <Checkpoint>
-<Q id="q-1">Which flag turns Clippy warnings into build failures?</Q>
-<Q id="q-2">Why run `cargo clippy` in addition to `cargo check`?</Q>
-<Q id="q-3">Why does Clippy warn on `if ready == true`?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "cargo clippy -- -D warnings",
+    "cargo clippy --strict",
+    "cargo check --fail-warn"
+  ]}
+  correctIndex={0}
+  explain="Passing -D warnings to rustc via `-- -D warnings` denies all warnings and turns every Clippy warning into a compile error."
+>Which flag turns Clippy warnings into build failures?</Q>
+<Q
+  id="q-2"
+  sampleAnswer="cargo check only verifies syntax, types, and borrowing rules, whereas cargo clippy runs hundreds of extra lints that catch subtle logic mistakes, performance traps, redundant clones, and unidiomatic patterns."
+  hint="Think about compiler validity vs idiomatic lints and subtle bug detection."
+>Why run `cargo clippy` in addition to `cargo check`?</Q>
+<Q
+  id="q-3"
+  type="code"
+  goalStdout="clean"
+  forbid={["== true"]}
+  require={["if ready"]}
+  hint="Replace if ready == true with if ready."
+  starterCode={'fn main() {\n    let ready = true;\n    if ready == true {\n        println!("clean");\n    }\n}'}
+  solution={'fn main() {\n    let ready = true;\n    if ready {\n        println!("clean");\n    }\n}'}
+>Remove the redundant boolean comparison flagged by Clippy so it prints `clean`:</Q>
 </Checkpoint>
 

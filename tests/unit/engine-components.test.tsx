@@ -6,6 +6,7 @@ import { PredictIt } from '@/components/engine/predict-it';
 import { BuildIt } from '@/components/engine/build-it';
 import { Checkpoint, Q } from '@/components/engine/checkpoint';
 import { CompilerFight } from '@/components/engine/compiler-fight';
+import { Forge2DGame } from '@/components/engine/forge-2d-game';
 import { useProgressStore } from '@/lib/progress/store';
 import { useRunnerStore } from '@/lib/runner/hooks';
 
@@ -124,6 +125,81 @@ describe('engine components (M5)', () => {
     const confirmBtn = screen.getByRole('button', { name: /Confirm Hold to confirm local fix/i });
     fireEvent.click(confirmBtn);
     expect(useProgressStore.getState().progress.topics['1.1']?.games['fight-1']?.done).toBe(true);
+  });
+
+  it('Checkpoint MCQ verifies selection and commits answer, and Reference Answer toggles', () => {
+    render(
+      wrapper(
+        <Checkpoint>
+          <Q
+            id="q-1"
+            type="mcq"
+            options={['Wrong option', 'Cargo.toml and src/main.rs']}
+            correctIndex={1}
+            explain="cargo new creates Cargo.toml and src/main.rs."
+          >
+            What does cargo new create?
+          </Q>
+        </Checkpoint>
+      )
+    );
+
+    fireEvent.click(screen.getByRole('radio', { name: /Wrong option/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Check Answer/i }));
+    expect(screen.getByText(/Not quite right/i)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('radio', { name: /Cargo\.toml and src\/main\.rs/i }));
+    fireEvent.click(screen.getByRole('button', { name: /Check Answer/i }));
+    expect(screen.getByText(/cargo new creates Cargo\.toml/i)).toBeTruthy();
+    expect(useProgressStore.getState().progress.topics['1.1']?.checkpoint['q-1']?.answer).toContain(
+      '[MCQ Verified]'
+    );
+  });
+
+  it('Checkpoint text mode shows predefined reference answer toggle and Copy AI Prompt', () => {
+    render(
+      wrapper(
+        <Checkpoint>
+          <Q id="q-1" sampleAnswer="Reference explanation for honest comparison.">
+            Explain why Rust avoids GC pauses.
+          </Q>
+        </Checkpoint>
+      )
+    );
+
+    expect(screen.queryByText(/Reference explanation for honest comparison/i)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Reference answer/i }));
+    expect(screen.getByText(/Reference explanation for honest comparison/i)).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Copy AI Prompt/i })).toBeTruthy();
+  });
+
+  it('Forge2DGame clears waves and marks game done', () => {
+    render(
+      wrapper(
+        <Forge2DGame
+          id="build-1"
+          mode="pipeline"
+          nodes={[
+            { id: 'rustc', label: 'rustc' },
+            { id: 'cargo', label: 'cargo' },
+          ]}
+          waves={[
+            {
+              id: 'w1',
+              packet: 'hello.rs',
+              mission: 'Compile single file',
+              targetNodeId: 'rustc',
+              outputLabel: 'hello.exe',
+              insight: 'Single file compile',
+            },
+          ]}
+        />
+      )
+    );
+
+    const station = screen.getByRole('button', { name: /Select 2D station rustc/i });
+    fireEvent.click(station);
+    expect(useProgressStore.getState().progress.topics['1.1']?.games['build-1']?.done).toBe(true);
   });
 });
 

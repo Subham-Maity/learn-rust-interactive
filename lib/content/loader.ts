@@ -56,7 +56,7 @@ export function extractIdsFromMdx(content: string): { gameIds: string[]; questio
   const gameIds: string[] = [];
   const questionIds: string[] = [];
 
-  const gameRegex = /<(CompilerFight|PredictIt|BuildIt|RunnableCode)\b[^>]*\bid=["']([^"']+)["']/g;
+  const gameRegex = /<(CompilerFight|PredictIt|BuildIt|RunnableCode|Forge2DGame)\b[^>]*\bid=["']([^"']+)["']/g;
   let match: RegExpExecArray | null;
   while ((match = gameRegex.exec(content)) !== null) {
     gameIds.push(match[2]);
