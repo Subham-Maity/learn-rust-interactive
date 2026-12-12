@@ -1,0 +1,40 @@
+{
+  "ariaLabel": "How ownership moves a value and prevents use-after-move",
+  "actors": [
+    { "id": "guard", "type": "guard", "x": 280, "label": "rustc" },
+    { "id": "s1", "type": "code", "x": 90, "label": "s1", "color": "orange" },
+    { "id": "s2", "type": "code", "x": 450, "label": "s2", "color": "teal" },
+    { "id": "moved", "type": "note", "x": 110, "y": 75, "label": "s1 moved", "color": "grey" },
+    { "id": "err", "type": "note", "x": 280, "y": 75, "label": "✗ use after move", "color": "red" },
+    { "id": "ok", "type": "note", "x": 450, "y": 75, "label": "✓ s2 owns it", "color": "teal" }
+  ],
+  "steps": [
+    {
+      "caption": "s1 holds a String on the stack.",
+      "s1": { "x": 90, "show": 1 },
+      "s2": { "show": 0 },
+      "guard": { "pose": "go" }
+    },
+    {
+      "caption": "Assigning s1 to s2 moves ownership to s2.",
+      "s1": { "x": 90, "show": 1, "mood": "sad" },
+      "s2": { "x": 450, "show": 1 },
+      "moved": { "show": 1 }
+    },
+    {
+      "caption": "Trying to read s1 again is blocked by rustc at compile time.",
+      "s1": { "x": 195, "show": 1, "mood": "sad" },
+      "s2": { "x": 450, "show": 1 },
+      "guard": { "pose": "stop" },
+      "err": { "show": 1 }
+    },
+    {
+      "caption": "Only s2 can use the String, preventing double-free bugs.",
+      "s1": { "show": 0 },
+      "s2": { "x": 450, "show": 1, "mood": "ok" },
+      "guard": { "pose": "go" },
+      "ok": { "show": 1 }
+    }
+  ]
+}
+
