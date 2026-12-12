@@ -1,0 +1,56 @@
+{
+  "ariaLabel": "Comparing C++, GC languages, and Rust memory safety",
+  "actors": [
+    { "id": "guard", "type": "guard", "x": 240, "label": "rustc" },
+    { "id": "cpu", "type": "chip", "x": 510, "label": "CPU", "color": "teal" },
+    { "id": "c_val", "type": "code", "x": 70, "label": "C++", "color": "grey" },
+    { "id": "gc_val", "type": "code", "x": 70, "label": "GC", "color": "yellow" },
+    { "id": "rust_val", "type": "code", "x": 70, "label": "Rust", "color": "orange" },
+    { "id": "crash", "type": "note", "x": 420, "y": 75, "label": "✗ runtime crash", "color": "red" },
+    { "id": "pause", "type": "note", "x": 310, "y": 75, "label": "✗ GC pause", "color": "yellow" },
+    { "id": "safe", "type": "note", "x": 160, "y": 75, "label": "✓ checked early", "color": "teal" },
+    { "id": "nogc", "type": "note", "x": 470, "y": 75, "label": "✓ zero GC pause", "color": "teal" }
+  ],
+  "steps": [
+    {
+      "caption": "C++ skips compile-time ownership checks and heads straight for the CPU.",
+      "c_val": { "x": 360, "show": 1 },
+      "gc_val": { "show": 0 },
+      "rust_val": { "show": 0 },
+      "guard": { "show": 0 }
+    },
+    {
+      "caption": "A dangling pointer slips through and crashes at runtime.",
+      "c_val": { "x": 430, "mood": "sad", "show": 1 },
+      "gc_val": { "show": 0 },
+      "rust_val": { "show": 0 },
+      "guard": { "show": 0 },
+      "crash": { "show": 1 }
+    },
+    {
+      "caption": "Garbage-collected languages stay safe, but pause your program to sweep memory.",
+      "c_val": { "show": 0 },
+      "gc_val": { "x": 300, "mood": "sad", "show": 1 },
+      "rust_val": { "show": 0 },
+      "guard": { "show": 0 },
+      "pause": { "show": 1 }
+    },
+    {
+      "caption": "Rust checks ownership at compile time, before any binary is built.",
+      "c_val": { "show": 0 },
+      "gc_val": { "show": 0 },
+      "rust_val": { "x": 155, "show": 1 },
+      "guard": { "show": 1, "pose": "go" },
+      "safe": { "show": 1 }
+    },
+    {
+      "caption": "Checked Rust code runs natively on the CPU with zero GC pauses.",
+      "c_val": { "show": 0 },
+      "gc_val": { "show": 0 },
+      "rust_val": { "x": 510, "y": 210, "form": "binary", "show": 1 },
+      "guard": { "show": 1, "pose": "go" },
+      "nogc": { "show": 1 }
+    }
+  ]
+}
+
