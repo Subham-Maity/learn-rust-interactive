@@ -8,6 +8,18 @@
 
 ## [Start Learning Live -> learn-rust-interactive.vercel.app](https://learn-rust-interactive.vercel.app)
 
+
+
+
+
+
+https://github.com/user-attachments/assets/616a68c8-dcee-440c-b7ac-bfa53ad081f0
+
+
+
+
+
+
 <img src="assets/cover.jpg" alt="Rust Mastery - Learn Rust by fighting the compiler" width="880" />
 
 <br/>
