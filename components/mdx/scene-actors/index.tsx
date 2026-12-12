@@ -87,6 +87,48 @@ export function ActorSprite({
         </>
       );
 
+    case 'box':
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <rect x={-48} y={-76} width={96} height={76} rx={6} />
+          </g>
+          <text className="s-full" y={-30}>
+            data
+          </text>
+          <text className="s-freed" y={-30}>
+            freed
+          </text>
+          <text y={30}>{actor.label}</text>
+        </>
+      );
+
+    case 'sweeper':
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <circle cx={0} cy={-125} r={22} />
+            <path d="M0 -103V-45L-18 0M0 -45L18 0M0 -88L28 -70M0 -80L22 -58M12 -92L52 -12M52 -12L38 0M52 -12L52 2M52 -12L66 -2M-8 -116Q0 -111 8 -116" />
+            <path className="scene-eye" d="M-8 -128h.1M8 -128h.1" />
+          </g>
+          <text y={30}>{actor.label}</text>
+        </>
+      );
+
+    case 'brace':
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <path
+              fill="none"
+              style={{ fill: 'none', strokeWidth: 6 }}
+              d="M-14 -130C14 -130 -6 -76 18 -65C-6 -54 14 0 -14 0"
+            />
+          </g>
+          <text y={30}>{actor.label}</text>
+        </>
+      );
+
     case 'note': {
       const w = actor.label.length * 12 + 24;
       return (

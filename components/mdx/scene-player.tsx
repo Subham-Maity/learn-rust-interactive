@@ -162,9 +162,10 @@ export function ScenePlayer({ scene }: { scene: SceneData }) {
             const show =
               ov.show !== undefined
                 ? Boolean(ov.show)
-                : actor.type === 'note'
+                : actor.type === 'note' || actor.hidden
                   ? false
                   : true;
+            const state = ov.state ?? 'full';
             const mood = ov.mood ?? 'ok';
             const form = ov.form ?? 'code';
             const pose = ov.pose ?? 'go';
@@ -178,6 +179,7 @@ export function ScenePlayer({ scene }: { scene: SceneData }) {
                 data-mood={mood}
                 data-form={form}
                 data-pose={pose}
+                data-state={state}
                 style={{
                   color: COLOR_VAR[actor.color ?? 'ink'] ?? 'var(--scene-ink)',
                   transform: `translate(${x}px, ${y}px)`,

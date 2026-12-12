@@ -1,0 +1,52 @@
+{
+  "ariaLabel": "Who frees memory in C and C++, in garbage collected languages, and in Rust",
+  "actors": [
+    { "id": "brace", "type": "brace", "x": 250, "label": "end of scope", "color": "yellow", "hidden": true },
+    { "id": "gc", "type": "sweeper", "x": 310, "label": "collector", "color": "yellow", "hidden": true },
+    { "id": "mem", "type": "box", "x": 440, "label": "memory", "color": "teal" },
+    { "id": "app", "type": "code", "x": 90, "label": "program", "color": "orange" },
+    { "id": "ask", "type": "note", "x": 130, "y": 75, "label": "who frees it?" },
+    { "id": "c", "type": "note", "x": 130, "y": 75, "label": "C and C++" },
+    { "id": "j", "type": "note", "x": 130, "y": 75, "label": "Java, Go, JS" },
+    { "id": "r", "type": "note", "x": 130, "y": 75, "label": "Rust", "color": "orange" },
+    { "id": "uaf", "type": "note", "x": 440, "y": 75, "label": "✗ use after free", "color": "red" },
+    { "id": "wait", "type": "note", "x": 440, "y": 75, "label": "program may pause", "color": "yellow" },
+    { "id": "ok", "type": "note", "x": 440, "y": 75, "label": "✓ freed at }", "color": "teal" }
+  ],
+  "steps": [
+    {
+      "caption": "Your program takes some memory. Someone has to give it back. Who?",
+      "ask": { "show": 1 }
+    },
+    {
+      "caption": "C and C++: you can free it by hand. Touch it afterwards and you have a bug.",
+      "c": { "show": 1 },
+      "app": { "x": 350, "mood": "sad" },
+      "mem": { "state": "freed" },
+      "uaf": { "show": 1 }
+    },
+    {
+      "caption": "Java, Go and JS: a collector frees it for you, but it works while you run.",
+      "j": { "show": 1 },
+      "app": { "x": 70, "mood": "sad" },
+      "gc": { "show": 1 },
+      "mem": { "state": "freed" },
+      "wait": { "show": 1 }
+    },
+    {
+      "caption": "Rust: the compiler works out where to free it, before the program ever runs.",
+      "r": { "show": 1 },
+      "app": { "x": 110 },
+      "brace": { "show": 1 }
+    },
+    {
+      "caption": "The program reaches that closing brace and the memory is freed. No collector.",
+      "r": { "show": 1 },
+      "app": { "x": 355 },
+      "brace": { "show": 1 },
+      "mem": { "state": "freed" },
+      "ok": { "show": 1 }
+    }
+  ]
+}
+

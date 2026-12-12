@@ -11,7 +11,16 @@ export const MAX_SCENE_CAPTION_LEN = 110;
 export const MIN_SCENE_STEPS = 3;
 export const MAX_SCENE_STEPS = 6;
 
-export const SceneActorType = z.enum(['guard', 'machine', 'chip', 'code', 'note']);
+export const SceneActorType = z.enum([
+  'guard',
+  'machine',
+  'chip',
+  'code',
+  'box',
+  'sweeper',
+  'brace',
+  'note',
+]);
 export type SceneActorType = z.infer<typeof SceneActorType>;
 
 export const SceneActorColor = z.enum([
@@ -31,6 +40,7 @@ export const SceneActorSchema = z.object({
   y: z.number().optional(),
   label: z.string().min(1),
   color: SceneActorColor.optional(),
+  hidden: z.boolean().optional(),
 });
 export type SceneActor = z.infer<typeof SceneActorSchema>;
 
@@ -42,6 +52,7 @@ export const SceneActorOverrideSchema = z.object({
   form: z.enum(['code', 'binary']).optional(),
   pose: z.enum(['go', 'stop']).optional(),
   busy: z.union([z.literal(0), z.literal(1), z.boolean()]).optional(),
+  state: z.enum(['full', 'freed']).optional(),
 });
 export type SceneActorOverride = z.infer<typeof SceneActorOverrideSchema>;
 

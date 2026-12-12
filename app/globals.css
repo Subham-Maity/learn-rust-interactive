@@ -241,3 +241,13 @@ code {
 [data-pose="stop"] .pose-go {
   display: none;
 }
+[data-state="full"] .s-freed,
+[data-state="freed"] .s-full {
+  display: none;
+}
+[data-state="freed"] {
+  color: #8b93a1 !important;
+}
+[data-state="freed"] rect {
+  stroke-dasharray: 9 9;
+}

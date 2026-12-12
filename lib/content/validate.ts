@@ -149,7 +149,9 @@ export function validateContentTree(options: {
 
       const sceneRegex = /<Scene\b([^>]*)>/g;
       let sMatch: RegExpExecArray | null;
+      let sceneCount = 0;
       while ((sMatch = sceneRegex.exec(content)) !== null) {
+        sceneCount += 1;
         const attrs = sMatch[1] ?? '';
         const srcMatch = /\bsrc=["']([^"']+)["']/.exec(attrs);
         if (!srcMatch || !srcMatch[1].trim()) {
@@ -197,6 +199,13 @@ export function validateContentTree(options: {
             message: `${srcMatch[1]}: ${err instanceof Error ? err.message : 'Invalid JSON'}`,
           });
         }
+      }
+      if (sceneCount > 2) {
+        issues.push({
+          file: relPath,
+          rule: 'scene-max-count',
+          message: `Topic has ${sceneCount} <Scene> blocks; maximum 2 allowed per topic`,
+        });
       }
 
       const { gameIds, questionIds } = extractIdsFromMdx(content);
