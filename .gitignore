@@ -41,3 +41,6 @@ next-env.d.ts
 plan.md
 .agent/
 
+# local visual tooling (D2, RustViz, cargo/rustup)
+.tools/
+

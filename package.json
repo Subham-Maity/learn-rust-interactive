@@ -12,7 +12,9 @@
     "test:e2e": "playwright test",
     "content:sync": "tsx scripts/sync-curriculum.ts",
     "content:validate": "tsx scripts/validate-content.ts",
-    "chapter:new": "tsx scripts/scaffold-chapter.ts"
+    "chapter:new": "tsx scripts/scaffold-chapter.ts",
+    "visuals:setup": "tsx scripts/visuals/setup.ts",
+    "visuals:render": "tsx scripts/visuals/render.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

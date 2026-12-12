@@ -1,0 +1,64 @@
+vars: {
+  d2-config: {
+    pad: 24
+    animate-interval: 1600
+  }
+}
+
+direction: down
+
+src: "main.rs\n(Rust source)" {
+  style.fill: "#171d24"
+  style.stroke: "#ff7a33"
+  style.font-color: "#ece7da"
+  style.font-size: 20
+}
+
+rustc: "rustc\n(ownership + borrow check)" {
+  style.fill: "#171d24"
+  style.stroke: "#86a8e7"
+  style.font-color: "#ece7da"
+  style.font-size: 20
+}
+
+llvm: "LLVM\n(AOT machine code)" {
+  style.fill: "#171d24"
+  style.stroke: "#e0b04c"
+  style.font-color: "#ece7da"
+  style.font-size: 20
+}
+
+bin: "Native Binary\n(runs on CPU, no VM)" {
+  style.fill: "#171d24"
+  style.stroke: "#46cdb0"
+  style.font-color: "#ece7da"
+  style.font-size: 20
+}
+
+steps: {
+  1: {
+    src -> rustc: "1. Parse & check" {
+      style.stroke: "#ff7a33"
+      style.font-color: "#ff7a33"
+      style.font-size: 18
+    }
+  }
+  2: {
+    src -> rustc: "1. Parse & check"
+    rustc -> llvm: "2. Safe MIR -> IR" {
+      style.stroke: "#ff7a33"
+      style.font-color: "#ff7a33"
+      style.font-size: 18
+    }
+  }
+  3: {
+    src -> rustc: "1. Parse & check"
+    rustc -> llvm: "2. Safe MIR -> IR"
+    llvm -> bin: "3. Direct machine code" {
+      style.stroke: "#46cdb0"
+      style.font-color: "#46cdb0"
+      style.font-size: 18
+    }
+  }
+}
+

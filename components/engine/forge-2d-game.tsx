@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import {
   ArrowCounterClockwise,
@@ -94,12 +94,6 @@ export function Forge2DGame({
     text: string;
   } | null>(null);
   const [cleared, setCleared] = useState(isDone);
-
-  useEffect(() => {
-    if (isDone) {
-      setCleared(true);
-    }
-  }, [isDone]);
 
   const coords = useMemo(() => getStationCoords(Math.min(nodes.length, 4)), [nodes.length]);
   const visibleNodes = useMemo(() => nodes.slice(0, 4), [nodes]);

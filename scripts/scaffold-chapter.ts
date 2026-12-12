@@ -240,6 +240,9 @@ published: false
 
 <Learn>
 ${learnBlock}
+{/* Optional visual slot (see section 6 of plan.md):
+<Visual src="/visuals/${String(phase.id).padStart(2, '0')}-${phase.slug}/${topic.id}-${topic.slug}/diagram.svg" alt="..." caption="..." />
+*/}
 </Learn>
 
 <Why>

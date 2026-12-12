@@ -146,6 +146,37 @@ export function validateContentTree(options: {
         }
       }
 
+      const visualRegex = /<Visual\b([^>]*)>/g;
+      let vMatch: RegExpExecArray | null;
+      while ((vMatch = visualRegex.exec(content)) !== null) {
+        const attrs = vMatch[1] ?? '';
+        const srcMatch = /\bsrc=["']([^"']+)["']/.exec(attrs);
+        const altMatch = /\balt=["']([^"']+)["']/.exec(attrs);
+        if (!altMatch || !altMatch[1].trim()) {
+          issues.push({
+            file: relPath,
+            rule: 'visual-missing-alt',
+            message: '<Visual> must include a non-empty alt attribute',
+          });
+        }
+        if (!srcMatch || !srcMatch[1].trim()) {
+          issues.push({
+            file: relPath,
+            rule: 'visual-missing-src',
+            message: '<Visual> must include a src attribute',
+          });
+        } else {
+          const publicFile = path.join(process.cwd(), 'public', srcMatch[1].replace(/^\//, ''));
+          if (!fs.existsSync(publicFile)) {
+            issues.push({
+              file: relPath,
+              rule: 'visual-missing-file',
+              message: `<Visual> src "${srcMatch[1]}" does not exist in public/`,
+            });
+          }
+        }
+      }
+
       const { gameIds, questionIds } = extractIdsFromMdx(content);
       if (gameIds.length < 1) {
         issues.push({
