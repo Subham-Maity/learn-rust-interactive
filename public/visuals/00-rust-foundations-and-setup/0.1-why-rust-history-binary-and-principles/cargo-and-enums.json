@@ -1,0 +1,29 @@
+{
+  "ariaLabel": "Explicit Result error handling vs silent null bugs",
+  "actors": [
+    { "id": "guard", "type": "guard", "x": 250, "label": "match" },
+    { "id": "req", "type": "code", "x": 75, "label": "Result", "color": "orange" },
+    { "id": "cpu", "type": "chip", "x": 500, "label": "App", "color": "teal" },
+    { "id": "err_note", "type": "note", "x": 250, "y": 75, "label": "Err handled!", "color": "yellow" },
+    { "id": "ok_note", "type": "note", "x": 470, "y": 75, "label": "✓ no silent null", "color": "teal" }
+  ],
+  "steps": [
+    {
+      "caption": "A fallible function returns Result<T, E> instead of a raw null pointer.",
+      "req": { "x": 75, "show": 1 }
+    },
+    {
+      "caption": "The compiler forces you to handle both Ok and Err before using the value.",
+      "req": { "x": 175, "show": 1 },
+      "guard": { "pose": "stop" },
+      "err_note": { "show": 1 }
+    },
+    {
+      "caption": "Once both branches are handled, the safe value proceeds to your app.",
+      "req": { "x": 500, "y": 210, "form": "binary", "show": 1 },
+      "guard": { "pose": "go" },
+      "ok_note": { "show": 1 }
+    }
+  ]
+}
+
