@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { TopicFrontmatter, BossFrontmatter, PhaseFrontmatter } from './schema';
+import { SceneDataSchema, findOutOfBoundsActors } from './scene-schema';
 import { extractIdsFromMdx } from './loader';
 import { getAllPhases } from '@/lib/curriculum/selectors';
 
@@ -146,34 +147,55 @@ export function validateContentTree(options: {
         }
       }
 
-      const visualRegex = /<Visual\b([^>]*)>/g;
-      let vMatch: RegExpExecArray | null;
-      while ((vMatch = visualRegex.exec(content)) !== null) {
-        const attrs = vMatch[1] ?? '';
+      const sceneRegex = /<Scene\b([^>]*)>/g;
+      let sMatch: RegExpExecArray | null;
+      while ((sMatch = sceneRegex.exec(content)) !== null) {
+        const attrs = sMatch[1] ?? '';
         const srcMatch = /\bsrc=["']([^"']+)["']/.exec(attrs);
-        const altMatch = /\balt=["']([^"']+)["']/.exec(attrs);
-        if (!altMatch || !altMatch[1].trim()) {
-          issues.push({
-            file: relPath,
-            rule: 'visual-missing-alt',
-            message: '<Visual> must include a non-empty alt attribute',
-          });
-        }
         if (!srcMatch || !srcMatch[1].trim()) {
           issues.push({
             file: relPath,
-            rule: 'visual-missing-src',
-            message: '<Visual> must include a src attribute',
+            rule: 'scene-missing-src',
+            message: '<Scene> must include a src attribute',
           });
-        } else {
-          const publicFile = path.join(process.cwd(), 'public', srcMatch[1].replace(/^\//, ''));
-          if (!fs.existsSync(publicFile)) {
+          continue;
+        }
+        const publicFile = path.join(process.cwd(), 'public', srcMatch[1].replace(/^\//, ''));
+        if (!fs.existsSync(publicFile)) {
+          issues.push({
+            file: relPath,
+            rule: 'scene-missing-file',
+            message: `<Scene> src "${srcMatch[1]}" does not exist in public/`,
+          });
+          continue;
+        }
+        try {
+          const parsedJson: unknown = JSON.parse(fs.readFileSync(publicFile, 'utf-8'));
+          const parsedScene = SceneDataSchema.safeParse(parsedJson);
+          if (!parsedScene.success) {
             issues.push({
               file: relPath,
-              rule: 'visual-missing-file',
-              message: `<Visual> src "${srcMatch[1]}" does not exist in public/`,
+              rule: 'scene-invalid-schema',
+              message: `${srcMatch[1]}: ${parsedScene.error.issues
+                .map((i) => `${i.path.join('.')}: ${i.message}`)
+                .join('; ')}`,
+            });
+            continue;
+          }
+          const boundsErrors = findOutOfBoundsActors(parsedScene.data);
+          for (const errMsg of boundsErrors) {
+            issues.push({
+              file: relPath,
+              rule: 'scene-out-of-bounds',
+              message: `${srcMatch[1]}: ${errMsg}`,
             });
           }
+        } catch (err) {
+          issues.push({
+            file: relPath,
+            rule: 'scene-invalid-json',
+            message: `${srcMatch[1]}: ${err instanceof Error ? err.message : 'Invalid JSON'}`,
+          });
         }
       }
 

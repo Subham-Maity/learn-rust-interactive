@@ -174,4 +174,70 @@ code {
   * {
     scroll-behavior: auto !important;
   }
+  .scene-figure * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Interactive Teaching Scene */
+.scene-figure {
+  --scene-panel: #151a21;
+  --scene-ink: #e8e2d6;
+  --scene-line: #2a323d;
+  --scene-orange: #ff8a4c;
+  --scene-teal: #3ecfae;
+  --scene-red: #ff6b6b;
+  --scene-yellow: #f2b84b;
+  --scene-grey: #8d97a5;
+}
+.scene-svg {
+  font-family: var(--font-patrick-hand), "Patrick Hand", "Comic Sans MS", cursive;
+}
+.scene-svg text {
+  fill: currentColor;
+  font-size: 23px;
+  text-anchor: middle;
+}
+.scene-ink {
+  fill: var(--scene-panel);
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene-eye {
+  stroke-width: 7;
+}
+.scene-actor {
+  transition: transform 1.4s ease-in-out, opacity 0.5s;
+}
+.scene-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.scene-walking .scene-leg {
+  animation: scene-swing 0.28s linear infinite alternate;
+}
+.scene-gear {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.scene-busy .scene-gear {
+  animation: scene-spin 1.8s linear infinite;
+}
+@keyframes scene-swing {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(24deg); }
+}
+@keyframes scene-spin {
+  to { transform: rotate(360deg); }
+}
+[data-form="code"] .form-binary,
+[data-form="binary"] .form-code,
+[data-mood="ok"] .m-sad,
+[data-mood="sad"] .m-ok,
+[data-pose="go"] .pose-stop,
+[data-pose="stop"] .pose-go {
+  display: none;
 }

@@ -1,0 +1,39 @@
+{
+  "ariaLabel": "Your code walks past rustc, through LLVM, and runs on the CPU",
+  "actors": [
+    { "id": "guard", "type": "guard", "x": 230, "label": "rustc" },
+    { "id": "llvm", "type": "machine", "x": 380, "label": "LLVM", "color": "yellow" },
+    { "id": "cpu", "type": "chip", "x": 520, "label": "CPU", "color": "teal" },
+    { "id": "hero", "type": "code", "x": 65, "label": "main.rs", "color": "orange" },
+    { "id": "bad", "type": "note", "x": 150, "y": 75, "label": "✗ used after move", "color": "red" },
+    { "id": "good", "type": "note", "x": 150, "y": 75, "label": "✓ checks pass", "color": "teal" },
+    { "id": "novm", "type": "note", "x": 480, "y": 75, "label": "no VM, no GC", "color": "teal" }
+  ],
+  "steps": [
+    {
+      "caption": "You write main.rs. Right now it is only text, so the CPU cannot run it."
+    },
+    {
+      "caption": "rustc checks it first. This code uses a value after moving it, so it stops here.",
+      "hero": { "x": 142, "mood": "sad" },
+      "guard": { "pose": "stop" },
+      "bad": { "show": 1 }
+    },
+    {
+      "caption": "You fix the bug and the checks pass. No binary exists until they do.",
+      "hero": { "x": 150 },
+      "good": { "show": 1 }
+    },
+    {
+      "caption": "rustc hands the checked code to LLVM, which turns it into machine code.",
+      "hero": { "x": 380, "show": 0 },
+      "llvm": { "busy": 1 }
+    },
+    {
+      "caption": "Out comes a native binary. The CPU runs it directly.",
+      "hero": { "x": 520, "y": 210, "form": "binary" },
+      "novm": { "show": 1 }
+    }
+  ]
+}
+

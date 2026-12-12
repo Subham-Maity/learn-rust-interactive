@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Source_Serif_4, JetBrains_Mono } from "next/font/google";
+import { Archivo, Source_Serif_4, JetBrains_Mono, Patrick_Hand } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -26,6 +26,13 @@ const sourceSerif = Source_Serif_4({
 const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-jetbrains",
+  display: "swap",
+});
+
+const patrickHand = Patrick_Hand({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-patrick-hand",
   display: "swap",
 });
 
@@ -80,6 +87,7 @@ export default function RootLayout({
         archivo.variable,
         sourceSerif.variable,
         jetbrainsMono.variable,
+        patrickHand.variable,
       )}
     >
       <body className="min-h-full flex flex-col bg-anvil text-chalk font-sans">

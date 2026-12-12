@@ -4,7 +4,7 @@ import { CodeStatic } from './code-static';
 import { Callout } from './callout';
 import { Faq, FaqItem } from './faq';
 import { TsVsRust, Learn, Why, DropHabit } from './lesson-sections';
-import { Visual } from './visual';
+import { Scene } from './scene';
 import { CompilerFight } from '@/components/engine/compiler-fight';
 import { PredictIt } from '@/components/engine/predict-it';
 import { BuildIt } from '@/components/engine/build-it';
@@ -72,7 +72,7 @@ export const mdxComponents = {
   Learn,
   Why,
   DropHabit,
-  Visual,
+  Scene,
   CompilerFight,
   PredictIt,
   BuildIt,
