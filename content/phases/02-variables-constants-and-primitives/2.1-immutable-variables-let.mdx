@@ -3,12 +3,16 @@ id: "2.1"
 phase: 2
 order: 1
 title: "Immutable Variables (`let`)"
-summary: "Immutable Variables (`let`) - Default immutability prevents accidental state changes across long functions."
-published: false
+summary: "Bind stack values with let, rely on strict type inference, and silence unused bindings with an underscore."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
 - `let x = 5;` binds a name to a value that cannot be reassigned by default.
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.1-immutable-variables-let/glued-name.json" />
 - Primitive variables live on the stack (fast fixed-size function memory) unless stored on the heap.
 - Type inference (compiler deducing types automatically from surrounding code) saves typing without losing strict safety.
 - Unused bindings trigger warnings unless you start the name with `_`, like `_unused`.
@@ -18,15 +22,17 @@ published: false
 Default immutability prevents accidental state changes across long functions.
 </Why>
 
-<DropHabit>
-Stop assuming `const` freezes inner object fields or defaulting to `let` expecting reassignment later.
+<DropHabit habit="Assuming const freezes inner object fields or defaulting to let expecting reassignment later.">
+In Rust, `let` means immutable by default. If you need a new value, bind a new name or opt into `mut` explicitly.
 </DropHabit>
 
 <CompilerFight
   id="compiler-fight-a"
   expectedError="E0384"
-  goal="print `3` then `4`."
-  rule="keep bindings immutable by introducing a new variable name or computing directly."
+  goalStdout={"3\n4"}
+  forbid={["mut"]}
+  goal="Print 3 then 4 without adding mut."
+  rule="Keep bindings immutable by introducing a new variable name or computing directly."
 >
 ```rust
 fn main() {
@@ -42,13 +48,83 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo clippy -- -D warnings` and `cargo run` exit `0` printing one line with zero warnings." }
+    { cmd: "cargo clippy -- -D warnings", expect: "Exits 0 with zero warnings (including unused variable warnings)" },
+    { cmd: "cargo run --quiet", expect: "Prints task_id, priority_level, and is_active on one line" }
   ]}
   winCondition="`cargo clippy -- -D warnings` and `cargo run` exit `0` printing one line with zero warnings."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="memory"
+  title="2D Stack Binding Inspector"
+  subtitle="Route each binding scenario to the exact Rust rule."
+  nodes={[
+    { id: "let-bind", label: "let x = 5;", sublabel: "immutable stack binding" },
+    { id: "e0384", label: "error[E0384]", sublabel: "reassignment rejected" },
+    { id: "underscore", label: "_placeholder", sublabel: "silences unused warning" },
+    { id: "infer", label: "type inference", sublabel: "deduced at compile time" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "let x = 5;",
+      mission: "Bind a fixed-size primitive value on the stack that cannot be reassigned.",
+      targetNodeId: "let-bind",
+      outputLabel: "bound ✓",
+      insight: "let creates an immutable binding by default."
+    },
+    {
+      id: "w2",
+      packet: "x = 6;",
+      mission: "Attempt to reassign an immutable binding without mut.",
+      targetNodeId: "e0384",
+      outputLabel: "E0384 blocked",
+      insight: "The compiler rejects reassignment to immutable bindings with E0384."
+    },
+    {
+      id: "w3",
+      packet: "let _draft = 1;",
+      mission: "Keep an intentionally unused binding without triggering compiler warnings.",
+      targetNodeId: "underscore",
+      outputLabel: "zero warnings ✓",
+      insight: "Prefixing a binding name with _ tells rustc the unused binding is intentional."
+    },
+    {
+      id: "w4",
+      packet: "let n = 42;",
+      mission: "Let the compiler deduce the concrete type from usage without sacrificing static safety.",
+      targetNodeId: "infer",
+      outputLabel: "i32 inferred ✓",
+      insight: "Type inference deduces concrete types at compile time with zero runtime ambiguity."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">What does `let x = 10;` disallow by default?</Q>
-<Q id="q-2">How do you silence a warning on an intentionally unused binding?</Q>
-<Q id="q-3">Why is immutability the default rather than opt-in?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "Reassigning x to a different value after it is bound",
+    "Reading x inside println! more than once",
+    "Storing x on the stack"
+  ]}
+  correctIndex={0}
+  explain="let x = 10; creates an immutable binding, so any later assignment like x = 20; fails to compile with E0384."
+>What does `let x = 10;` disallow by default?</Q>
+<Q
+  id="q-2"
+  type="code"
+  goalStdout="10"
+  require={["let _"]}
+  hint="Prefix the unused binding name with _ (for example, let _unused = 99;)."
+  starterCode={'fn main() {\n    let unused = 99;\n    let active = 10;\n    println!("{}", active);\n}'}
+  solution={'fn main() {\n    let _unused = 99;\n    let active = 10;\n    println!("{}", active);\n}'}
+>Silence the unused-variable warning on `unused` while printing `10`:</Q>
+<Q
+  id="q-3"
+  sampleAnswer="Default immutability makes it obvious which bindings never change, preventing accidental state mutations across long functions and making code easier to reason about."
+  hint="Think about accidental state changes and code readability."
+>Why is immutability the default rather than opt-in?</Q>
 </Checkpoint>

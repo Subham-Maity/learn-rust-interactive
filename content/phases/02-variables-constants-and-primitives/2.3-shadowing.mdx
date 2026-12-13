@@ -3,8 +3,10 @@ id: "2.3"
 phase: 2
 order: 3
 title: "Shadowing"
-summary: "Shadowing - Shadowing lets you refine values under one clear name while keeping the final binding immutable."
-published: false
+summary: "Re-declare bindings with let to transform types and isolate values inside inner block scopes."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -22,13 +24,13 @@ published: false
 Shadowing lets you refine values under one clear name while keeping the final binding immutable.
 </Why>
 
-<DropHabit>
-Stop inventing `rawInput`, `parsedInput`, `cleanInput` variable chains or reusing one mutable variable across types.
+<DropHabit habit="Inventing rawInput, parsedInput, cleanInput variable chains or reusing one mutable variable across types.">
+Use `let` shadowing to step a value through parsing or normalization under one clean name while keeping every step immutable.
 </DropHabit>
 
 <PredictIt
   id="predict-it-a"
-  expectNote="Predict It: Write down the exact two lines printed by this program before running `cargo run`."
+  expectNote="inner: 5 on line 1, outer: 10 on line 2 (inner shadow ends at })"
 >
 ```rust
 fn main() {
@@ -47,12 +49,77 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0`, prints `inner=6` then `final=4`, and uses zero `mut` keywords." }
+    { cmd: "cargo run --quiet", expect: "Prints inner=6 then final=4 using zero mut keywords" }
   ]}
   winCondition="`cargo run` exits `0`, prints `inner=6` then `final=4`, and uses zero `mut` keywords."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="memory"
+  title="2D Shadowing Scope Tracer"
+  subtitle="Trace which binding is active across same-scope shadows and inner blocks."
+  nodes={[
+    { id: "new-type", label: "let x = x.len();", sublabel: "new binding, new type" },
+    { id: "inner-only", label: "{ let x = ...; }", sublabel: "ends at closing }" },
+    { id: "outer-intact", label: "outer x intact", sublabel: "unmodified after block" },
+    { id: "hidden-prev", label: "old x unreachable", sublabel: "shadowed in same scope" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "let s = \"hi\"; let s = s.len();",
+      mission: "Reuse the name s while changing its type from &str to usize.",
+      targetNodeId: "new-type",
+      outputLabel: "usize bound ✓",
+      insight: "Shadowing creates a brand-new binding, so the type can change."
+    },
+    {
+      id: "w2",
+      packet: "{ let x = x + 1; }",
+      mission: "Shadow x inside a nested block.",
+      targetNodeId: "inner-only",
+      outputLabel: "scoped to block",
+      insight: "An inner shadow only exists until the closing brace }."
+    },
+    {
+      id: "w3",
+      packet: "println!(\"{x}\"); // after }",
+      mission: "Read x immediately after the inner shadowing block exits.",
+      targetNodeId: "outer-intact",
+      outputLabel: "original value ✓",
+      insight: "Once the inner block ends, the outer binding is visible again unchanged."
+    },
+    {
+      id: "w4",
+      packet: "let x = 1; let x = 2;",
+      mission: "Shadow x in the same scope and try to access the first 1.",
+      targetNodeId: "hidden-prev",
+      outputLabel: "1 is hidden",
+      insight: "In the same scope, the old binding can no longer be named."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">How does shadowing differ from `let mut` regarding types and blocks?</Q>
-<Q id="q-2">What value does an outer binding hold once an inner `{ let x = 9; }` block ends?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "Shadowing creates a new binding that can change types and stay scoped to a {} block, while mut mutates the same typed binding in place",
+    "Shadowing mutates the same memory slot in place, while mut allocates a new variable",
+    "There is no difference; let x = ... is shorthand for mut"
+  ]}
+  correctIndex={0}
+  explain="Shadowing with let allocates a fresh binding (which can have a different type and ends at }), whereas mut modifies the existing binding without changing its type."
+>How does shadowing differ from `let mut` regarding types and blocks?</Q>
+<Q
+  id="q-2"
+  type="code"
+  goalStdout={"inner=9\nouter=2"}
+  forbid={["mut"]}
+  hint="Use an inner { let x = 9; ... } block, then print x outside the block."
+  starterCode={'fn main() {\n    let x = 2;\n    // Add inner block shadowing x to 9\n    println!("outer={}", x);\n}'}
+  solution={'fn main() {\n    let x = 2;\n    {\n        let x = 9;\n        println!("inner={}", x);\n    }\n    println!("outer={}", x);\n}'}
+>Complete the code so it prints `inner=9` inside a block, then `outer=2` after the block ends:</Q>
 </Checkpoint>

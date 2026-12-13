@@ -3,8 +3,10 @@ id: "2.6"
 phase: 2
 order: 6
 title: "Integer Overflow Semantics"
-summary: "Integer Overflow Semantics - Unintended integer wraparound creates security bugs, while explicit overflow methods state your intent."
-published: false
+summary: "Predict debug overflow panics versus release wraparound and use checked, wrapping, and saturating methods."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -22,13 +24,13 @@ published: false
 Unintended integer wraparound creates security bugs, while explicit overflow methods state your intent.
 </Why>
 
-<DropHabit>
-Stop expecting huge integers to become `Infinity` or lose precision silently.
+<DropHabit habit="Expecting huge integers to become Infinity or lose precision silently.">
+Pick `checked_*`, `wrapping_*`, or `saturating_*` explicitly whenever arithmetic can reach a type's bounds so debug and `--release` builds behave identically.
 </DropHabit>
 
 <PredictIt
   id="predict-it-a"
-  expectNote="Predict It: Predict the exact exit behavior and output of this program under `cargo run` (debug) vs `cargo run --release`."
+  expectNote="Debug panics with attempt to add with overflow; --release wraps 260 mod 256 and prints 4."
 >
 ```rust
 fn add_u8(a: u8, b: u8) -> u8 {
@@ -46,12 +48,78 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "both `cargo run` and `cargo run --release` exit `0` and print `wrapping=4 saturating=255`." }
+    { cmd: "cargo run --quiet", expect: "Exits 0 and prints wrapping=4 saturating=255" },
+    { cmd: "cargo run --release --quiet", expect: "Exits 0 and prints wrapping=4 saturating=255" }
   ]}
-  winCondition="both `cargo run` and `cargo run --release` exit `0` and print `wrapping=4 saturating=255`."
+  winCondition="Both `cargo run` and `cargo run --release` exit `0` and print `wrapping=4 saturating=255`."
+/>
+
+<Forge2DGame
+  id="forge-2d-a"
+  mode="pipeline"
+  title="2D Overflow Strategy Router"
+  subtitle="Route each overflow scenario to the exact Rust behavior or method."
+  nodes={[
+    { id: "debug-panic", label: "debug panic", sublabel: "panics in debug build" },
+    { id: "checked", label: "checked_add", sublabel: "returns Option<T>" },
+    { id: "wrapping", label: "wrapping_add", sublabel: "two's-complement wrap" },
+    { id: "saturating", label: "saturating_add", sublabel: "clamps at MIN/MAX" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "250u8 + 10u8 (debug)",
+      mission: "Run plain + on u8 values whose sum exceeds 255 in a debug build.",
+      targetNodeId: "debug-panic",
+      outputLabel: "panic! ✓",
+      insight: "Debug builds insert overflow checks so bugs fail loudly right away."
+    },
+    {
+      id: "w2",
+      packet: "validate untrusted sum",
+      mission: "Detect overflow explicitly and return None instead of panicking or wrapping.",
+      targetNodeId: "checked",
+      outputLabel: "None on overflow",
+      insight: "checked_add returns Some(sum) on success or None if it overflows."
+    },
+    {
+      id: "w3",
+      packet: "hash / ring counter",
+      mission: "Guarantee two's-complement wraparound in both debug and release builds.",
+      targetNodeId: "wrapping",
+      outputLabel: "wraps mod 2^N",
+      insight: "wrapping_add makes wraparound explicit and consistent across build profiles."
+    },
+    {
+      id: "w4",
+      packet: "volume / health bar",
+      mission: "Clamp at the type's maximum value (255 for u8) instead of wrapping to 0.",
+      targetNodeId: "saturating",
+      outputLabel: "clamped at 255",
+      insight: "saturating_add stops at the type boundary rather than wrapping around."
+    }
+  ]}
 />
 
 <Checkpoint>
-<Q id="q-1">How does `a + b` overflow differ between debug mode and `--release` mode?</Q>
-<Q id="q-2">When should you pick `saturating_add` instead of `wrapping_add`?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "Debug mode panics on overflow; --release mode performs two's-complement wraparound",
+    "Debug mode wraps around; --release mode panics",
+    "Both modes convert the result to f64 Infinity"
+  ]}
+  correctIndex={0}
+  explain="Debug builds check for integer overflow and panic; --release builds omit those checks and wrap in two's complement."
+>How does `a + b` overflow differ between debug mode and `--release` mode?</Q>
+<Q
+  id="q-2"
+  type="code"
+  goalStdout="wrapping=4 saturating=255"
+  require={["wrapping_add", "saturating_add"]}
+  hint="Call x.wrapping_add(10) and x.saturating_add(10) and print them."
+  starterCode={'fn main() {\n    let x: u8 = 250;\n    // Print wrapping=4 saturating=255\n}'}
+  solution={'fn main() {\n    let x: u8 = 250;\n    println!("wrapping={} saturating={}", x.wrapping_add(10), x.saturating_add(10));\n}'}
+>Compute `wrapping_add(10)` and `saturating_add(10)` on `x = 250_u8` and print `wrapping=4 saturating=255`:</Q>
 </Checkpoint>

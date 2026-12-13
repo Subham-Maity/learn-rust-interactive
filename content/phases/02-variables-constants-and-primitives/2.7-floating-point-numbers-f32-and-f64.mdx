@@ -3,8 +3,10 @@ id: "2.7"
 phase: 2
 order: 7
 title: "Floating-Point Numbers (`f32` and `f64`)"
-summary: "Floating-Point Numbers (`f32` and `f64`) - Keeping integer math distinct from approximate binary floats prevents rounding bugs in IDs and totals."
-published: false
+summary: "Separate exact integer division from approximate IEEE-754 floats and handle rounding tolerances."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -22,15 +24,17 @@ published: false
 Keeping integer math distinct from approximate binary floats prevents rounding bugs in IDs and totals.
 </Why>
 
-<DropHabit>
-Stop dividing integers expecting decimals or testing `0.1 + 0.2 == 0.3`.
+<DropHabit habit="Dividing integers expecting decimals or testing 0.1 + 0.2 == 0.3.">
+Use float literals or explicit `as f64` casts when you want fractional division, and compare float results using a tolerance like `.abs() < 1e-12`.
 </DropHabit>
 
 <CompilerFight
   id="compiler-fight-a"
   expectedError="E0277"
-  goal="keep `base = 10` (`i32`) and `bonus = 2.5"
-  rule="convert explicitly on the addition line."
+  goalStdout="Total weight: 12.5"
+  require={["base: i32", "bonus: f64"]}
+  goal="Print Total weight: 12.5 while keeping base = 10 (i32) and bonus = 2.5 (f64)."
+  rule="Convert explicitly on the addition line."
 >
 ```rust
 fn main() {
@@ -46,12 +50,79 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and ends with `true`." }
+    { cmd: "cargo run --quiet", expect: "Exits 0 and ends with true" }
   ]}
   winCondition="`cargo run` exits `0` and ends with `true`."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="memory"
+  title="2D Float vs Integer Lab"
+  subtitle="Classify each expression by its exact Rust result or compiler verdict."
+  nodes={[
+    { id: "f64-def", label: "f64", sublabel: "default float literal" },
+    { id: "int-div", label: "2 (truncated)", sublabel: "integer division" },
+    { id: "no-mix", label: "error[E0277]", sublabel: "i32 + f64 rejected" },
+    { id: "eps", label: "abs() < 1e-12", sublabel: "tolerance comparison" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "let rate = 3.5;",
+      mission: "Determine the default type inferred for an unsuffixed decimal literal.",
+      targetNodeId: "f64-def",
+      outputLabel: "f64 (8 bytes)",
+      insight: "Unsuffixed floating-point literals default to f64."
+    },
+    {
+      id: "w2",
+      packet: "5 / 2",
+      mission: "Divide two integers in Rust.",
+      targetNodeId: "int-div",
+      outputLabel: "2 ✓",
+      insight: "Integer division truncates toward zero, dropping the .5."
+    },
+    {
+      id: "w3",
+      packet: "10_i32 + 2.5_f64",
+      mission: "Add an integer and a float without casting.",
+      targetNodeId: "no-mix",
+      outputLabel: "E0277 blocked",
+      insight: "Rust requires explicit conversion before mixing integers and floats."
+    },
+    {
+      id: "w4",
+      packet: "(0.1 + 0.2 - 0.3).abs()",
+      mission: "Compare binary floating-point results safely after rounding.",
+      targetNodeId: "eps",
+      outputLabel: "within epsilon ✓",
+      insight: "Binary floats cannot represent 0.1 or 0.2 exactly, so check against a small epsilon."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">What is the default type of `3.5`?</Q>
-<Q id="q-2">What does `7 / 2` evaluate to in Rust?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "f64",
+    "f32",
+    "i64"
+  ]}
+  correctIndex={0}
+  explain="Floating-point literals without a suffix default to f64 (64-bit IEEE-754 double precision)."
+>What is the default type of `3.5`?</Q>
+<Q
+  id="q-2"
+  type="mcq"
+  options={[
+    "3 (integer division drops the fractional part toward zero)",
+    "3.5",
+    "4"
+  ]}
+  correctIndex={0}
+  explain="Both 7 and 2 are integers, so Rust performs integer division and truncates 3.5 to 3."
+>What does `7 / 2` evaluate to in Rust?</Q>
 </Checkpoint>

@@ -3,8 +3,10 @@ id: "2.2"
 phase: 2
 order: 2
 title: "Mutability (`mut`)"
-summary: "Mutability (`mut`) - Explicit `mut` lets reviewers spot every mutation site in a function at a glance."
-published: false
+summary: "Opt into in-place mutation with mut while keeping each binding's static type fixed."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -21,15 +23,17 @@ published: false
 Explicit `mut` lets reviewers spot every mutation site in a function at a glance.
 </Why>
 
-<DropHabit>
-Stop making every variable mutable when an expression or immutable binding works.
+<DropHabit habit="Making every variable mutable when an expression or immutable binding works.">
+Reserve `mut` for bindings that genuinely change in place; use immutable `let` bindings everywhere else so readers immediately see where state changes.
 </DropHabit>
 
 <CompilerFight
   id="compiler-fight-a"
   expectedError="E0384"
-  goal="compute `5 + 10`."
-  rule="put `mut` only on `total`, not `step`."
+  goalStdout="Total: 15"
+  require={["let mut total", "let step"]}
+  goal="Compute 5 + 10 and print Total: 15."
+  rule="Put mut only on total, not step."
 >
 ```rust
 fn main() {
@@ -45,12 +49,73 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0`, prints `0`, `2`, `7`, `6` on separate lines, and compiles with zero `unused_mut` warnings." }
+    { cmd: "cargo run --quiet", expect: "Prints 0, 2, 7, 6 on separate lines with zero unused_mut warnings" }
   ]}
   winCondition="`cargo run` exits `0`, prints `0`, `2`, `7`, `6` on separate lines, and compiles with zero `unused_mut` warnings."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="memory"
+  title="2D Mutability Gate"
+  subtitle="Match each mutability operation to the compiler's exact verdict."
+  nodes={[
+    { id: "mut-ok", label: "let mut x = 0;", sublabel: "in-place mutation allowed" },
+    { id: "type-lock", label: "error[E0308]", sublabel: "static type stays fixed" },
+    { id: "unused-mut", label: "unused_mut warn", sublabel: "mut never mutated" },
+    { id: "e0384", label: "error[E0384]", sublabel: "missing mut keyword" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "let mut n = 1; n += 2;",
+      mission: "Update a numeric binding in place after marking it mut.",
+      targetNodeId: "mut-ok",
+      outputLabel: "n == 3 ✓",
+      insight: "mut unlocks reassignment and compound assignment on that binding."
+    },
+    {
+      id: "w2",
+      packet: "let mut x = 5; x = \"hi\";",
+      mission: "Attempt to assign a string slice into a mutable i32 binding.",
+      targetNodeId: "type-lock",
+      outputLabel: "E0308 rejected",
+      insight: "mut allows changing the value, never the static type."
+    },
+    {
+      id: "w3",
+      packet: "let mut id = 7; println!(\"{id}\");",
+      mission: "Mark a binding mut and only ever read it.",
+      targetNodeId: "unused-mut",
+      outputLabel: "warning emitted",
+      insight: "The compiler warns with unused_mut so you remove unnecessary mutability."
+    },
+    {
+      id: "w4",
+      packet: "let sum = 0; sum = 5;",
+      mission: "Reassign a binding declared without mut.",
+      targetNodeId: "e0384",
+      outputLabel: "E0384 blocked",
+      insight: "Without mut, reassignment is rejected at compile time."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">Can `let mut x = 5;` later be assigned `"hello"`? Why or why not?</Q>
-<Q id="q-2">What warning appears if you mark a binding `mut` without mutating it?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "No, mut lets you change the value, not the static type of the binding",
+    "Yes, mut allows a variable to hold any type at runtime",
+    "Yes, as long as both types are stack primitives"
+  ]}
+  correctIndex={0}
+  explain="Rust is statically typed. Marking x as mut allows changing its i32 value, never turning an i32 binding into &str."
+>Can `let mut x = 5;` later be assigned `"hello"`? Why or why not?</Q>
+<Q
+  id="q-2"
+  sampleAnswer="The compiler emits an unused_mut warning telling you that the variable does not need to be mutable and suggesting you remove mut."
+  hint="It is a compiler warning named after the unnecessary keyword."
+>What warning appears if you mark a binding `mut` without mutating it?</Q>
 </Checkpoint>

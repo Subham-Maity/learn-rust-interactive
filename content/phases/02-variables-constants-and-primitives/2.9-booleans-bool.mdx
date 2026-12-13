@@ -3,8 +3,10 @@ id: "2.9"
 phase: 2
 order: 9
 title: "Booleans (`bool`)"
-summary: "Booleans (`bool`) - Strict booleans prevent `0`, empty strings, and `NaN` from slipping past `if` checks."
-published: false
+summary: "Use strict 1-byte bool values and explicit comparisons without truthy or falsy coercion."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -20,15 +22,17 @@ published: false
 Strict booleans prevent `0`, empty strings, and `NaN` from slipping past `if` checks.
 </Why>
 
-<DropHabit>
-Stop writing `if items.length` or `if flag` on non-boolean expressions.
+<DropHabit habit="Writing if items.length or if flag on non-boolean expressions.">
+Write explicit boolean conditions such as `pending > 0` or `!text.is_empty()` so every branch condition is unmistakably `bool`.
 </DropHabit>
 
 <CompilerFight
   id="compiler-fight-a"
   expectedError="E0308"
-  goal="print `Work remaining` when `pending > 0`."
-  rule="keep `pending` as `u32`."
+  goalStdout="Work remaining"
+  require={["pending: u32"]}
+  goal="Print Work remaining when pending > 0."
+  rule="Keep pending as u32."
 >
 ```rust
 fn main() {
@@ -44,12 +48,73 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and prints `true 1`." }
+    { cmd: "cargo run --quiet", expect: "Exits 0 and prints true 1" }
   ]}
   winCondition="`cargo run` exits `0` and prints `true 1`."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="pipeline"
+  title="2D Boolean Gate"
+  subtitle="Route each condition or cast to whether Rust allows it."
+  nodes={[
+    { id: "bool-pass", label: "bool passes", sublabel: "true or false" },
+    { id: "no-truthy", label: "error[E0308]", sublabel: "no truthy/falsy" },
+    { id: "bool-to-u8", label: "true as u8 -> 1", sublabel: "valid 1-way cast" },
+    { id: "no-int-bool", label: "1 as bool denied", sublabel: "int -> bool forbidden" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "if pending > 0",
+      mission: "Use a comparison expression producing bool inside an if condition.",
+      targetNodeId: "bool-pass",
+      outputLabel: "compiles ✓",
+      insight: "Comparisons like > evaluate to bool, which if requires."
+    },
+    {
+      id: "w2",
+      packet: "if pending",
+      mission: "Pass a u32 directly as an if condition.",
+      targetNodeId: "no-truthy",
+      outputLabel: "E0308 blocked",
+      insight: "Rust has no truthy or falsy values; integers cannot be used as booleans."
+    },
+    {
+      id: "w3",
+      packet: "should_run as u8",
+      mission: "Convert a bool to 0 or 1 as an integer.",
+      targetNodeId: "bool-to-u8",
+      outputLabel: "0 or 1 ✓",
+      insight: "Casting bool to an integer produces 0 for false and 1 for true."
+    },
+    {
+      id: "w4",
+      packet: "1_u8 as bool",
+      mission: "Attempt to cast an integer back into a bool.",
+      targetNodeId: "no-int-bool",
+      outputLabel: "compile error",
+      insight: "Casting an integer to bool with as is forbidden in Rust."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">Why does `if 1 { }` fail to compile in Rust?</Q>
-<Q id="q-2">Can you write `1 as bool`? Why or why not?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "Rust requires an explicit bool condition and rejects truthy/falsy integers (E0308)",
+    "1 is only valid as a u8, not an i32",
+    "if statements require parentheses around 1"
+  ]}
+  correctIndex={0}
+  explain="if conditions in Rust must have type bool. Passing an integer like 1 fails with E0308."
+>Why does `if 1 { }` fail to compile in Rust?</Q>
+<Q
+  id="q-2"
+  sampleAnswer="No. Rust forbids casting integers to bool with as because arbitrary numbers other than 0 or 1 would be ambiguous; write n != 0 instead."
+  hint="Think about why boolean conversion is one-way in Rust."
+>Can you write `1 as bool`? Why or why not?</Q>
 </Checkpoint>

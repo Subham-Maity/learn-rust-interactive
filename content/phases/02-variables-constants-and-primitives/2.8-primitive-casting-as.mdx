@@ -3,8 +3,10 @@ id: "2.8"
 phase: 2
 order: 8
 title: "Primitive Casting (`as`)"
-summary: "Primitive Casting (`as`) - Explicit `as` markers highlight every site where rounding or bit truncation can occur."
-published: false
+summary: "Convert between primitive numeric types with as while accounting for bit truncation and float truncation."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -20,13 +22,13 @@ published: false
 Explicit `as` markers highlight every site where rounding or bit truncation can occur.
 </Why>
 
-<DropHabit>
-Stop relying on implicit numeric coercion or TypeScript's zero-runtime `as` assertions.
+<DropHabit habit="Relying on implicit numeric coercion or zero-runtime type assertions.">
+Every `as` in Rust performs a real primitive conversion at compile/runtime - check whether narrowing can truncate high bits or drop decimals before writing it.
 </DropHabit>
 
 <PredictIt
   id="predict-it-a"
-  expectNote="Predict It: Write down the exact two numbers printed before running `cargo run`."
+  expectNote="Prints 4 3 (260 truncated to 8 bits is 260 - 256 = 4; 3.99_f64 as i32 drops .99 to 3)."
 >
 ```rust
 fn main() {
@@ -42,12 +44,71 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and prints `2h 15m (2.25 hours)`." }
+    { cmd: "cargo run --quiet", expect: "Exits 0 and prints 2h 15m (2.25 hours)" }
   ]}
   winCondition="`cargo run` exits `0` and prints `2h 15m (2.25 hours)`."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="memory"
+  title="2D Primitive Cast Predictor"
+  subtitle="Match each as cast to what happens to its bits or decimal fraction."
+  nodes={[
+    { id: "truncate-bits", label: "high bits cut", sublabel: "narrowing integer cast" },
+    { id: "drop-frac", label: "fraction dropped", sublabel: "float -> int truncates" },
+    { id: "widen-f64", label: "exact f64", sublabel: "u32 -> f64 widens" },
+    { id: "prim-only", label: "primitives only", sublabel: "no custom structs" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "300_u16 as u8",
+      mission: "Narrow a 16-bit integer into an 8-bit integer.",
+      targetNodeId: "truncate-bits",
+      outputLabel: "44 (bits cut)",
+      insight: "300 in binary loses its upper bits, leaving 300 % 256 = 44."
+    },
+    {
+      id: "w2",
+      packet: "3.99_f64 as i32",
+      mission: "Cast a floating-point number into a signed integer.",
+      targetNodeId: "drop-frac",
+      outputLabel: "3 (truncated)",
+      insight: "Float-to-int casting drops the fractional part toward zero rather than rounding."
+    },
+    {
+      id: "w3",
+      packet: "135_u32 as f64",
+      mission: "Convert an integer count into f64 for fractional division.",
+      targetNodeId: "widen-f64",
+      outputLabel: "135.0 ✓",
+      insight: "Casting integers to f64 lets you perform decimal division explicitly."
+    },
+    {
+      id: "w4",
+      packet: "my_struct as Other",
+      mission: "Attempt to use as on custom non-primitive types.",
+      targetNodeId: "prim-only",
+      outputLabel: "compile error",
+      insight: "as only converts between primitive types; custom types use From/Into."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">How does `as` in Rust differ from `as` in TypeScript?</Q>
-<Q id="q-2">What numeric value does `300_i32 as u8` produce?</Q>
+<Q
+  id="q-1"
+  sampleAnswer="Rust's as performs an actual value conversion between primitives (which can truncate bits or drop decimals at runtime), whereas TypeScript's as is a compile-time type assertion with zero runtime effect."
+  hint="Contrast real value conversion with compile-time type assertions."
+>How does `as` in Rust differ from `as` in TypeScript?</Q>
+<Q
+  id="q-2"
+  type="code"
+  goalStdout="44"
+  require={["as u8"]}
+  hint="Cast 300_i32 as u8 and print the result."
+  starterCode={'fn main() {\n    let val = 300_i32 as u8;\n    println!("{}", val);\n}'}
+  solution={'fn main() {\n    let val = 300_i32 as u8;\n    println!("{}", val);\n}'}
+>Run and verify what numeric value `300_i32 as u8` produces:</Q>
 </Checkpoint>

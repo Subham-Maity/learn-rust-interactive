@@ -3,7 +3,8 @@
     "1.1": {
       "gameIds": [
         "compiler-fight-a",
-        "build-it-a"
+        "build-it-a",
+        "forge-2d-a"
       ],
       "questionIds": [
         "q-1",
@@ -14,7 +15,8 @@
     "1.2": {
       "gameIds": [
         "predict-it-a",
-        "build-it-a"
+        "build-it-a",
+        "forge-2d-a"
       ],
       "questionIds": [
         "q-1",
@@ -36,7 +38,8 @@
     "1.4": {
       "gameIds": [
         "compiler-fight-a",
-        "build-it-a"
+        "build-it-a",
+        "forge-2d-a"
       ],
       "questionIds": [
         "q-1",
@@ -67,7 +70,8 @@
     },
     "0.1": {
       "gameIds": [
-        "predict-it-a"
+        "predict-it-a",
+        "forge-2d-a"
       ],
       "questionIds": [
         "q-1",
@@ -84,6 +88,129 @@
         "q-1",
         "q-2",
         "q-3"
+      ]
+    },
+    "0.3": {
+      "gameIds": [
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "cp-1",
+        "cp-2",
+        "cp-3"
+      ]
+    },
+    "2.1": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "2.10": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "2.2": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "2.3": {
+      "gameIds": [
+        "predict-it-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "2.4": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "2.5": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2",
+        "q-3"
+      ]
+    },
+    "2.6": {
+      "gameIds": [
+        "predict-it-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "2.7": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "2.8": {
+      "gameIds": [
+        "predict-it-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
+      ]
+    },
+    "2.9": {
+      "gameIds": [
+        "compiler-fight-a",
+        "build-it-a",
+        "forge-2d-a"
+      ],
+      "questionIds": [
+        "q-1",
+        "q-2"
       ]
     }
   }

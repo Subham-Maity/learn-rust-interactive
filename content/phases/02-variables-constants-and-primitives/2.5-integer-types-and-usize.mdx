@@ -3,8 +3,10 @@ id: "2.5"
 phase: 2
 order: 5
 title: "Integer Types and `usize`"
-summary: "Integer Types and `usize` - Fixed integer widths eliminate negative lengths, accidental truncation, and platform size ambiguity."
-published: false
+summary: "Choose signed, unsigned, and pointer-sized integer widths without implicit mixed-width math."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -21,15 +23,17 @@ published: false
 Fixed integer widths eliminate negative lengths, accidental truncation, and platform size ambiguity.
 </Why>
 
-<DropHabit>
-Stop treating all numbers as one 64-bit floating-point `number` type.
+<DropHabit habit="Treating all numbers as one 64-bit floating-point number type.">
+Pick the exact integer width your data needs, use `usize` for indices and lengths, and convert explicitly whenever two widths meet.
 </DropHabit>
 
 <CompilerFight
   id="compiler-fight-a"
-  expectedError="E0277"
-  goal="print `15`."
-  rule="convert explicitly on the addition line."
+  expectedError="E0308"
+  goalStdout="15"
+  require={["index: usize", "offset: u32"]}
+  goal="Print 15 without changing the declared types of index or offset."
+  rule="Convert explicitly on the addition line."
 >
 ```rust
 fn main() {
@@ -45,13 +49,84 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo run` exits `0` and prints `1 2 8 16 8` (or `4` on 32-bit for `usize`)." }
+    { cmd: "cargo run --quiet", expect: "Prints 1 2 8 16 8 (or 4 on 32-bit for usize)" }
   ]}
   winCondition="`cargo run` exits `0` and prints `1 2 8 16 8` (or `4` on 32-bit for `usize`)."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="memory"
+  title="2D Integer Width Selector"
+  subtitle="Assign each value or requirement to the right Rust integer type."
+  nodes={[
+    { id: "i32-def", label: "i32", sublabel: "default integer literal" },
+    { id: "usize-idx", label: "usize", sublabel: "pointer-sized index/len" },
+    { id: "u8-byte", label: "u8", sublabel: "0..=255 (1 byte)" },
+    { id: "no-mix", label: "E0308 / E0277", sublabel: "mixed widths rejected" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "let n = 42;",
+      mission: "Pick the default type inferred for an unsuffixed integer literal.",
+      targetNodeId: "i32-def",
+      outputLabel: "i32 (4 bytes)",
+      insight: "Unsuffixed integer literals default to i32 unless context narrows them."
+    },
+    {
+      id: "w2",
+      packet: "arr[idx]",
+      mission: "Choose the mandatory integer type for indexing arrays and slices.",
+      targetNodeId: "usize-idx",
+      outputLabel: "usize ✓",
+      insight: "usize matches the target pointer width and prevents negative indices."
+    },
+    {
+      id: "w3",
+      packet: "let byte = 255u8;",
+      mission: "Store a single unsigned byte from 0 to 255.",
+      targetNodeId: "u8-byte",
+      outputLabel: "1 byte ✓",
+      insight: "u8 occupies exactly 1 byte and holds 0 through 255."
+    },
+    {
+      id: "w4",
+      packet: "1_u8 + 1_u16",
+      mission: "Add two integers of different bit widths without converting.",
+      targetNodeId: "no-mix",
+      outputLabel: "rejected",
+      insight: "Rust never implicitly widens or narrows integers during arithmetic."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">Which integer type does Rust choose by default for unsuffixed literals?</Q>
-<Q id="q-2">Where is `usize` mandatory in Rust code?</Q>
-<Q id="q-3">Why does `1u8 + 1u16` fail to compile?</Q>
+<Q
+  id="q-1"
+  type="mcq"
+  options={[
+    "i32",
+    "u64",
+    "usize"
+  ]}
+  correctIndex={0}
+  explain="When no type annotation or suffix is given and no surrounding context constrains it, integer literals default to i32."
+>Which integer type does Rust choose by default for unsuffixed literals?</Q>
+<Q
+  id="q-2"
+  type="mcq"
+  options={[
+    "Indexing into arrays, slices, and vectors (and representing collection lengths)",
+    "Storing negative temperatures",
+    "Every loop counter regardless of context"
+  ]}
+  correctIndex={0}
+  explain="Collection indexing and .len() always use usize so indices match the machine's pointer width and cannot be negative."
+>Where is `usize` mandatory in Rust code?</Q>
+<Q
+  id="q-3"
+  sampleAnswer="Rust forbids implicit integer conversions because silent widening or truncation hides overflow and sign bugs. Both operands of + must have the exact same integer type."
+  hint="Think about implicit coercion vs explicit type safety."
+>Why does `1u8 + 1u16` fail to compile?</Q>
 </Checkpoint>

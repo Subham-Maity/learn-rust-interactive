@@ -165,7 +165,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "immutable-variables-let",
         "title": "Immutable Variables (`let`)",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 3
       },
       {
@@ -175,7 +175,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "mutability-mut",
         "title": "Mutability (`mut`)",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       },
       {
@@ -185,7 +185,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "shadowing",
         "title": "Shadowing",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       },
       {
@@ -195,7 +195,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "constants-const",
         "title": "Constants (`const`)",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       },
       {
@@ -205,7 +205,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "integer-types-and-usize",
         "title": "Integer Types and `usize`",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 3
       },
       {
@@ -215,7 +215,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "integer-overflow-semantics",
         "title": "Integer Overflow Semantics",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       },
       {
@@ -225,7 +225,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "floating-point-numbers-f32-and-f64",
         "title": "Floating-Point Numbers (`f32` and `f64`)",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       },
       {
@@ -235,7 +235,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "primitive-casting-as",
         "title": "Primitive Casting (`as`)",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       },
       {
@@ -245,7 +245,7 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "booleans-bool",
         "title": "Booleans (`bool`)",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       },
       {
@@ -255,14 +255,14 @@ export const CURRICULUM_MANIFEST: readonly PhaseMeta[] = [
         "slug": "characters-char",
         "title": "Characters (`char`)",
         "xp": 10,
-        "status": "planned",
+        "status": "live",
         "checkpointCount": 2
       }
     ],
     "boss": {
       "title": "`taskctl` Numeric Telemetry Calculator",
       "xp": 50,
-      "status": "planned"
+      "status": "live"
     },
     "exitChecklist": [
       "I choose between `let`, `mut`, shadowing, and `const` deliberately",

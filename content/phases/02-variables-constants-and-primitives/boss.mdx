@@ -1,16 +1,19 @@
 ---
 phase: 2
 title: "`taskctl` Numeric Telemetry Calculator"
-summary: "Phase 2 Boss Fight: `taskctl` Numeric Telemetry Calculator"
-published: false
+summary: "Extend taskctl with module constants, saturating and wrapping math, shadowing, f64 casting, bool, and char."
+published: true
 stages:
   - id: "stage-1"
-    label: "TODO(author): Stage 1"
+    label: "Config Constants and Task Metrics: define MAX_DAILY_TASKS: u32 = 20, ESTIMATE_UNIT_MINUTES: u32 = 15, VERSION_TAG: char = 'A', and bind completed_units = 11, planned_units = 16"
   - id: "stage-2"
-    label: "TODO(author): Stage 2"
+    label: "Safe Arithmetic and Shadowing: compute saturating_mul minutes, shadow completed_pct to f64, and compute 250u8.wrapping_add(12)"
   - id: "stage-3"
-    label: "TODO(author): Stage 3"
-winCondition: "TODO(author): add Boss Fight win condition from plan.md"
+    label: "Telemetry Report: compute on_track: bool and print a 4-line telemetry report showing version tag, minutes, 68.75%, wrapping=6, and on_track=true"
+winCondition: "cargo fmt --check, cargo clippy -- -D warnings, and cargo run exit 0, and stdout shows 68.75%, wrapping=6, and on_track=true."
 ---
 
-TODO(author): add Boss Fight rules and context from `content/plan.md`.
+Extend `taskctl` using only variables, constants, primitives, casting, `bool`, and `char` (stay inside `fn main()` with no arrays yet).
+
+- **Rules:** Only `fn main()`. Zero `mut` keywords anywhere (use shadowing). Zero compiler or Clippy warnings.
+- **Bonus challenge:** Print `std::mem::size_of` for `u8`, `u32`, `usize`, `f64`, `bool`, and `char`.

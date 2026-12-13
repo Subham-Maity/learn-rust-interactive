@@ -3,8 +3,10 @@ id: "2.4"
 phase: 2
 order: 4
 title: "Constants (`const`)"
-summary: "Constants (`const`) - Compile-time constants carry zero runtime overhead and validate fixed limits during compilation."
-published: false
+summary: "Define compile-time constants with const, explicit types, and SCREAMING_SNAKE_CASE naming."
+published: true
+rustVersion: "1.85"
+updated: "2026-12-13"
 ---
 
 <Learn>
@@ -20,15 +22,17 @@ published: false
 Compile-time constants carry zero runtime overhead and validate fixed limits during compilation.
 </Why>
 
-<DropHabit>
-Stop equating JS `const` with true constants when JS `const` accepts runtime values.
+<DropHabit habit="Equating JS const with true constants when JS const accepts runtime values.">
+In Rust, `const` is strictly for compile-time evaluated values with explicit types. Use `let` for runtime values that simply should not be reassigned.
 </DropHabit>
 
 <CompilerFight
   id="compiler-fight-a"
   expectedError="const globals cannot be mutable"
-  goal="print `Limit: 64`."
-  rule="`MAX_ITEMS` stays a `const`."
+  goalStdout="Limit: 64"
+  require={["const MAX_ITEMS:"]}
+  goal="Print Limit: 64 with MAX_ITEMS as a valid const."
+  rule="MAX_ITEMS stays a const."
 >
 ```rust
 const mut MAX_ITEMS = 64;
@@ -42,12 +46,74 @@ fn main() {
   id="build-it-a"
   runner="local"
   commands={[
-    { cmd: "cargo run --quiet", expect: "`cargo clippy -- -D warnings` and `cargo run` exit `0` printing `256 2 3600`." }
+    { cmd: "cargo clippy -- -D warnings", expect: "Exits 0 with zero warnings" },
+    { cmd: "cargo run --quiet", expect: "Prints 256 2 3600" }
   ]}
   winCondition="`cargo clippy -- -D warnings` and `cargo run` exit `0` printing `256 2 3600`."
 />
 
+<Forge2DGame
+  id="forge-2d-a"
+  mode="pipeline"
+  title="2D Compile-Time Constant Gate"
+  subtitle="Route each const declaration to whether the compiler accepts or rejects it."
+  nodes={[
+    { id: "valid-const", label: "valid const", sublabel: "inlined at build time" },
+    { id: "no-mut", label: "mut forbidden", sublabel: "const cannot be mut" },
+    { id: "need-type", label: "missing type", sublabel: "explicit type required" },
+    { id: "no-runtime", label: "runtime rejected", sublabel: "must evaluate at compile time" }
+  ]}
+  waves={[
+    {
+      id: "w1",
+      packet: "const SECS: u32 = 60 * 60;",
+      mission: "Evaluate a constant arithmetic expression with an explicit type.",
+      targetNodeId: "valid-const",
+      outputLabel: "3600 inlined ✓",
+      insight: "Constant expressions like 60 * 60 are computed during compilation."
+    },
+    {
+      id: "w2",
+      packet: "const mut LIMIT: u32 = 10;",
+      mission: "Attach mut to a const item.",
+      targetNodeId: "no-mut",
+      outputLabel: "compile error",
+      insight: "const items are always immutable and cannot use mut."
+    },
+    {
+      id: "w3",
+      packet: "const LIMIT = 10;",
+      mission: "Omit the type annotation on a const item.",
+      targetNodeId: "need-type",
+      outputLabel: "compile error",
+      insight: "Type inference does not apply to const; you must write : u32 or similar."
+    },
+    {
+      id: "w4",
+      packet: "const N: u32 = read_input();",
+      mission: "Initialize a const from a runtime function call.",
+      targetNodeId: "no-runtime",
+      outputLabel: "compile error",
+      insight: "const values must be known at compile time, never from runtime calls."
+    }
+  ]}
+/>
+
 <Checkpoint>
-<Q id="q-1">Why must every `const` declare its exact type?</Q>
-<Q id="q-2">Can a `const` ever be marked `mut`?</Q>
+<Q
+  id="q-1"
+  sampleAnswer="Constants can live at module scope and form part of a crate's public contract, so Rust requires an explicit type rather than inferring one from local usage."
+  hint="Think about module-level visibility and explicit contracts."
+>Why must every `const` declare its exact type?</Q>
+<Q
+  id="q-2"
+  type="mcq"
+  options={[
+    "No, const items are baked in at compile time and can never be marked mut",
+    "Yes, inside fn main() only",
+    "Yes, if you use SCREAMING_SNAKE_CASE"
+  ]}
+  correctIndex={0}
+  explain="const globals cannot be mutable; their values are fixed and inlined at compile time."
+>Can a `const` ever be marked `mut`?</Q>
 </Checkpoint>
