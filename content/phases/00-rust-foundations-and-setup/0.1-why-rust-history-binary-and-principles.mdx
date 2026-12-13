@@ -11,24 +11,11 @@ updated: "2026-12-13"
 
 <Learn>
 - **Brief history:** Graydon Hoare started Rust as a personal project at Mozilla in **2006**; Mozilla officially sponsored it in **2009**, shipped **Rust 1.0 in May 2015**, and formed the independent **Rust Foundation in 2021**.
-
-<Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/history-road.html" />
-
 - **Why it was created:** Roughly **70% of high-severity security vulnerabilities** in large C and C++ codebases (browsers, OS kernels, databases) come from memory-safety bugs: use-after-free, buffer overflows, dangling pointers, and data races.
-
-<Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/seventy-percent.html" />
-<Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/dangling-pointer.html" />
-<Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/buffer-overflow.html" />
-<Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/data-race.html" />
-
 - **How Rust solves it:** Rust enforces **ownership and borrowing rules at compile time**. Invalid memory access is rejected by `rustc` before your binary ever runs - with **no garbage collector** and **no runtime pause**.
-
-<Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/compiler-gate.html" />
 - **How Rust works in binary:** `rustc` lowers your code to **LLVM** and compiles ahead-of-time (AOT) into a standalone **native machine-code binary** (`.exe` on Windows, ELF on Linux, Mach-O on macOS) with zero VM required.
 - **Why it's better than C++ for new systems:** Same bare-metal speed and deterministic memory layout as C++, but with memory safety guaranteed by default, built-in `cargo` package management, zero header-file `#include` hell, and algebraic `enum` + `Result` error handling.
 - **Where Rust is used:** Operating systems (Linux kernel modules, Windows kernel components), high-speed CLI tools (`ripgrep`, `bat`, `fd`), web backends & proxies (Cloudflare Pingora, Discord), WebAssembly (Figma, browser engines), databases, and embedded firmware.
-
-<Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/where-rust-runs.html" />
 
 <Scene src="/visuals/00-rust-foundations-and-setup/0.1-why-rust-history-binary-and-principles/compile-pipeline.json" />
 </Learn>
