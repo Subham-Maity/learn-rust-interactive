@@ -1,0 +1,352 @@
+{
+  "title": "One step past the shelf",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "a0",
+      "type": "box",
+      "x": 90,
+      "y": 160,
+      "w": 80,
+      "h": 70,
+      "label": "10",
+      "color": "teal"
+    },
+    {
+      "id": "a1",
+      "type": "box",
+      "x": 180,
+      "y": 160,
+      "w": 80,
+      "h": 70,
+      "label": "20",
+      "color": "teal"
+    },
+    {
+      "id": "a2",
+      "type": "box",
+      "x": 270,
+      "y": 160,
+      "w": 80,
+      "h": 70,
+      "label": "30",
+      "color": "teal"
+    },
+    {
+      "id": "x",
+      "type": "box",
+      "x": 390,
+      "y": 160,
+      "w": 100,
+      "h": 70,
+      "label": "secret",
+      "color": "yellow"
+    },
+    {
+      "id": "p",
+      "type": "person",
+      "x": 90,
+      "y": 235,
+      "w": 100,
+      "h": 60,
+      "label": "index 0",
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "type": "shield",
+      "x": 328,
+      "y": 150,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 40,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "red",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "An array has three slots. Something else sits right next to it.",
+      "code": "let a = [10, 20, 30];",
+      "a0": {
+        "x": 90,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "10",
+        "color": "teal",
+        "show": 1
+      },
+      "a1": {
+        "x": 180,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "20",
+        "color": "teal",
+        "show": 1
+      },
+      "a2": {
+        "x": 270,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "30",
+        "color": "teal",
+        "show": 1
+      },
+      "x": {
+        "x": 390,
+        "y": 160,
+        "w": 100,
+        "h": 70,
+        "label": "secret",
+        "color": "yellow",
+        "show": 1
+      },
+      "p": {
+        "x": 90,
+        "y": 235,
+        "w": 100,
+        "h": 60,
+        "label": "index 0",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 328,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Indexes 0, 1 and 2 are fine.",
+      "code": "a[2] // 30",
+      "a0": {
+        "x": 90,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "10",
+        "color": "teal",
+        "show": 1
+      },
+      "a1": {
+        "x": 180,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "20",
+        "color": "teal",
+        "show": 1
+      },
+      "a2": {
+        "x": 270,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "30",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "x": {
+        "x": 390,
+        "y": 160,
+        "w": 100,
+        "h": 70,
+        "label": "secret",
+        "color": "yellow",
+        "show": 1
+      },
+      "p": {
+        "x": 270,
+        "y": 235,
+        "w": 100,
+        "h": 60,
+        "label": "index 2",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 328,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 0
+      }
+    },
+    {
+      "caption": "In C, asking for index 3 can quietly read the neighbour.",
+      "code": "// C: a[3]",
+      "a0": {
+        "x": 90,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "10",
+        "color": "teal",
+        "show": 1
+      },
+      "a1": {
+        "x": 180,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "20",
+        "color": "teal",
+        "show": 1
+      },
+      "a2": {
+        "x": 270,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "30",
+        "color": "teal",
+        "show": 1
+      },
+      "x": {
+        "x": 390,
+        "y": 160,
+        "w": 100,
+        "h": 70,
+        "label": "secret",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "p": {
+        "x": 390,
+        "y": 235,
+        "w": 100,
+        "h": 60,
+        "label": "index 3",
+        "color": "orange",
+        "show": 1,
+        "mood": "flat"
+      },
+      "g": {
+        "x": 328,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "leaked a neighbour",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Rust checks the bound. a.get(3) returns None, and a bad a[i] at runtime panics instead of leaking.",
+      "code": "a.get(3) // None",
+      "a0": {
+        "x": 90,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "10",
+        "color": "teal",
+        "show": 1
+      },
+      "a1": {
+        "x": 180,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "20",
+        "color": "teal",
+        "show": 1
+      },
+      "a2": {
+        "x": 270,
+        "y": 160,
+        "w": 80,
+        "h": 70,
+        "label": "30",
+        "color": "teal",
+        "show": 1
+      },
+      "x": {
+        "x": 390,
+        "y": 160,
+        "w": 100,
+        "h": 70,
+        "label": "secret",
+        "color": "yellow",
+        "show": 1
+      },
+      "p": {
+        "x": 270,
+        "y": 235,
+        "w": 100,
+        "h": 60,
+        "label": "stopped",
+        "color": "orange",
+        "show": 1,
+        "mood": "ok"
+      },
+      "g": {
+        "x": 328,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "bounds check",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

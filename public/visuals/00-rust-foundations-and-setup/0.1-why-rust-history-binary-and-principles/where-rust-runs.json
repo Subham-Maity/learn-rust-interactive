@@ -1,0 +1,353 @@
+{
+  "title": "One language, many places",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "h",
+      "type": "gear",
+      "x": 300,
+      "y": 150,
+      "w": 100,
+      "h": 60,
+      "label": "Rust",
+      "color": "orange"
+    },
+    {
+      "id": "k",
+      "type": "box",
+      "x": 100,
+      "y": 60,
+      "w": 160,
+      "h": 66,
+      "label": "OS kernels",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "c",
+      "type": "box",
+      "x": 500,
+      "y": 60,
+      "w": 160,
+      "h": 66,
+      "label": "CLI tools~ripgrep",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "w",
+      "type": "box",
+      "x": 100,
+      "y": 150,
+      "w": 160,
+      "h": 66,
+      "label": "proxies~Pingora",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "s",
+      "type": "box",
+      "x": 500,
+      "y": 150,
+      "w": 160,
+      "h": 66,
+      "label": "services~Discord",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "v",
+      "type": "box",
+      "x": 100,
+      "y": 245,
+      "w": 160,
+      "h": 66,
+      "label": "WebAssembly~Figma",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "e",
+      "type": "box",
+      "x": 500,
+      "y": 245,
+      "w": 160,
+      "h": 66,
+      "label": "embedded",
+      "color": "teal",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Rust shows up wherever speed and safety both matter.",
+      "h": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1,
+        "fx": "spin"
+      },
+      "k": {
+        "x": 100,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "OS kernels",
+        "color": "teal",
+        "show": 0
+      },
+      "c": {
+        "x": 500,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "CLI tools~ripgrep",
+        "color": "teal",
+        "show": 0
+      },
+      "w": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "proxies~Pingora",
+        "color": "teal",
+        "show": 0
+      },
+      "s": {
+        "x": 500,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "services~Discord",
+        "color": "teal",
+        "show": 0
+      },
+      "v": {
+        "x": 100,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "WebAssembly~Figma",
+        "color": "teal",
+        "show": 0
+      },
+      "e": {
+        "x": 500,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "embedded",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Low level: operating system kernels and command line tools.",
+      "code": "rg, bat, fd",
+      "h": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1,
+        "fx": "spin"
+      },
+      "k": {
+        "x": 100,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "OS kernels",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 500,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "CLI tools~ripgrep",
+        "color": "teal",
+        "show": 1
+      },
+      "w": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "proxies~Pingora",
+        "color": "teal",
+        "show": 0
+      },
+      "s": {
+        "x": 500,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "services~Discord",
+        "color": "teal",
+        "show": 0
+      },
+      "v": {
+        "x": 100,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "WebAssembly~Figma",
+        "color": "teal",
+        "show": 0
+      },
+      "e": {
+        "x": 500,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "embedded",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Servers: proxies and busy backends.",
+      "h": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1,
+        "fx": "spin"
+      },
+      "k": {
+        "x": 100,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "OS kernels",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 500,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "CLI tools~ripgrep",
+        "color": "teal",
+        "show": 1
+      },
+      "w": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "proxies~Pingora",
+        "color": "teal",
+        "show": 1
+      },
+      "s": {
+        "x": 500,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "services~Discord",
+        "color": "teal",
+        "show": 1
+      },
+      "v": {
+        "x": 100,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "WebAssembly~Figma",
+        "color": "teal",
+        "show": 0
+      },
+      "e": {
+        "x": 500,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "embedded",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Browsers and tiny devices too.",
+      "h": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1,
+        "fx": "spin"
+      },
+      "k": {
+        "x": 100,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "OS kernels",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 500,
+        "y": 60,
+        "w": 160,
+        "h": 66,
+        "label": "CLI tools~ripgrep",
+        "color": "teal",
+        "show": 1
+      },
+      "w": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "proxies~Pingora",
+        "color": "teal",
+        "show": 1
+      },
+      "s": {
+        "x": 500,
+        "y": 150,
+        "w": 160,
+        "h": 66,
+        "label": "services~Discord",
+        "color": "teal",
+        "show": 1
+      },
+      "v": {
+        "x": 100,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "WebAssembly~Figma",
+        "color": "teal",
+        "show": 1
+      },
+      "e": {
+        "x": 500,
+        "y": 245,
+        "w": 160,
+        "h": 66,
+        "label": "embedded",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

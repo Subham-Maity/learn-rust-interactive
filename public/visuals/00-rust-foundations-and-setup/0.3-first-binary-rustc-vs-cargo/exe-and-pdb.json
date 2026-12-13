@@ -1,0 +1,214 @@
+{
+  "title": "The program and its map",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "e",
+      "type": "box",
+      "x": 140,
+      "y": 110,
+      "w": 150,
+      "h": 70,
+      "label": "hello.exe",
+      "color": "teal"
+    },
+    {
+      "id": "m",
+      "type": "file",
+      "x": 460,
+      "y": 110,
+      "w": 130,
+      "h": 100,
+      "label": "hello.pdb",
+      "color": "yellow"
+    },
+    {
+      "id": "p",
+      "type": "person",
+      "x": 300,
+      "y": 200,
+      "w": 100,
+      "h": 60,
+      "label": "debugger",
+      "color": "orange",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 40,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "On Windows with MSVC, you get two files.",
+      "code": "rustc hello.rs",
+      "e": {
+        "x": 140,
+        "y": 110,
+        "w": 150,
+        "h": 70,
+        "label": "hello.exe",
+        "color": "teal",
+        "show": 1
+      },
+      "m": {
+        "x": 460,
+        "y": 110,
+        "w": 130,
+        "h": 100,
+        "label": "hello.pdb",
+        "color": "yellow",
+        "show": 1
+      },
+      "p": {
+        "x": 300,
+        "y": 200,
+        "w": 100,
+        "h": 60,
+        "label": "debugger",
+        "color": "orange",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "The .exe is what runs. The .pdb holds names, file paths and line numbers.",
+      "e": {
+        "x": 140,
+        "y": 110,
+        "w": 150,
+        "h": 70,
+        "label": "hello.exe",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "m": {
+        "x": 460,
+        "y": 110,
+        "w": 130,
+        "h": 100,
+        "label": "hello.pdb",
+        "color": "yellow",
+        "show": 1
+      },
+      "p": {
+        "x": 300,
+        "y": 200,
+        "w": 100,
+        "h": 60,
+        "label": "debugger",
+        "color": "orange",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "code here and map there",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Something panics. All the machine has is an address.",
+      "code": "thread 'main' panicked",
+      "e": {
+        "x": 140,
+        "y": 110,
+        "w": 150,
+        "h": 70,
+        "label": "hello.exe",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "m": {
+        "x": 460,
+        "y": 110,
+        "w": 130,
+        "h": 100,
+        "label": "hello.pdb",
+        "color": "yellow",
+        "show": 1
+      },
+      "p": {
+        "x": 300,
+        "y": 200,
+        "w": 100,
+        "h": 60,
+        "label": "debugger",
+        "color": "orange",
+        "show": 1,
+        "mood": "sad"
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "0x7ff6 ... where?",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "The debugger reads the map and points at your source line.",
+      "code": "at hello.rs:2",
+      "e": {
+        "x": 140,
+        "y": 110,
+        "w": 150,
+        "h": 70,
+        "label": "hello.exe",
+        "color": "teal",
+        "show": 1
+      },
+      "m": {
+        "x": 460,
+        "y": 110,
+        "w": 130,
+        "h": 100,
+        "label": "hello.pdb",
+        "color": "yellow",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "p": {
+        "x": 380,
+        "y": 200,
+        "w": 100,
+        "h": 60,
+        "label": "debugger",
+        "color": "orange",
+        "show": 1,
+        "mood": "ok"
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "line 2 of hello.rs",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

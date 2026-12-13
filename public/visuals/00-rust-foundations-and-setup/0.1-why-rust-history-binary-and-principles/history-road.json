@@ -1,0 +1,349 @@
+{
+  "title": "From side project to foundation",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "road",
+      "type": "arrow",
+      "x": 40,
+      "y": 210,
+      "w": 520,
+      "h": 0,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "me",
+      "type": "person",
+      "x": 75,
+      "y": 145,
+      "w": 100,
+      "h": 60,
+      "label": "Rust",
+      "color": "orange"
+    },
+    {
+      "id": "y1",
+      "type": "box",
+      "x": 75,
+      "y": 250,
+      "w": 90,
+      "h": 44,
+      "label": "2006",
+      "color": "ink"
+    },
+    {
+      "id": "y2",
+      "type": "box",
+      "x": 225,
+      "y": 250,
+      "w": 90,
+      "h": 44,
+      "label": "2009",
+      "color": "ink"
+    },
+    {
+      "id": "y3",
+      "type": "box",
+      "x": 375,
+      "y": 250,
+      "w": 90,
+      "h": 44,
+      "label": "2015",
+      "color": "ink"
+    },
+    {
+      "id": "y4",
+      "type": "box",
+      "x": 525,
+      "y": 250,
+      "w": 90,
+      "h": 44,
+      "label": "2021",
+      "color": "ink"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 38,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Graydon Hoare starts Rust as a personal project at Mozilla.",
+      "road": {
+        "x": 40,
+        "y": 210,
+        "w": 520,
+        "h": 0,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "me": {
+        "x": 75,
+        "y": 145,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1
+      },
+      "y1": {
+        "x": 75,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2006",
+        "color": "orange",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "y2": {
+        "x": 225,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2009",
+        "color": "ink",
+        "show": 1
+      },
+      "y3": {
+        "x": 375,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2015",
+        "color": "ink",
+        "show": 1
+      },
+      "y4": {
+        "x": 525,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2021",
+        "color": "ink",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 38,
+        "w": 100,
+        "h": 60,
+        "label": "a personal project",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Mozilla officially sponsors it.",
+      "road": {
+        "x": 40,
+        "y": 210,
+        "w": 520,
+        "h": 0,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "me": {
+        "x": 225,
+        "y": 145,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1
+      },
+      "y1": {
+        "x": 75,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2006",
+        "color": "orange",
+        "show": 1
+      },
+      "y2": {
+        "x": 225,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2009",
+        "color": "orange",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "y3": {
+        "x": 375,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2015",
+        "color": "ink",
+        "show": 1
+      },
+      "y4": {
+        "x": 525,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2021",
+        "color": "ink",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 38,
+        "w": 100,
+        "h": 60,
+        "label": "Mozilla backs it",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Rust 1.0 ships in May 2015.",
+      "code": "rustc --version",
+      "road": {
+        "x": 40,
+        "y": 210,
+        "w": 520,
+        "h": 0,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "me": {
+        "x": 375,
+        "y": 145,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "y1": {
+        "x": 75,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2006",
+        "color": "orange",
+        "show": 1
+      },
+      "y2": {
+        "x": 225,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2009",
+        "color": "orange",
+        "show": 1
+      },
+      "y3": {
+        "x": 375,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2015",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "y4": {
+        "x": 525,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2021",
+        "color": "ink",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 38,
+        "w": 100,
+        "h": 60,
+        "label": "Rust 1.0 is stable",
+        "color": "teal",
+        "show": 1
+      }
+    },
+    {
+      "caption": "The independent Rust Foundation is formed.",
+      "road": {
+        "x": 40,
+        "y": 210,
+        "w": 520,
+        "h": 0,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "me": {
+        "x": 525,
+        "y": 145,
+        "w": 100,
+        "h": 60,
+        "label": "Rust",
+        "color": "orange",
+        "show": 1
+      },
+      "y1": {
+        "x": 75,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2006",
+        "color": "orange",
+        "show": 1
+      },
+      "y2": {
+        "x": 225,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2009",
+        "color": "orange",
+        "show": 1
+      },
+      "y3": {
+        "x": 375,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2015",
+        "color": "teal",
+        "show": 1
+      },
+      "y4": {
+        "x": 525,
+        "y": 250,
+        "w": 90,
+        "h": 44,
+        "label": "2021",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "n": {
+        "x": 300,
+        "y": 38,
+        "w": 100,
+        "h": 60,
+        "label": "Rust Foundation",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

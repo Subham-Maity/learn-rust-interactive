@@ -1,0 +1,212 @@
+{
+  "title": "The guard before the program runs",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "f",
+      "type": "file",
+      "x": 70,
+      "y": 150,
+      "w": 100,
+      "h": 110,
+      "label": "main.rs",
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "type": "shield",
+      "x": 300,
+      "y": 130,
+      "w": 100,
+      "h": 60,
+      "label": "rustc",
+      "color": "yellow"
+    },
+    {
+      "id": "e",
+      "type": "box",
+      "x": 520,
+      "y": 150,
+      "w": 110,
+      "h": 70,
+      "label": "binary",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 270,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "red",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Your source code walks up to the compiler.",
+      "code": "cargo build",
+      "f": {
+        "x": 70,
+        "y": 150,
+        "w": 100,
+        "h": 110,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 300,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1
+      },
+      "e": {
+        "x": 520,
+        "y": 150,
+        "w": 110,
+        "h": 70,
+        "label": "binary",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 0
+      }
+    },
+    {
+      "caption": "It borrows a value after moving it. The compiler sends it back.",
+      "code": "let t = s;\nprintln!(\"{s}\"); // E0382",
+      "f": {
+        "x": 190,
+        "y": 150,
+        "w": 100,
+        "h": 110,
+        "label": "main.rs",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "g": {
+        "x": 300,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1
+      },
+      "e": {
+        "x": 520,
+        "y": 150,
+        "w": 110,
+        "h": 70,
+        "label": "binary",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "value used after move",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "You fix the line and try again.",
+      "code": "let t = &s;\nprintln!(\"{s} {t}\");",
+      "f": {
+        "x": 80,
+        "y": 150,
+        "w": 100,
+        "h": 110,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 300,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1
+      },
+      "e": {
+        "x": 520,
+        "y": 150,
+        "w": 110,
+        "h": 70,
+        "label": "binary",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "borrow instead",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "The rules pass, so a native binary comes out. No garbage collector rides along.",
+      "f": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 110,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 0
+      },
+      "g": {
+        "x": 300,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "e": {
+        "x": 520,
+        "y": 150,
+        "w": 110,
+        "h": 70,
+        "label": "binary",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "checked at compile time",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

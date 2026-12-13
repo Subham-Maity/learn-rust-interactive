@@ -1,0 +1,215 @@
+{
+  "title": "The key to a room that is gone",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "person",
+      "x": 100,
+      "y": 195,
+      "w": 100,
+      "h": 60,
+      "label": "pointer",
+      "color": "orange"
+    },
+    {
+      "id": "m",
+      "type": "box",
+      "x": 450,
+      "y": 170,
+      "w": 150,
+      "h": 90,
+      "label": "String data",
+      "color": "teal"
+    },
+    {
+      "id": "l",
+      "type": "arrow",
+      "x": 140,
+      "y": 185,
+      "w": 230,
+      "h": -15,
+      "label": "",
+      "color": "orange",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 40,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A pointer remembers where some data lives.",
+      "code": "let s = String::from(\"hi\");\nlet r = &s;",
+      "p": {
+        "x": 100,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "pointer",
+        "color": "orange",
+        "show": 1
+      },
+      "m": {
+        "x": 450,
+        "y": 170,
+        "w": 150,
+        "h": 90,
+        "label": "String data",
+        "color": "teal",
+        "show": 1
+      },
+      "l": {
+        "x": 140,
+        "y": 185,
+        "w": 230,
+        "h": -15,
+        "label": "",
+        "color": "orange",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "The owner goes away and the memory is freed. The pointer still remembers the address.",
+      "code": "drop(s);",
+      "p": {
+        "x": 100,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "pointer",
+        "color": "orange",
+        "show": 1
+      },
+      "m": {
+        "x": 450,
+        "y": 170,
+        "w": 150,
+        "h": 90,
+        "label": "freed",
+        "color": "muted",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "l": {
+        "x": 140,
+        "y": 185,
+        "w": 230,
+        "h": -15,
+        "label": "",
+        "color": "orange",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "dangling pointer",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "In C this compiles, and reading it is undefined behaviour.",
+      "code": "// C: free(p); puts(p);",
+      "p": {
+        "x": 200,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "pointer",
+        "color": "orange",
+        "show": 1,
+        "mood": "sad"
+      },
+      "m": {
+        "x": 450,
+        "y": 170,
+        "w": 150,
+        "h": 90,
+        "label": "???",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "l": {
+        "x": 240,
+        "y": 185,
+        "w": 230,
+        "h": -15,
+        "label": "",
+        "color": "orange",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "use after free",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Rust refuses to build it. You fix it before anyone runs it.",
+      "code": "println!(\"{r}\"); // error[E0505]",
+      "p": {
+        "x": 100,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "pointer",
+        "color": "orange",
+        "show": 1,
+        "mood": "ok",
+        "fx": "hop"
+      },
+      "m": {
+        "x": 450,
+        "y": 170,
+        "w": 150,
+        "h": 90,
+        "label": "never run",
+        "color": "teal",
+        "show": 1
+      },
+      "l": {
+        "x": 240,
+        "y": 185,
+        "w": 230,
+        "h": -15,
+        "label": "",
+        "color": "orange",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "caught by rustc",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

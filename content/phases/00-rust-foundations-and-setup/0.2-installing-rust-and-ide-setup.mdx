@@ -11,10 +11,14 @@ updated: "2026-12-06"
 
 <Learn>
 - **Where to download:** Always install from the official toolchain manager **[rustup.rs](https://rustup.rs)** (`rustup` manages `rustc`, `cargo`, and updates cleanly).
+
+<Scene src="/visuals/00-rust-foundations-and-setup/0.2-installing-rust-and-ide-setup/rustup-toolbox.json" />
 - **Linux & macOS install:** Open your terminal and run:
   `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
   Then restart your shell (or run `source "$HOME/.cargo/env"`). On macOS, if prompted for a linker, run `xcode-select --install`. On Debian/Ubuntu Linux, ensure `build-essential` is installed (`sudo apt install build-essential`).
 - **Windows install:** Download and run `rustup-init.exe` from `https://rustup.rs` (or run `winget install Rustlang.Rustup`). When prompted, install the **Visual Studio C++ Build Tools** (Desktop development with C++ / MSVC linker) so Rust can link native `.exe` binaries.
+
+<Scene src="/visuals/00-rust-foundations-and-setup/0.2-installing-rust-and-ide-setup/linker-per-os.json" />
 - **Verify your CLI setup:** Run `rustc --version` and `cargo --version`. Keep Rust current anytime with `rustup update`.
 - **Running in VS Code (Recommended):** Install **VS Code**, add the official **`rust-analyzer`** extension (for inline types, diagnostics, and quick fixes) and **`CodeLLDB`** (for step-by-step debugging). Open any Cargo folder and use the integrated terminal (`cargo run`) or click the inline **Run** lens above `fn main()`.
 - **Other IDEs & Browser:** **JetBrains RustRover** works out of the box with zero extension setup. For single-file experiments without installing anything, use our built-in [Playground](/playground).

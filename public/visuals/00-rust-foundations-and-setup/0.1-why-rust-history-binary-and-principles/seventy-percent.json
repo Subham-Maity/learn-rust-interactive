@@ -1,0 +1,439 @@
+{
+  "title": "Where the serious holes come from",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "about 70% memory safety",
+      "color": "red",
+      "hidden": true
+    },
+    {
+      "id": "b0",
+      "type": "bug",
+      "x": 80,
+      "y": 105,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b1",
+      "type": "bug",
+      "x": 190,
+      "y": 105,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b2",
+      "type": "bug",
+      "x": 300,
+      "y": 105,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b3",
+      "type": "bug",
+      "x": 410,
+      "y": 105,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b4",
+      "type": "bug",
+      "x": 520,
+      "y": 105,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b5",
+      "type": "bug",
+      "x": 80,
+      "y": 210,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b6",
+      "type": "bug",
+      "x": 190,
+      "y": 210,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b7",
+      "type": "bug",
+      "x": 300,
+      "y": 210,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b8",
+      "type": "bug",
+      "x": 410,
+      "y": 210,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    },
+    {
+      "id": "b9",
+      "type": "bug",
+      "x": 520,
+      "y": 210,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "muted"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Picture 10 high-severity security bugs in a large C or C++ codebase.",
+      "p": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "about 70% memory safety",
+        "color": "red",
+        "show": 0
+      },
+      "b0": {
+        "x": 80,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b1": {
+        "x": 190,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b2": {
+        "x": 300,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b3": {
+        "x": 410,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b4": {
+        "x": 520,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b5": {
+        "x": 80,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b6": {
+        "x": 190,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b7": {
+        "x": 300,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b8": {
+        "x": 410,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b9": {
+        "x": 520,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Roughly 7 of the 10 are memory-safety bugs.",
+      "p": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "about 70% memory safety",
+        "color": "red",
+        "show": 1
+      },
+      "b0": {
+        "x": 80,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b1": {
+        "x": 190,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b2": {
+        "x": 300,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b3": {
+        "x": 410,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b4": {
+        "x": 520,
+        "y": 105,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b5": {
+        "x": 80,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b6": {
+        "x": 190,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b7": {
+        "x": 300,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b8": {
+        "x": 410,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b9": {
+        "x": 520,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Use after free, buffer overflow, dangling pointers, data races. Safe Rust is designed to stop these.",
+      "p": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "safe Rust blocks these",
+        "color": "teal",
+        "show": 1
+      },
+      "b0": {
+        "x": 80,
+        "y": 117,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b1": {
+        "x": 190,
+        "y": 117,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b2": {
+        "x": 300,
+        "y": 117,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b3": {
+        "x": 410,
+        "y": 117,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b4": {
+        "x": 520,
+        "y": 117,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b5": {
+        "x": 80,
+        "y": 222,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b6": {
+        "x": 190,
+        "y": 222,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b7": {
+        "x": 300,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b8": {
+        "x": 410,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      },
+      "b9": {
+        "x": 520,
+        "y": 210,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "muted",
+        "show": 1
+      }
+    }
+  ]
+}

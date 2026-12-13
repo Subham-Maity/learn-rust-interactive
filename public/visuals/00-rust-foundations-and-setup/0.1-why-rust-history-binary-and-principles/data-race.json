@@ -1,0 +1,259 @@
+{
+  "title": "Two writers, one value",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "v",
+      "type": "box",
+      "x": 300,
+      "y": 170,
+      "w": 150,
+      "h": 80,
+      "label": "count = 0",
+      "color": "teal"
+    },
+    {
+      "id": "p",
+      "type": "person",
+      "x": 80,
+      "y": 195,
+      "w": 100,
+      "h": 60,
+      "label": "thread A",
+      "color": "orange"
+    },
+    {
+      "id": "q",
+      "type": "person",
+      "x": 520,
+      "y": 195,
+      "w": 100,
+      "h": 60,
+      "label": "thread B",
+      "color": "yellow"
+    },
+    {
+      "id": "l",
+      "type": "box",
+      "x": 300,
+      "y": 80,
+      "w": 150,
+      "h": 44,
+      "label": "Mutex lock",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 275,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "red",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Two threads want to change the same counter.",
+      "code": "count += 1;",
+      "v": {
+        "x": 300,
+        "y": 170,
+        "w": 150,
+        "h": 80,
+        "label": "count = 0",
+        "color": "teal",
+        "show": 1
+      },
+      "p": {
+        "x": 80,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread A",
+        "color": "orange",
+        "show": 1
+      },
+      "q": {
+        "x": 520,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread B",
+        "color": "yellow",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 80,
+        "w": 150,
+        "h": 44,
+        "label": "Mutex lock",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 275,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Both reach in together. One update can overwrite the other.",
+      "code": "// read 0, read 0, write 1, write 1",
+      "v": {
+        "x": 300,
+        "y": 170,
+        "w": 150,
+        "h": 80,
+        "label": "count = 1",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "p": {
+        "x": 185,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread A",
+        "color": "orange",
+        "show": 1
+      },
+      "q": {
+        "x": 415,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread B",
+        "color": "yellow",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 80,
+        "w": 150,
+        "h": 44,
+        "label": "Mutex lock",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 275,
+        "w": 100,
+        "h": 60,
+        "label": "expected 2",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Rust will not let threads share a plain mutable value.",
+      "code": "// error: cannot borrow as mutable twice",
+      "v": {
+        "x": 300,
+        "y": 170,
+        "w": 150,
+        "h": 80,
+        "label": "count = 0",
+        "color": "teal",
+        "show": 1
+      },
+      "p": {
+        "x": 80,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread A",
+        "color": "orange",
+        "show": 1
+      },
+      "q": {
+        "x": 520,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread B",
+        "color": "yellow",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 80,
+        "w": 150,
+        "h": 44,
+        "label": "Mutex lock",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 275,
+        "w": 100,
+        "h": 60,
+        "label": "does not compile",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Share it safely: a Mutex lets one thread in at a time.",
+      "code": "Arc<Mutex<i32>>",
+      "v": {
+        "x": 300,
+        "y": 170,
+        "w": 150,
+        "h": 80,
+        "label": "count = 2",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "p": {
+        "x": 185,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread A",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "q": {
+        "x": 520,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "thread B",
+        "color": "yellow",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 80,
+        "w": 150,
+        "h": 44,
+        "label": "Mutex lock",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 275,
+        "w": 100,
+        "h": 60,
+        "label": "one at a time",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "title": "The last piece: a linker",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "o",
+      "type": "box",
+      "x": 80,
+      "y": 150,
+      "w": 110,
+      "h": 80,
+      "label": "rustc~output",
+      "color": "orange"
+    },
+    {
+      "id": "l",
+      "type": "gear",
+      "x": 300,
+      "y": 140,
+      "w": 100,
+      "h": 60,
+      "label": "linker",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "e",
+      "type": "box",
+      "x": 510,
+      "y": 150,
+      "w": 120,
+      "h": 70,
+      "label": "program",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "rustc makes machine code, but a linker must stitch it into a program.",
+      "code": "rustc main.rs",
+      "o": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 80,
+        "label": "rustc~output",
+        "color": "orange",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "linker",
+        "color": "yellow",
+        "show": 1
+      },
+      "e": {
+        "x": 510,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "program",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Windows: install Desktop development with C++ from Visual Studio Build Tools.",
+      "code": "link.exe (MSVC)",
+      "o": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 80,
+        "label": "rustc~output",
+        "color": "orange",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "linker",
+        "color": "yellow",
+        "show": 1,
+        "fx": "spin"
+      },
+      "e": {
+        "x": 510,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "main.exe",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "Windows",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "macOS: install the command line tools if asked.",
+      "code": "xcode-select --install",
+      "o": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 80,
+        "label": "rustc~output",
+        "color": "orange",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "linker",
+        "color": "yellow",
+        "show": 1,
+        "fx": "spin"
+      },
+      "e": {
+        "x": 510,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "main",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "macOS",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Debian or Ubuntu: install build-essential.",
+      "code": "sudo apt install build-essential",
+      "o": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 80,
+        "label": "rustc~output",
+        "color": "orange",
+        "show": 1
+      },
+      "l": {
+        "x": 300,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "linker",
+        "color": "yellow",
+        "show": 1,
+        "fx": "spin"
+      },
+      "e": {
+        "x": 510,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "main",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "Linux",
+        "color": "yellow",
+        "show": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "title": "One installer, the whole toolbox",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "u",
+      "type": "box",
+      "x": 300,
+      "y": 70,
+      "w": 140,
+      "h": 60,
+      "label": "rustup",
+      "color": "orange"
+    },
+    {
+      "id": "r",
+      "type": "box",
+      "x": 90,
+      "y": 210,
+      "w": 120,
+      "h": 80,
+      "label": "rustc~compiles",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "c",
+      "type": "box",
+      "x": 230,
+      "y": 210,
+      "w": 120,
+      "h": 80,
+      "label": "cargo~builds",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "f",
+      "type": "box",
+      "x": 370,
+      "y": 210,
+      "w": 120,
+      "h": 80,
+      "label": "rustfmt~formats",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "l",
+      "type": "box",
+      "x": 510,
+      "y": 210,
+      "w": 120,
+      "h": 80,
+      "label": "clippy~lints",
+      "color": "teal",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Install one thing: rustup.",
+      "code": "curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh\nwinget install Rustlang.Rustup",
+      "u": {
+        "x": 300,
+        "y": 70,
+        "w": 140,
+        "h": 60,
+        "label": "rustup",
+        "color": "orange",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "r": {
+        "x": 90,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustc~compiles",
+        "color": "teal",
+        "show": 0
+      },
+      "c": {
+        "x": 230,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "cargo~builds",
+        "color": "teal",
+        "show": 0
+      },
+      "f": {
+        "x": 370,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustfmt~formats",
+        "color": "teal",
+        "show": 0
+      },
+      "l": {
+        "x": 510,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "clippy~lints",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "It brings the compiler and the project manager.",
+      "code": "rustc --version\ncargo --version",
+      "u": {
+        "x": 300,
+        "y": 70,
+        "w": 140,
+        "h": 60,
+        "label": "rustup",
+        "color": "orange",
+        "show": 1
+      },
+      "r": {
+        "x": 90,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustc~compiles",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "c": {
+        "x": 230,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "cargo~builds",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "f": {
+        "x": 370,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustfmt~formats",
+        "color": "teal",
+        "show": 0
+      },
+      "l": {
+        "x": 510,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "clippy~lints",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Plus the formatter and the linter.",
+      "code": "cargo fmt\ncargo clippy",
+      "u": {
+        "x": 300,
+        "y": 70,
+        "w": 140,
+        "h": 60,
+        "label": "rustup",
+        "color": "orange",
+        "show": 1
+      },
+      "r": {
+        "x": 90,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustc~compiles",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 230,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "cargo~builds",
+        "color": "teal",
+        "show": 1
+      },
+      "f": {
+        "x": 370,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustfmt~formats",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "l": {
+        "x": 510,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "clippy~lints",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      }
+    },
+    {
+      "caption": "One command keeps them all current.",
+      "code": "rustup update",
+      "u": {
+        "x": 300,
+        "y": 70,
+        "w": 140,
+        "h": 60,
+        "label": "rustup",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "r": {
+        "x": 90,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustc~compiles",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "c": {
+        "x": 230,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "cargo~builds",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "f": {
+        "x": 370,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "rustfmt~formats",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "l": {
+        "x": 510,
+        "y": 210,
+        "w": 120,
+        "h": 80,
+        "label": "clippy~lints",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      }
+    }
+  ]
+}

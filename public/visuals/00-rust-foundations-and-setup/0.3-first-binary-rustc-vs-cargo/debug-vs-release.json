@@ -1,0 +1,216 @@
+{
+  "title": "Quick build or fast program",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "s",
+      "type": "file",
+      "x": 80,
+      "y": 150,
+      "w": 90,
+      "h": 100,
+      "label": "src/",
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "type": "gear",
+      "x": 270,
+      "y": 150,
+      "w": 100,
+      "h": 60,
+      "label": "cargo",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "d",
+      "type": "folder",
+      "x": 480,
+      "y": 80,
+      "w": 180,
+      "h": 80,
+      "label": "target/debug/",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "r",
+      "type": "folder",
+      "x": 480,
+      "y": 225,
+      "w": 180,
+      "h": 80,
+      "label": "target/release/",
+      "color": "teal",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "One project, two ways to build it.",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 90,
+        "h": 100,
+        "label": "src/",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "cargo",
+        "color": "yellow",
+        "show": 0
+      },
+      "d": {
+        "x": 480,
+        "y": 80,
+        "w": 180,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "yellow",
+        "show": 0
+      },
+      "r": {
+        "x": 480,
+        "y": 225,
+        "w": 180,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "cargo build compiles quickly and keeps debugging easy.",
+      "code": "cargo build",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 90,
+        "h": 100,
+        "label": "src/",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "cargo",
+        "color": "yellow",
+        "show": 1,
+        "fx": "spin"
+      },
+      "d": {
+        "x": 480,
+        "y": 80,
+        "w": 180,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "r": {
+        "x": 480,
+        "y": 225,
+        "w": 180,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "cargo run builds if needed, then runs the debug binary.",
+      "code": "cargo run",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 90,
+        "h": 100,
+        "label": "src/",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "cargo",
+        "color": "yellow",
+        "show": 1,
+        "fx": "spin"
+      },
+      "d": {
+        "x": 480,
+        "y": 80,
+        "w": 180,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "yellow",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "r": {
+        "x": 480,
+        "y": 225,
+        "w": 180,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "For shipping, the optimizer works harder. Slower build, faster program.",
+      "code": "cargo build --release",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 90,
+        "h": 100,
+        "label": "src/",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "cargo",
+        "color": "yellow",
+        "show": 1,
+        "fx": "spin"
+      },
+      "d": {
+        "x": 480,
+        "y": 80,
+        "w": 180,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "yellow",
+        "show": 1
+      },
+      "r": {
+        "x": 480,
+        "y": 225,
+        "w": 180,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      }
+    }
+  ]
+}

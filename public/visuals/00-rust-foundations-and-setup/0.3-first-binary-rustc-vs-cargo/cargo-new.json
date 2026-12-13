@@ -1,0 +1,214 @@
+{
+  "title": "cargo new builds the house",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "person",
+      "x": 80,
+      "y": 190,
+      "w": 100,
+      "h": 60,
+      "label": "you",
+      "color": "orange"
+    },
+    {
+      "id": "d",
+      "type": "folder",
+      "x": 300,
+      "y": 80,
+      "w": 170,
+      "h": 80,
+      "label": "taskctl/",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "t",
+      "type": "file",
+      "x": 230,
+      "y": 215,
+      "w": 130,
+      "h": 90,
+      "label": "Cargo.toml",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "s",
+      "type": "folder",
+      "x": 440,
+      "y": 215,
+      "w": 140,
+      "h": 90,
+      "label": "src/~main.rs",
+      "color": "teal",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "rustc handles one file. A real project needs more structure.",
+      "p": {
+        "x": 80,
+        "y": 190,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 300,
+        "y": 80,
+        "w": 170,
+        "h": 80,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 0
+      },
+      "t": {
+        "x": 230,
+        "y": 215,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 0
+      },
+      "s": {
+        "x": 440,
+        "y": 215,
+        "w": 140,
+        "h": 90,
+        "label": "src/~main.rs",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "One command creates the project folder.",
+      "code": "cargo new taskctl",
+      "p": {
+        "x": 130,
+        "y": 190,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "d": {
+        "x": 300,
+        "y": 80,
+        "w": 170,
+        "h": 80,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "t": {
+        "x": 230,
+        "y": 215,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 0
+      },
+      "s": {
+        "x": 440,
+        "y": 215,
+        "w": 140,
+        "h": 90,
+        "label": "src/~main.rs",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Cargo.toml lists the name, version and dependencies.",
+      "code": "[package]\nname = \"taskctl\"",
+      "p": {
+        "x": 130,
+        "y": 190,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 300,
+        "y": 80,
+        "w": 170,
+        "h": 80,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 1
+      },
+      "t": {
+        "x": 230,
+        "y": 215,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "s": {
+        "x": 440,
+        "y": 215,
+        "w": 140,
+        "h": 90,
+        "label": "src/~main.rs",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Your code starts in src/main.rs.",
+      "code": "fn main() { }",
+      "p": {
+        "x": 130,
+        "y": 190,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 300,
+        "y": 80,
+        "w": 170,
+        "h": 80,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 1
+      },
+      "t": {
+        "x": 230,
+        "y": 215,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 1
+      },
+      "s": {
+        "x": 440,
+        "y": 215,
+        "w": 140,
+        "h": 90,
+        "label": "src/~main.rs",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      }
+    }
+  ]
+}

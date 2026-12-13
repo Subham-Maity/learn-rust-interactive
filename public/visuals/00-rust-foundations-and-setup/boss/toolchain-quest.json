@@ -1,0 +1,308 @@
+{
+  "title": "Boss: three gates to Phase 1",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "person",
+      "x": 60,
+      "y": 195,
+      "w": 100,
+      "h": 60,
+      "label": "you",
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "type": "shield",
+      "x": 180,
+      "y": 130,
+      "w": 100,
+      "h": 60,
+      "label": "install",
+      "color": "muted"
+    },
+    {
+      "id": "b",
+      "type": "shield",
+      "x": 320,
+      "y": 130,
+      "w": 100,
+      "h": 60,
+      "label": "compile",
+      "color": "muted"
+    },
+    {
+      "id": "c",
+      "type": "shield",
+      "x": 460,
+      "y": 130,
+      "w": 100,
+      "h": 60,
+      "label": "run",
+      "color": "muted"
+    },
+    {
+      "id": "w",
+      "type": "note",
+      "x": 300,
+      "y": 270,
+      "w": 100,
+      "h": 60,
+      "label": "Phase 1 unlocked: taskctl",
+      "color": "teal",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Clear three gates on your own machine.",
+      "p": {
+        "x": 60,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 180,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "install",
+        "color": "muted",
+        "show": 1
+      },
+      "b": {
+        "x": 320,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "compile",
+        "color": "muted",
+        "show": 1
+      },
+      "c": {
+        "x": 460,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "muted",
+        "show": 1
+      },
+      "w": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "Phase 1 unlocked: taskctl",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Gate 1: install rustup and check both versions.",
+      "code": "rustc --version && cargo --version",
+      "p": {
+        "x": 180,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 180,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "install",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 320,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "compile",
+        "color": "muted",
+        "show": 1
+      },
+      "c": {
+        "x": 460,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "muted",
+        "show": 1
+      },
+      "w": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "Phase 1 unlocked: taskctl",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Gate 2: compile a tiny program.",
+      "code": "rustc hello.rs",
+      "p": {
+        "x": 320,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 180,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "install",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 320,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "compile",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "c": {
+        "x": 460,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "muted",
+        "show": 1
+      },
+      "w": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "Phase 1 unlocked: taskctl",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Gate 3: run it and confirm exit code 0.",
+      "code": "./hello; echo $?\n.\\hello.exe; echo $LASTEXITCODE",
+      "p": {
+        "x": 460,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 180,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "install",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 320,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "compile",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 460,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "w": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "Phase 1 unlocked: taskctl",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "All three are open. Next stop: build taskctl with Cargo.",
+      "code": "cargo new taskctl",
+      "p": {
+        "x": 540,
+        "y": 195,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "a": {
+        "x": 180,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "install",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 320,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "compile",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 460,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "teal",
+        "show": 1
+      },
+      "w": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "Phase 1 unlocked: taskctl",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      }
+    }
+  ]
+}

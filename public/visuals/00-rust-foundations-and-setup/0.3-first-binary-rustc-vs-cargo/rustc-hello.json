@@ -1,0 +1,212 @@
+{
+  "title": "From text file to running program",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "f",
+      "type": "file",
+      "x": 80,
+      "y": 150,
+      "w": 110,
+      "h": 120,
+      "label": "hello.rs",
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "type": "gear",
+      "x": 270,
+      "y": 140,
+      "w": 100,
+      "h": 60,
+      "label": "rustc",
+      "color": "yellow"
+    },
+    {
+      "id": "e",
+      "type": "box",
+      "x": 450,
+      "y": 100,
+      "w": 140,
+      "h": 60,
+      "label": "hello(.exe)",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "t",
+      "type": "term",
+      "x": 450,
+      "y": 220,
+      "w": 220,
+      "h": 80,
+      "label": "Hello, Rust!",
+      "color": "ink",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Write four short lines in hello.rs.",
+      "code": "fn main() {\n    println!(\"Hello, Rust!\");\n}",
+      "f": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 120,
+        "label": "hello.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1
+      },
+      "e": {
+        "x": 450,
+        "y": 100,
+        "w": 140,
+        "h": 60,
+        "label": "hello(.exe)",
+        "color": "teal",
+        "show": 0
+      },
+      "t": {
+        "x": 450,
+        "y": 220,
+        "w": 220,
+        "h": 80,
+        "label": "Hello, Rust!",
+        "color": "ink",
+        "show": 0
+      }
+    },
+    {
+      "caption": "rustc turns it into machine code through LLVM, then links it.",
+      "code": "rustc hello.rs",
+      "f": {
+        "x": 130,
+        "y": 150,
+        "w": 110,
+        "h": 120,
+        "label": "hello.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1,
+        "fx": "spin"
+      },
+      "e": {
+        "x": 450,
+        "y": 100,
+        "w": 140,
+        "h": 60,
+        "label": "hello(.exe)",
+        "color": "teal",
+        "show": 0
+      },
+      "t": {
+        "x": 450,
+        "y": 220,
+        "w": 220,
+        "h": 80,
+        "label": "Hello, Rust!",
+        "color": "ink",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Out comes a standalone executable.",
+      "f": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 120,
+        "label": "hello.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1
+      },
+      "e": {
+        "x": 450,
+        "y": 100,
+        "w": 140,
+        "h": 60,
+        "label": "hello(.exe)",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "t": {
+        "x": 450,
+        "y": 220,
+        "w": 220,
+        "h": 80,
+        "label": "Hello, Rust!",
+        "color": "ink",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Run it. Your CPU executes it directly, with no VM.",
+      "code": "./hello          (Windows: .\\hello.exe)",
+      "f": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 120,
+        "label": "hello.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 270,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1
+      },
+      "e": {
+        "x": 450,
+        "y": 100,
+        "w": 140,
+        "h": 60,
+        "label": "hello(.exe)",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "t": {
+        "x": 450,
+        "y": 220,
+        "w": 220,
+        "h": 80,
+        "label": "Hello, Rust!",
+        "color": "ink",
+        "show": 1
+      }
+    }
+  ]
+}
