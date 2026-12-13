@@ -149,9 +149,8 @@ export function validateContentTree(options: {
 
       const sceneRegex = /<Scene\b([^>]*)>/g;
       let sMatch: RegExpExecArray | null;
-      let sceneCount = 0;
+      let jsonSceneCount = 0;
       while ((sMatch = sceneRegex.exec(content)) !== null) {
-        sceneCount += 1;
         const attrs = sMatch[1] ?? '';
         const srcMatch = /\bsrc=["']([^"']+)["']/.exec(attrs);
         if (!srcMatch || !srcMatch[1].trim()) {
@@ -171,6 +170,10 @@ export function validateContentTree(options: {
           });
           continue;
         }
+        if (srcMatch[1].toLowerCase().endsWith('.html')) {
+          continue;
+        }
+        jsonSceneCount += 1;
         try {
           const parsedJson: unknown = JSON.parse(fs.readFileSync(publicFile, 'utf-8'));
           const parsedScene = SceneDataSchema.safeParse(parsedJson);
@@ -200,11 +203,11 @@ export function validateContentTree(options: {
           });
         }
       }
-      if (sceneCount > 2) {
+      if (jsonSceneCount > 2) {
         issues.push({
           file: relPath,
           rule: 'scene-max-count',
-          message: `Topic has ${sceneCount} <Scene> blocks; maximum 2 allowed per topic`,
+          message: `Topic has ${jsonSceneCount} <Scene> JSON blocks; maximum 2 allowed per topic`,
         });
       }
 

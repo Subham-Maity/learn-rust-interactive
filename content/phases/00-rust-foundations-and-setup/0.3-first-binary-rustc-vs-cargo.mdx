@@ -21,17 +21,25 @@ updated: "2026-12-06"
   - **macOS / Linux:** `./hello`
   You should see `Hello, Rust!` printed with exit code `0`.
 
+<Scene src="/visuals/00-rust-foundations-and-setup/0.3-first-binary-rustc-vs-cargo/rustc-hello.html" />
+
 - **What `rustc hello.rs` generates under the hood:**
   - **`hello.exe` (Windows) or `hello` (macOS/Linux):** A standalone native machine-code executable. `rustc` compiles your Rust code to LLVM IR, optimizes it, and invokes your OS linker (MSVC `link.exe` on Windows, `ld` on Linux/macOS) to produce a binary that runs directly on your CPU without a VM or runtime.
   - **`hello.pdb` (Windows MSVC only):** A **Program Database** file. It stores debug symbols (function names, source file paths, and line numbers) separately from `hello.exe` so debuggers (`CodeLLDB`, WinDbg) and panic backtraces can map machine addresses back to your Rust source lines without bloating the `.exe`.
+
+<Scene src="/visuals/00-rust-foundations-and-setup/0.3-first-binary-rustc-vs-cargo/exe-and-pdb.html" />
 
 - **Step 2 - `rustc` vs `cargo` (what happens next):**
   - **`rustc`** compiles a **single `.rs` file** directly. It is ideal for verifying your toolchain works, but impractical for real projects with multiple files, dependencies, or tests.
   - **`cargo`** is Rust's **project manager and build system**. Starting in **Phase 1**, you will build `taskctl` using Cargo:
     - `cargo new taskctl` creates `taskctl/Cargo.toml` and `taskctl/src/main.rs`
+
+<Scene src="/visuals/00-rust-foundations-and-setup/0.3-first-binary-rustc-vs-cargo/cargo-new.html" />
     - `cargo build` compiles a debug binary into `target/debug/`
     - `cargo run` compiles and runs your project in one step
     - `cargo build --release` compiles an optimized binary into `target/release/`
+
+<Scene src="/visuals/00-rust-foundations-and-setup/0.3-first-binary-rustc-vs-cargo/debug-vs-release.html" />
 </Learn>
 
 <Why>
