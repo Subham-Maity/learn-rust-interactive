@@ -12,9 +12,13 @@ updated: "2026-12-06"
 <Learn>
 - `cargo check` verifies syntax, types, and the borrow checker (compile-time memory verifier) without generating a binary.
 - Because it skips machine-code generation, `cargo check` finishes much faster than `cargo build`.
+
+<Scene src="/visuals/01-setup-and-compiler-habits/1.2-cargo-check-vs-build-vs-run/check-vs-build.json" />
 - `cargo build` writes unoptimized debug binaries with symbols into `target/debug/`.
 - `cargo build --release` enables compiler optimizations into `target/release/`.
 - `cargo run` compiles if needed and executes the binary.
+
+<Scene src="/visuals/01-setup-and-compiler-habits/1.2-cargo-check-vs-build-vs-run/debug-vs-release.json" />
 </Learn>
 
 <Why>

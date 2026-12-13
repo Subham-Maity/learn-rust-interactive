@@ -1,0 +1,172 @@
+{
+  "title": "Check skips the slow part",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "person",
+      "x": 60,
+      "y": 165,
+      "w": 100,
+      "h": 60,
+      "label": "code",
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "type": "box",
+      "x": 230,
+      "y": 150,
+      "w": 150,
+      "h": 70,
+      "label": "check rules",
+      "color": "ink"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 450,
+      "y": 150,
+      "w": 160,
+      "h": 70,
+      "label": "machine code",
+      "color": "ink"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 40,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Both commands start by checking your code.",
+      "code": "cargo check\ncargo build",
+      "p": {
+        "x": 60,
+        "y": 165,
+        "w": 100,
+        "h": 60,
+        "label": "code",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 230,
+        "y": 150,
+        "w": 150,
+        "h": 70,
+        "label": "check rules",
+        "color": "ink",
+        "show": 1
+      },
+      "b": {
+        "x": 450,
+        "y": 150,
+        "w": 160,
+        "h": 70,
+        "label": "machine code",
+        "color": "ink",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "cargo check verifies syntax, types and borrows, then stops.",
+      "code": "cargo check",
+      "p": {
+        "x": 120,
+        "y": 165,
+        "w": 100,
+        "h": 60,
+        "label": "code",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 230,
+        "y": 150,
+        "w": 150,
+        "h": 70,
+        "label": "check rules",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 450,
+        "y": 150,
+        "w": 160,
+        "h": 70,
+        "label": "machine code",
+        "color": "muted",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "no binary, fast",
+        "color": "teal",
+        "show": 1
+      }
+    },
+    {
+      "caption": "cargo build goes on to generate machine code, so it takes longer.",
+      "code": "cargo build",
+      "p": {
+        "x": 338,
+        "y": 165,
+        "w": 100,
+        "h": 60,
+        "label": "code",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 230,
+        "y": 150,
+        "w": 150,
+        "h": 70,
+        "label": "check rules",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 450,
+        "y": 150,
+        "w": 160,
+        "h": 70,
+        "label": "machine code",
+        "color": "yellow",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "writes a binary",
+        "color": "yellow",
+        "show": 1
+      }
+    }
+  ]
+}

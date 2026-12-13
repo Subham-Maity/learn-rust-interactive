@@ -12,8 +12,12 @@ updated: "2026-12-06"
 <Learn>
 - The `!` on `println!` marks a macro (compile-time code generator), not an ordinary function.
 - `{}` uses `Display` for readable text, `{:?}` uses `Debug` for developer inspection, and `{:#?}` indents across lines.
+
+<Scene src="/visuals/01-setup-and-compiler-habits/1.4-printing-output-with-println-eprintln-and/display-vs-debug.json" />
 - `eprintln!` writes diagnostics to standard error (`stderr`, separate diagnostic stream).
 - Keeping logs on `stderr` leaves standard output (`stdout`, primary program stream) clean for piped output.
+
+<Scene src="/visuals/01-setup-and-compiler-habits/1.4-printing-output-with-println-eprintln-and/two-streams.json" />
 - Compiler checks reject mismatched placeholder and argument counts before the binary runs.
 </Learn>
 

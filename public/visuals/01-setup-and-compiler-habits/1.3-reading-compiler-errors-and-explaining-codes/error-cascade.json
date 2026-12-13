@@ -1,0 +1,216 @@
+{
+  "title": "Fix the top error first",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "a",
+      "type": "box",
+      "x": 300,
+      "y": 70,
+      "w": 200,
+      "h": 54,
+      "label": "line 2",
+      "color": "ink"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 300,
+      "y": 155,
+      "w": 200,
+      "h": 54,
+      "label": "line 5",
+      "color": "ink"
+    },
+    {
+      "id": "c",
+      "type": "box",
+      "x": 300,
+      "y": 240,
+      "w": 200,
+      "h": 54,
+      "label": "line 9",
+      "color": "ink"
+    },
+    {
+      "id": "p",
+      "type": "person",
+      "x": 80,
+      "y": 160,
+      "w": 100,
+      "h": 60,
+      "label": "you",
+      "color": "orange"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "You have some code to check.",
+      "code": "cargo check",
+      "a": {
+        "x": 300,
+        "y": 70,
+        "w": 200,
+        "h": 54,
+        "label": "line 2",
+        "color": "ink",
+        "show": 1
+      },
+      "b": {
+        "x": 300,
+        "y": 155,
+        "w": 200,
+        "h": 54,
+        "label": "line 5",
+        "color": "ink",
+        "show": 1
+      },
+      "c": {
+        "x": 300,
+        "y": 240,
+        "w": 200,
+        "h": 54,
+        "label": "line 9",
+        "color": "ink",
+        "show": 1
+      },
+      "p": {
+        "x": 80,
+        "y": 160,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      }
+    },
+    {
+      "caption": "One root mistake can set off more errors further down.",
+      "code": "error[E...]  (read the first one)",
+      "a": {
+        "x": 300,
+        "y": 70,
+        "w": 200,
+        "h": 54,
+        "label": "line 2",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b": {
+        "x": 300,
+        "y": 155,
+        "w": 200,
+        "h": 54,
+        "label": "line 5",
+        "color": "yellow",
+        "show": 1,
+        "fx": "shake"
+      },
+      "c": {
+        "x": 300,
+        "y": 240,
+        "w": 200,
+        "h": 54,
+        "label": "line 9",
+        "color": "yellow",
+        "show": 1,
+        "fx": "shake"
+      },
+      "p": {
+        "x": 80,
+        "y": 160,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "mood": "sad"
+      }
+    },
+    {
+      "caption": "Start at the top. Read its span and any help: line.",
+      "code": "rustc --explain E0308",
+      "a": {
+        "x": 300,
+        "y": 70,
+        "w": 200,
+        "h": 54,
+        "label": "line 2",
+        "color": "red",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "b": {
+        "x": 300,
+        "y": 155,
+        "w": 200,
+        "h": 54,
+        "label": "line 5",
+        "color": "yellow",
+        "show": 1
+      },
+      "c": {
+        "x": 300,
+        "y": 240,
+        "w": 200,
+        "h": 54,
+        "label": "line 9",
+        "color": "yellow",
+        "show": 1
+      },
+      "p": {
+        "x": 130,
+        "y": 120,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "mood": "flat"
+      }
+    },
+    {
+      "caption": "Fixing the root often clears the errors below it.",
+      "code": "cargo check",
+      "a": {
+        "x": 300,
+        "y": 70,
+        "w": 200,
+        "h": 54,
+        "label": "line 2",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 300,
+        "y": 155,
+        "w": 200,
+        "h": 54,
+        "label": "line 5",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 300,
+        "y": 240,
+        "w": 200,
+        "h": 54,
+        "label": "line 9",
+        "color": "teal",
+        "show": 1
+      },
+      "p": {
+        "x": 130,
+        "y": 120,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "mood": "ok"
+      }
+    }
+  ]
+}

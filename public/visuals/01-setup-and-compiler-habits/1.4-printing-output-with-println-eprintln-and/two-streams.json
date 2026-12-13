@@ -1,0 +1,258 @@
+{
+  "title": "Two pipes out of one program",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "box",
+      "x": 90,
+      "y": 150,
+      "w": 120,
+      "h": 70,
+      "label": "program",
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "type": "box",
+      "x": 300,
+      "y": 80,
+      "w": 120,
+      "h": 50,
+      "label": "banner",
+      "color": "teal"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 300,
+      "y": 225,
+      "w": 120,
+      "h": 50,
+      "label": "DBG: log",
+      "color": "yellow"
+    },
+    {
+      "id": "f",
+      "type": "file",
+      "x": 500,
+      "y": 80,
+      "w": 120,
+      "h": 90,
+      "label": "out.txt",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "s",
+      "type": "term",
+      "x": 500,
+      "y": 225,
+      "w": 140,
+      "h": 90,
+      "label": "terminal",
+      "color": "yellow"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A program has two output streams.",
+      "code": "println!(..)   // stdout\neprintln!(..)  // stderr",
+      "p": {
+        "x": 90,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "program",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 300,
+        "y": 80,
+        "w": 120,
+        "h": 50,
+        "label": "banner",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 300,
+        "y": 225,
+        "w": 120,
+        "h": 50,
+        "label": "DBG: log",
+        "color": "yellow",
+        "show": 1
+      },
+      "f": {
+        "x": 500,
+        "y": 80,
+        "w": 120,
+        "h": 90,
+        "label": "out.txt",
+        "color": "teal",
+        "show": 0
+      },
+      "s": {
+        "x": 500,
+        "y": 225,
+        "w": 140,
+        "h": 90,
+        "label": "terminal",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "You redirect stdout into a file.",
+      "code": "cargo run --quiet > out.txt",
+      "p": {
+        "x": 90,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "program",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 300,
+        "y": 80,
+        "w": 120,
+        "h": 50,
+        "label": "banner",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 300,
+        "y": 225,
+        "w": 120,
+        "h": 50,
+        "label": "DBG: log",
+        "color": "yellow",
+        "show": 1
+      },
+      "f": {
+        "x": 500,
+        "y": 80,
+        "w": 120,
+        "h": 90,
+        "label": "out.txt",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "s": {
+        "x": 500,
+        "y": 225,
+        "w": 140,
+        "h": 90,
+        "label": "terminal",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "The banner from println! goes into the file.",
+      "code": "println!(\"banner\");",
+      "p": {
+        "x": 90,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "program",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 500,
+        "y": 80,
+        "w": 120,
+        "h": 50,
+        "label": "banner",
+        "color": "teal",
+        "show": 0
+      },
+      "b": {
+        "x": 300,
+        "y": 225,
+        "w": 120,
+        "h": 50,
+        "label": "DBG: log",
+        "color": "yellow",
+        "show": 1
+      },
+      "f": {
+        "x": 500,
+        "y": 80,
+        "w": 120,
+        "h": 90,
+        "label": "out.txt",
+        "color": "teal",
+        "show": 1,
+        "fx": "shake"
+      },
+      "s": {
+        "x": 500,
+        "y": 225,
+        "w": 140,
+        "h": 90,
+        "label": "terminal",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "The eprintln! log still reaches the terminal, so the file stays clean.",
+      "code": "eprintln!(\"DBG: mode=boot\");",
+      "p": {
+        "x": 90,
+        "y": 150,
+        "w": 120,
+        "h": 70,
+        "label": "program",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 500,
+        "y": 80,
+        "w": 120,
+        "h": 50,
+        "label": "banner",
+        "color": "teal",
+        "show": 0
+      },
+      "b": {
+        "x": 500,
+        "y": 225,
+        "w": 120,
+        "h": 50,
+        "label": "DBG: log",
+        "color": "yellow",
+        "show": 0
+      },
+      "f": {
+        "x": 500,
+        "y": 80,
+        "w": 120,
+        "h": 90,
+        "label": "out.txt",
+        "color": "teal",
+        "show": 1
+      },
+      "s": {
+        "x": 500,
+        "y": 225,
+        "w": 140,
+        "h": 90,
+        "label": "terminal",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      }
+    }
+  ]
+}

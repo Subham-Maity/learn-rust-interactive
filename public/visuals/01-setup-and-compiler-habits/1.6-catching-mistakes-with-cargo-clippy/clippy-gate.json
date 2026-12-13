@@ -1,0 +1,166 @@
+{
+  "title": "A stricter second reader",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "f",
+      "type": "file",
+      "x": 90,
+      "y": 150,
+      "w": 110,
+      "h": 110,
+      "label": "main.rs",
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "type": "shield",
+      "x": 340,
+      "y": 130,
+      "w": 100,
+      "h": 60,
+      "label": "clippy",
+      "color": "yellow"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 270,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "red",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "This code is valid Rust, but Clippy has complaints.",
+      "code": "cargo clippy -- -D warnings",
+      "f": {
+        "x": 90,
+        "y": 150,
+        "w": 110,
+        "h": 110,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 340,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 0
+      }
+    },
+    {
+      "caption": "It flags a redundant comparison.",
+      "code": "if ready == true {",
+      "f": {
+        "x": 220,
+        "y": 150,
+        "w": 110,
+        "h": 110,
+        "label": "main.rs",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "g": {
+        "x": 340,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "just write: if ready",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "It also flags a hand-typed value of pi.",
+      "code": "let pi = 3.14159; // approx_constant",
+      "f": {
+        "x": 220,
+        "y": 150,
+        "w": 110,
+        "h": 110,
+        "label": "main.rs",
+        "color": "red",
+        "show": 1
+      },
+      "g": {
+        "x": 340,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "use the std constant",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Fix both and the strict run passes.",
+      "code": "if ready {\n    println!(\"pi={}\", std::f64::consts::PI);",
+      "f": {
+        "x": 500,
+        "y": 150,
+        "w": 110,
+        "h": 110,
+        "label": "main.rs",
+        "color": "teal",
+        "show": 1
+      },
+      "g": {
+        "x": 340,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 270,
+        "w": 100,
+        "h": 60,
+        "label": "zero warnings",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

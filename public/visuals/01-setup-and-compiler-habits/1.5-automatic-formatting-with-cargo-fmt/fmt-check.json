@@ -1,0 +1,166 @@
+{
+  "title": "Check the layout, then fix it",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "f",
+      "type": "file",
+      "x": 150,
+      "y": 155,
+      "w": 120,
+      "h": 130,
+      "label": "messy",
+      "color": "yellow"
+    },
+    {
+      "id": "g",
+      "type": "shield",
+      "x": 420,
+      "y": 130,
+      "w": 100,
+      "h": 60,
+      "label": "--check",
+      "color": "yellow"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 40,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The code runs, but the layout is cramped.",
+      "code": "fn main(){\nlet x=1;let y=2;",
+      "f": {
+        "x": 150,
+        "y": 155,
+        "w": 120,
+        "h": 130,
+        "label": "messy",
+        "color": "yellow",
+        "show": 1
+      },
+      "g": {
+        "x": 420,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "--check",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "The check reports a difference and changes nothing.",
+      "code": "cargo fmt --check  // exit: non-zero",
+      "f": {
+        "x": 150,
+        "y": 155,
+        "w": 120,
+        "h": 130,
+        "label": "messy",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "g": {
+        "x": 420,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "--check",
+        "color": "red",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "needs formatting",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "cargo fmt rewrites the layout in place.",
+      "code": "cargo fmt",
+      "f": {
+        "x": 150,
+        "y": 155,
+        "w": 120,
+        "h": 130,
+        "label": "tidy",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "g": {
+        "x": 420,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "--check",
+        "color": "red",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "layout fixed",
+        "color": "teal",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Now the check passes. Use it in CI.",
+      "code": "cargo fmt --check  // exit: 0",
+      "f": {
+        "x": 150,
+        "y": 155,
+        "w": 120,
+        "h": 130,
+        "label": "tidy",
+        "color": "teal",
+        "show": 1
+      },
+      "g": {
+        "x": 420,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "--check",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "passes",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

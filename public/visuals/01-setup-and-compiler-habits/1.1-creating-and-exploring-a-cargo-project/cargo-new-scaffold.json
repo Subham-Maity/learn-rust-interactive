@@ -1,0 +1,309 @@
+{
+  "title": "One command, a whole project",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "c",
+      "type": "term",
+      "x": 100,
+      "y": 150,
+      "w": 160,
+      "h": 80,
+      "label": "cargo new",
+      "color": "orange"
+    },
+    {
+      "id": "d",
+      "type": "folder",
+      "x": 300,
+      "y": 70,
+      "w": 150,
+      "h": 70,
+      "label": "taskctl/",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "m",
+      "type": "file",
+      "x": 265,
+      "y": 210,
+      "w": 130,
+      "h": 90,
+      "label": "Cargo.toml",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "r",
+      "type": "file",
+      "x": 405,
+      "y": 210,
+      "w": 120,
+      "h": 90,
+      "label": "main.rs",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "g",
+      "type": "box",
+      "x": 532,
+      "y": 210,
+      "w": 110,
+      "h": 60,
+      "label": "target/",
+      "color": "muted",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 480,
+      "y": 70,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "You ask Cargo for a new project.",
+      "code": "cargo new taskctl",
+      "c": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 80,
+        "label": "cargo new",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 300,
+        "y": 70,
+        "w": 150,
+        "h": 70,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 0
+      },
+      "m": {
+        "x": 265,
+        "y": 210,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 0
+      },
+      "r": {
+        "x": 405,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "main.rs",
+        "color": "teal",
+        "show": 0
+      },
+      "g": {
+        "x": 532,
+        "y": 210,
+        "w": 110,
+        "h": 60,
+        "label": "target/",
+        "color": "muted",
+        "show": 0
+      },
+      "n": {
+        "x": 480,
+        "y": 70,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "It creates a folder for the crate.",
+      "code": "cargo new taskctl",
+      "c": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 80,
+        "label": "cargo new",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 300,
+        "y": 70,
+        "w": 150,
+        "h": 70,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "m": {
+        "x": 265,
+        "y": 210,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 0
+      },
+      "r": {
+        "x": 405,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "main.rs",
+        "color": "teal",
+        "show": 0
+      },
+      "g": {
+        "x": 532,
+        "y": 210,
+        "w": 110,
+        "h": 60,
+        "label": "target/",
+        "color": "muted",
+        "show": 0
+      },
+      "n": {
+        "x": 480,
+        "y": 70,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Inside are the settings file and the entry point.",
+      "code": "Cargo.toml\nsrc/main.rs",
+      "c": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 80,
+        "label": "cargo new",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 300,
+        "y": 70,
+        "w": 150,
+        "h": 70,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 1
+      },
+      "m": {
+        "x": 265,
+        "y": 210,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "r": {
+        "x": 405,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "main.rs",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "g": {
+        "x": 532,
+        "y": 210,
+        "w": 110,
+        "h": 60,
+        "label": "target/",
+        "color": "muted",
+        "show": 0
+      },
+      "n": {
+        "x": 480,
+        "y": 70,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Building adds target/. Keep that folder out of git.",
+      "code": "# .gitignore\ntarget/",
+      "c": {
+        "x": 100,
+        "y": 150,
+        "w": 160,
+        "h": 80,
+        "label": "cargo new",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 300,
+        "y": 70,
+        "w": 150,
+        "h": 70,
+        "label": "taskctl/",
+        "color": "yellow",
+        "show": 1
+      },
+      "m": {
+        "x": 265,
+        "y": 210,
+        "w": 130,
+        "h": 90,
+        "label": "Cargo.toml",
+        "color": "teal",
+        "show": 1
+      },
+      "r": {
+        "x": 405,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "main.rs",
+        "color": "teal",
+        "show": 1
+      },
+      "g": {
+        "x": 532,
+        "y": 210,
+        "w": 110,
+        "h": 60,
+        "label": "target/",
+        "color": "yellow",
+        "show": 1,
+        "fx": "shake"
+      },
+      "n": {
+        "x": 480,
+        "y": 70,
+        "w": 100,
+        "h": 60,
+        "label": "gitignore it",
+        "color": "yellow",
+        "show": 1
+      }
+    }
+  ]
+}

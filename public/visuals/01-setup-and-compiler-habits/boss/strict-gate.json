@@ -1,0 +1,308 @@
+{
+  "title": "Four gates to a clean boot",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "person",
+      "x": 60,
+      "y": 80,
+      "w": 100,
+      "h": 60,
+      "label": "taskctl",
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "type": "box",
+      "x": 90,
+      "y": 230,
+      "w": 100,
+      "h": 60,
+      "label": "fmt",
+      "color": "ink"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 230,
+      "y": 230,
+      "w": 100,
+      "h": 60,
+      "label": "clippy",
+      "color": "ink"
+    },
+    {
+      "id": "c",
+      "type": "box",
+      "x": 370,
+      "y": 230,
+      "w": 110,
+      "h": 60,
+      "label": "release",
+      "color": "ink"
+    },
+    {
+      "id": "d",
+      "type": "box",
+      "x": 510,
+      "y": 230,
+      "w": 100,
+      "h": 60,
+      "label": "run",
+      "color": "ink"
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Your harness must pass four commands.",
+      "code": "fn main() { ... }",
+      "p": {
+        "x": 60,
+        "y": 80,
+        "w": 100,
+        "h": 60,
+        "label": "taskctl",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 90,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "fmt",
+        "color": "ink",
+        "show": 1
+      },
+      "b": {
+        "x": 230,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "ink",
+        "show": 1
+      },
+      "c": {
+        "x": 370,
+        "y": 230,
+        "w": 110,
+        "h": 60,
+        "label": "release",
+        "color": "ink",
+        "show": 1
+      },
+      "d": {
+        "x": 510,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "ink",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Formatting comes first.",
+      "code": "cargo fmt --check",
+      "p": {
+        "x": 90,
+        "y": 80,
+        "w": 100,
+        "h": 60,
+        "label": "taskctl",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 90,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "fmt",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 230,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "ink",
+        "show": 1
+      },
+      "c": {
+        "x": 370,
+        "y": 230,
+        "w": 110,
+        "h": 60,
+        "label": "release",
+        "color": "ink",
+        "show": 1
+      },
+      "d": {
+        "x": 510,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "ink",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Then Clippy, with warnings treated as errors.",
+      "code": "cargo clippy -- -D warnings",
+      "p": {
+        "x": 230,
+        "y": 80,
+        "w": 100,
+        "h": 60,
+        "label": "taskctl",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 90,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "fmt",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 230,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "c": {
+        "x": 370,
+        "y": 230,
+        "w": 110,
+        "h": 60,
+        "label": "release",
+        "color": "ink",
+        "show": 1
+      },
+      "d": {
+        "x": 510,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "ink",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Then the optimized build.",
+      "code": "cargo build --release",
+      "p": {
+        "x": 370,
+        "y": 80,
+        "w": 100,
+        "h": 60,
+        "label": "taskctl",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 90,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "fmt",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 230,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 370,
+        "y": 230,
+        "w": 110,
+        "h": 60,
+        "label": "release",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "d": {
+        "x": 510,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "ink",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Finally it runs: three lines on stdout and one on stderr.",
+      "code": "cargo run --quiet",
+      "p": {
+        "x": 510,
+        "y": 80,
+        "w": 100,
+        "h": 60,
+        "label": "taskctl",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "a": {
+        "x": 90,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "fmt",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 230,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "clippy",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 370,
+        "y": 230,
+        "w": 110,
+        "h": 60,
+        "label": "release",
+        "color": "teal",
+        "show": 1
+      },
+      "d": {
+        "x": 510,
+        "y": 230,
+        "w": 100,
+        "h": 60,
+        "label": "run",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      }
+    }
+  ]
+}

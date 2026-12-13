@@ -1,0 +1,214 @@
+{
+  "title": "Same value, two views",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "v",
+      "type": "box",
+      "x": 90,
+      "y": 160,
+      "w": 120,
+      "h": 70,
+      "label": "\"Boot\"",
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "type": "box",
+      "x": 420,
+      "y": 120,
+      "w": 220,
+      "h": 64,
+      "label": "Boot",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 420,
+      "y": 235,
+      "w": 220,
+      "h": 64,
+      "label": "\"Boot\"",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 40,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "You have a string to print.",
+      "code": "let name = \"Boot\";",
+      "v": {
+        "x": 90,
+        "y": 160,
+        "w": 120,
+        "h": 70,
+        "label": "\"Boot\"",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 420,
+        "y": 120,
+        "w": 220,
+        "h": 64,
+        "label": "Boot",
+        "color": "teal",
+        "show": 0
+      },
+      "b": {
+        "x": 420,
+        "y": 235,
+        "w": 220,
+        "h": 64,
+        "label": "\"Boot\"",
+        "color": "yellow",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "{} uses Display: clean text for users.",
+      "code": "println!(\"{}\", name);  // Boot",
+      "v": {
+        "x": 90,
+        "y": 160,
+        "w": 120,
+        "h": 70,
+        "label": "\"Boot\"",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 420,
+        "y": 120,
+        "w": 220,
+        "h": 64,
+        "label": "Boot",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 420,
+        "y": 235,
+        "w": 220,
+        "h": 64,
+        "label": "\"Boot\"",
+        "color": "yellow",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "Display",
+        "color": "teal",
+        "show": 1
+      }
+    },
+    {
+      "caption": "{:?} uses Debug: a developer view, with quotes.",
+      "code": "println!(\"{:?}\", name); // \"Boot\"",
+      "v": {
+        "x": 90,
+        "y": 160,
+        "w": 120,
+        "h": 70,
+        "label": "\"Boot\"",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 420,
+        "y": 120,
+        "w": 220,
+        "h": 64,
+        "label": "Boot",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 420,
+        "y": 235,
+        "w": 220,
+        "h": 64,
+        "label": "\"Boot\"",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "Debug",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Placeholders and arguments must match, or it will not compile.",
+      "code": "println!(\"Task {}: {:?}\"); // error",
+      "v": {
+        "x": 90,
+        "y": 160,
+        "w": 120,
+        "h": 70,
+        "label": "\"Boot\"",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "a": {
+        "x": 420,
+        "y": 120,
+        "w": 220,
+        "h": 64,
+        "label": "Boot",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 420,
+        "y": 235,
+        "w": 220,
+        "h": 64,
+        "label": "\"Boot\"",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "arguments missing",
+        "color": "red",
+        "show": 1
+      }
+    }
+  ]
+}

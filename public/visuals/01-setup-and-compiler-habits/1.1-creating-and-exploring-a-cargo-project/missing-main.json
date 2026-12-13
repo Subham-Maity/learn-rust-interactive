@@ -1,0 +1,136 @@
+{
+  "title": "Where does the program start?",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "p",
+      "type": "person",
+      "x": 80,
+      "y": 185,
+      "w": 100,
+      "h": 60,
+      "label": "rustc",
+      "color": "orange"
+    },
+    {
+      "id": "f",
+      "type": "box",
+      "x": 410,
+      "y": 150,
+      "w": 200,
+      "h": 80,
+      "label": "fn start()",
+      "color": "yellow"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 40,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The compiler looks for the place to begin.",
+      "code": "cargo run",
+      "p": {
+        "x": 80,
+        "y": 185,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "orange",
+        "show": 1
+      },
+      "f": {
+        "x": 410,
+        "y": 150,
+        "w": 200,
+        "h": 80,
+        "label": "fn start()",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "It finds only fn start(), so a binary cannot be built.",
+      "code": "error[E0601]: `main` function not found",
+      "p": {
+        "x": 220,
+        "y": 185,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "orange",
+        "show": 1,
+        "mood": "sad"
+      },
+      "f": {
+        "x": 410,
+        "y": 150,
+        "w": 200,
+        "h": 80,
+        "label": "fn start()",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "no entry point",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Rename it to fn main() and the program has a start.",
+      "code": "fn main() {\n    println!(\"Hello, world!\");\n}",
+      "p": {
+        "x": 220,
+        "y": 185,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "orange",
+        "show": 1,
+        "mood": "ok",
+        "fx": "hop"
+      },
+      "f": {
+        "x": 410,
+        "y": 150,
+        "w": 200,
+        "h": 80,
+        "label": "fn main()",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 40,
+        "w": 100,
+        "h": 60,
+        "label": "runs from here",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

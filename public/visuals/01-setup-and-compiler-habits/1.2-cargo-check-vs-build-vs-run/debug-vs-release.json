@@ -1,0 +1,168 @@
+{
+  "title": "Two builds, two folders",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "s",
+      "type": "file",
+      "x": 80,
+      "y": 150,
+      "w": 110,
+      "h": 100,
+      "label": "main.rs",
+      "color": "orange"
+    },
+    {
+      "id": "d",
+      "type": "folder",
+      "x": 400,
+      "y": 80,
+      "w": 230,
+      "h": 80,
+      "label": "target/debug/",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "r",
+      "type": "folder",
+      "x": 400,
+      "y": 220,
+      "w": 230,
+      "h": 80,
+      "label": "target/release/",
+      "color": "teal",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "One source file can be built two ways.",
+      "code": "src/main.rs",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 100,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 400,
+        "y": 80,
+        "w": 230,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "yellow",
+        "show": 0
+      },
+      "r": {
+        "x": 400,
+        "y": 220,
+        "w": 230,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "A plain build is unoptimized and keeps debug symbols.",
+      "code": "cargo build",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 100,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 400,
+        "y": 80,
+        "w": 230,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "r": {
+        "x": 400,
+        "y": 220,
+        "w": 230,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 0
+      }
+    },
+    {
+      "caption": "A release build spends longer compiling to make a faster program.",
+      "code": "cargo build --release",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 100,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 1
+      },
+      "d": {
+        "x": 400,
+        "y": 80,
+        "w": 230,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "yellow",
+        "show": 1
+      },
+      "r": {
+        "x": 400,
+        "y": 220,
+        "w": 230,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      }
+    },
+    {
+      "caption": "cargo run builds if needed, then runs the program.",
+      "code": "cargo run",
+      "s": {
+        "x": 80,
+        "y": 150,
+        "w": 110,
+        "h": 100,
+        "label": "main.rs",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "d": {
+        "x": 400,
+        "y": 80,
+        "w": 230,
+        "h": 80,
+        "label": "target/debug/",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "r": {
+        "x": 400,
+        "y": 220,
+        "w": 230,
+        "h": 80,
+        "label": "target/release/",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}
