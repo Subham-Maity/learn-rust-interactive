@@ -308,5 +308,41 @@ export function ActorSprite({
           <MultiLineText text={label} y={66} />
         </>
       );
+
+    case 'lock':
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <rect x={-26} y={-10} width={52} height={42} rx={8} />
+            <path
+              className="m-ok"
+              fill="none"
+              d="M-16 -10V-24A16 16 0 0 1 16 -24V-10"
+            />
+            <path
+              className="m-open"
+              fill="none"
+              d="M-16 -10V-28A16 16 0 0 1 16 -28V-20"
+            />
+            <circle cx={0} cy={11} r={4} />
+          </g>
+          <MultiLineText text={label} y={54} />
+        </>
+      );
+
+    case 'tag': {
+      const tw = Math.max(actor.w ?? 0, label.length * 11 + 28);
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <path
+              d={`M${-tw / 2} -18H${tw / 2 - 12}L${tw / 2} 0L${tw / 2 - 12} 18H${-tw / 2}Z`}
+            />
+            <circle cx={-tw / 2 + 12} cy={0} r={3} />
+          </g>
+          <MultiLineText text={label} y={6} />
+        </>
+      );
+    }
   }
 }

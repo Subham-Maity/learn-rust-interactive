@@ -1,0 +1,171 @@
+{
+  "title": "Two integer types will not add",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "a",
+      "type": "box",
+      "x": 130,
+      "y": 150,
+      "w": 150,
+      "h": 80,
+      "label": "10: usize",
+      "color": "teal"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 470,
+      "y": 150,
+      "w": 150,
+      "h": 80,
+      "label": "5: u32",
+      "color": "yellow"
+    },
+    {
+      "id": "g",
+      "type": "shield",
+      "x": 300,
+      "y": 130,
+      "w": 100,
+      "h": 60,
+      "label": "rustc",
+      "color": "yellow"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Two whole numbers, two different types.",
+      "code": "let index: usize = 10;\nlet offset: u32 = 5;",
+      "a": {
+        "x": 130,
+        "y": 150,
+        "w": 150,
+        "h": 80,
+        "label": "10: usize",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 470,
+        "y": 150,
+        "w": 150,
+        "h": 80,
+        "label": "5: u32",
+        "color": "yellow",
+        "show": 1
+      },
+      "g": {
+        "x": 300,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Adding them directly does not compile.",
+      "code": "index + offset // error",
+      "a": {
+        "x": 170,
+        "y": 150,
+        "w": 150,
+        "h": 80,
+        "label": "10: usize",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 430,
+        "y": 150,
+        "w": 150,
+        "h": 80,
+        "label": "5: u32",
+        "color": "yellow",
+        "show": 1
+      },
+      "g": {
+        "x": 300,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "mismatched integer types",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Convert on purpose, then add.",
+      "code": "index + offset as usize // 15",
+      "a": {
+        "x": 170,
+        "y": 150,
+        "w": 150,
+        "h": 80,
+        "label": "10: usize",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 430,
+        "y": 150,
+        "w": 150,
+        "h": 80,
+        "label": "5: usize",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "g": {
+        "x": 300,
+        "y": 130,
+        "w": 100,
+        "h": 60,
+        "label": "rustc",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "same type: 15",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

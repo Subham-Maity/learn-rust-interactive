@@ -1,0 +1,166 @@
+{
+  "title": "One quote or two",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "a",
+      "type": "box",
+      "x": 160,
+      "y": 160,
+      "w": 140,
+      "h": 90,
+      "label": "'a'",
+      "color": "teal"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 440,
+      "y": 160,
+      "w": 140,
+      "h": 90,
+      "label": "\"a\"",
+      "color": "yellow"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "They look alike. Rust sees two types.",
+      "code": "'a'   \"a\"",
+      "a": {
+        "x": 160,
+        "y": 160,
+        "w": 140,
+        "h": 90,
+        "label": "'a'",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 440,
+        "y": 160,
+        "w": 140,
+        "h": 90,
+        "label": "\"a\"",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Single quotes make one char.",
+      "code": "let c: char = 'a';",
+      "a": {
+        "x": 160,
+        "y": 160,
+        "w": 140,
+        "h": 90,
+        "label": "char",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 440,
+        "y": 160,
+        "w": 140,
+        "h": 90,
+        "label": "\"a\"",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Double quotes make a string slice.",
+      "code": "let s: &str = \"a\";",
+      "a": {
+        "x": 160,
+        "y": 160,
+        "w": 140,
+        "h": 90,
+        "label": "char",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 440,
+        "y": 160,
+        "w": 140,
+        "h": 90,
+        "label": "&str",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Every char is 4 bytes, the crab emoji included.",
+      "code": "size_of::<char>() // 4",
+      "a": {
+        "x": 160,
+        "y": 160,
+        "w": 170,
+        "h": 90,
+        "label": "'🦀' 4 bytes",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "b": {
+        "x": 440,
+        "y": 160,
+        "w": 140,
+        "h": 90,
+        "label": "&str",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "same size as 'a'",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

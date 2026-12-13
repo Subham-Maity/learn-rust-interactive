@@ -1,0 +1,172 @@
+{
+  "title": "Filled in at build time",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "c",
+      "type": "tag",
+      "x": 300,
+      "y": 100,
+      "w": 260,
+      "h": 54,
+      "label": "MAX_TASKS = 100",
+      "color": "yellow"
+    },
+    {
+      "id": "a",
+      "type": "file",
+      "x": 130,
+      "y": 210,
+      "w": 120,
+      "h": 90,
+      "label": "check()",
+      "color": "orange"
+    },
+    {
+      "id": "b",
+      "type": "file",
+      "x": 470,
+      "y": 210,
+      "w": 120,
+      "h": 90,
+      "label": "list()",
+      "color": "orange"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A const has a name, a type and a fixed value.",
+      "code": "const MAX_TASKS: usize = 100;",
+      "c": {
+        "x": 300,
+        "y": 100,
+        "w": 260,
+        "h": 54,
+        "label": "MAX_TASKS = 100",
+        "color": "yellow",
+        "show": 1
+      },
+      "a": {
+        "x": 130,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "check()",
+        "color": "orange",
+        "show": 1
+      },
+      "b": {
+        "x": 470,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "list()",
+        "color": "orange",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "At build time the value is inlined where it is used.",
+      "code": "cargo build",
+      "c": {
+        "x": 300,
+        "y": 190,
+        "w": 260,
+        "h": 54,
+        "label": "MAX_TASKS = 100",
+        "color": "yellow",
+        "show": 0
+      },
+      "a": {
+        "x": 130,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "100",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 470,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "100",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "copied into each use",
+        "color": "teal",
+        "show": 1
+      }
+    },
+    {
+      "caption": "A value known only while running cannot be a const.",
+      "code": "const LIMIT: usize = read_input(); // error",
+      "c": {
+        "x": 300,
+        "y": 100,
+        "w": 260,
+        "h": 54,
+        "label": "from user input",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "a": {
+        "x": 130,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "100",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 470,
+        "y": 210,
+        "w": 120,
+        "h": 90,
+        "label": "100",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "must be known at compile time",
+        "color": "red",
+        "show": 1
+      }
+    }
+  ]
+}

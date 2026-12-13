@@ -1,0 +1,217 @@
+{
+  "title": "mut opens the lock",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "l",
+      "type": "lock",
+      "x": 120,
+      "y": 140,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "teal"
+    },
+    {
+      "id": "v",
+      "type": "box",
+      "x": 320,
+      "y": 140,
+      "w": 160,
+      "h": 80,
+      "label": "count = 0",
+      "color": "teal"
+    },
+    {
+      "id": "p",
+      "type": "person",
+      "x": 500,
+      "y": 170,
+      "w": 100,
+      "h": 60,
+      "label": "you",
+      "color": "orange"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Without mut, the value is locked.",
+      "code": "let count = 0;",
+      "l": {
+        "x": 120,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "teal",
+        "show": 1
+      },
+      "v": {
+        "x": 320,
+        "y": 140,
+        "w": 160,
+        "h": 80,
+        "label": "count = 0",
+        "color": "teal",
+        "show": 1
+      },
+      "p": {
+        "x": 500,
+        "y": 170,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "A change bounces off.",
+      "code": "count = 1; // error[E0384]",
+      "l": {
+        "x": 120,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "v": {
+        "x": 320,
+        "y": 140,
+        "w": 160,
+        "h": 80,
+        "label": "count = 0",
+        "color": "teal",
+        "show": 1
+      },
+      "p": {
+        "x": 450,
+        "y": 170,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "mood": "sad"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "locked",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Write mut and the lock opens.",
+      "code": "let mut count = 0;",
+      "l": {
+        "x": 120,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 1,
+        "mood": "open",
+        "fx": "hop"
+      },
+      "v": {
+        "x": 320,
+        "y": 140,
+        "w": 160,
+        "h": 80,
+        "label": "count = 0",
+        "color": "teal",
+        "show": 1
+      },
+      "p": {
+        "x": 500,
+        "y": 170,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "mood": "ok"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "mutable, and readers can see it",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Now the value can be changed in place.",
+      "code": "count += 1;",
+      "l": {
+        "x": 120,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 1,
+        "mood": "open"
+      },
+      "v": {
+        "x": 320,
+        "y": 140,
+        "w": 160,
+        "h": 80,
+        "label": "count = 1",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "p": {
+        "x": 450,
+        "y": 170,
+        "w": 100,
+        "h": 60,
+        "label": "you",
+        "color": "orange",
+        "show": 1,
+        "mood": "ok"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "mutable, and readers can see it",
+        "color": "yellow",
+        "show": 1
+      }
+    }
+  ]
+}

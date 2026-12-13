@@ -10,7 +10,11 @@ published: false
 <Learn>
 - Re-declaring `let x = expr;` in the same scope (block enclosed by `{}`) creates a brand-new variable hiding the old one.
 - Unlike `mut`, shadowing can change the variable's type (such as turning `"42"` into `42`).
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.3-shadowing/shadow-new-box.json" />
 - Inner block scopes `{ let x = x + 1; }` shadow `x` only until the closing `}`.
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.3-shadowing/shadow-scope.json" />
 - Once shadowed in the same scope, the previous binding can never be read again.
 </Learn>
 

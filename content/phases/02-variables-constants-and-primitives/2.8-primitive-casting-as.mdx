@@ -10,6 +10,8 @@ published: false
 <Learn>
 - `value as TargetType` explicitly casts between primitive numbers (such as `count as f64`).
 - Narrowing an integer (`300u16 as u8`) silently truncates high bits (`44`).
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.8-primitive-casting-as/cast-cuts-bits.json" />
 - Casting a float to an integer (`3.9_f64 as i32`) saturates and drops the decimal fraction (`3`).
 - `as` works only for primitive casts, not arbitrary custom types.
 </Learn>

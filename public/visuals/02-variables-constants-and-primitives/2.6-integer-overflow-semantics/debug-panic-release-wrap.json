@@ -1,0 +1,134 @@
+{
+  "title": "255 + 1 in two builds",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "d",
+      "type": "term",
+      "x": 160,
+      "y": 160,
+      "w": 200,
+      "h": 130,
+      "label": "debug~u8 = 255",
+      "color": "ink"
+    },
+    {
+      "id": "r",
+      "type": "term",
+      "x": 440,
+      "y": 160,
+      "w": 200,
+      "h": 130,
+      "label": "release~u8 = 255",
+      "color": "ink"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A u8 holds 0 to 255. Both builds start full.",
+      "code": "let x: u8 = 255;",
+      "d": {
+        "x": 160,
+        "y": 160,
+        "w": 200,
+        "h": 130,
+        "label": "debug~u8 = 255",
+        "color": "ink",
+        "show": 1
+      },
+      "r": {
+        "x": 440,
+        "y": 160,
+        "w": 200,
+        "h": 130,
+        "label": "release~u8 = 255",
+        "color": "ink",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "By default, a debug build panics on overflow.",
+      "code": "cargo run",
+      "d": {
+        "x": 160,
+        "y": 160,
+        "w": 200,
+        "h": 130,
+        "label": "debug~panic!",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "r": {
+        "x": 440,
+        "y": 160,
+        "w": 200,
+        "h": 130,
+        "label": "release~u8 = 255",
+        "color": "ink",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "stops loudly",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "By default, a release build wraps around to zero.",
+      "code": "cargo run --release",
+      "d": {
+        "x": 160,
+        "y": 160,
+        "w": 200,
+        "h": 130,
+        "label": "debug~panic!",
+        "color": "red",
+        "show": 1
+      },
+      "r": {
+        "x": 440,
+        "y": 160,
+        "w": 200,
+        "h": 130,
+        "label": "release~u8 = 0",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "wrong value, no warning",
+        "color": "yellow",
+        "show": 1
+      }
+    }
+  ]
+}

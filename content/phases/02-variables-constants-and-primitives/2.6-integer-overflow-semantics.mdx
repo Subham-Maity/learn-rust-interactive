@@ -10,7 +10,11 @@ published: false
 <Learn>
 - Integer overflow (math exceeding a type's bit range) panics in debug builds to expose bugs immediately.
 - In `--release` builds, `+` and `*` perform two's-complement wraparound (`255u8 + 1` wraps to `0`).
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.6-integer-overflow-semantics/debug-panic-release-wrap.json" />
 - Explicit methods remove ambiguity: `checked_add` returns `Option`, `wrapping_add` always wraps, and `saturating_add` clamps at bounds.
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.6-integer-overflow-semantics/overflow-choices.json" />
 - Never rely on debug panics to validate untrusted inputs.
 </Learn>
 

@@ -1,0 +1,134 @@
+{
+  "title": "as can cut things off",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "a",
+      "type": "box",
+      "x": 150,
+      "y": 150,
+      "w": 190,
+      "h": 80,
+      "label": "300: u16",
+      "color": "orange"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 450,
+      "y": 150,
+      "w": 120,
+      "h": 80,
+      "label": "u8 slot",
+      "color": "teal"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "A u8 can only hold up to 255.",
+      "code": "let big: u16 = 300;",
+      "a": {
+        "x": 150,
+        "y": 150,
+        "w": 190,
+        "h": 80,
+        "label": "300: u16",
+        "color": "orange",
+        "show": 1
+      },
+      "b": {
+        "x": 450,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "u8 slot",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Casting keeps only the low 8 bits, silently.",
+      "code": "big as u8 // 44",
+      "a": {
+        "x": 340,
+        "y": 150,
+        "w": 190,
+        "h": 80,
+        "label": "300: u16",
+        "color": "orange",
+        "show": 0
+      },
+      "b": {
+        "x": 450,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "44",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "high bits lost",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "A float cast to an integer drops the fraction.",
+      "code": "3.9_f64 as i32 // 3",
+      "a": {
+        "x": 150,
+        "y": 150,
+        "w": 190,
+        "h": 80,
+        "label": "3.9: f64",
+        "color": "yellow",
+        "show": 1
+      },
+      "b": {
+        "x": 450,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "3",
+        "color": "yellow",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "not rounded up",
+        "color": "yellow",
+        "show": 1
+      }
+    }
+  ]
+}

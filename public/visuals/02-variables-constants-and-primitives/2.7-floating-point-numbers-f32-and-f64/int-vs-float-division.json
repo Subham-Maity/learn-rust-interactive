@@ -1,0 +1,173 @@
+{
+  "title": "Where did the half go?",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "a",
+      "type": "box",
+      "x": 300,
+      "y": 110,
+      "w": 180,
+      "h": 70,
+      "label": "5 / 2",
+      "color": "ink"
+    },
+    {
+      "id": "h",
+      "type": "box",
+      "x": 480,
+      "y": 220,
+      "w": 80,
+      "h": 60,
+      "label": ".5",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "r",
+      "type": "box",
+      "x": 260,
+      "y": 220,
+      "w": 150,
+      "h": 70,
+      "label": "?",
+      "color": "teal"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "Five divided by two.",
+      "code": "5 / 2",
+      "a": {
+        "x": 300,
+        "y": 110,
+        "w": 180,
+        "h": 70,
+        "label": "5 / 2",
+        "color": "ink",
+        "show": 1
+      },
+      "h": {
+        "x": 480,
+        "y": 220,
+        "w": 80,
+        "h": 60,
+        "label": ".5",
+        "color": "yellow",
+        "show": 0
+      },
+      "r": {
+        "x": 260,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "?",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "With integers the fraction is dropped.",
+      "code": "5 / 2 // 2",
+      "a": {
+        "x": 300,
+        "y": 110,
+        "w": 180,
+        "h": 70,
+        "label": "5 / 2",
+        "color": "ink",
+        "show": 1
+      },
+      "h": {
+        "x": 480,
+        "y": 220,
+        "w": 80,
+        "h": 60,
+        "label": ".5",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "r": {
+        "x": 260,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "2",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": ".5 is thrown away",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "With floats the fraction stays.",
+      "code": "5.0 / 2.0 // 2.5",
+      "a": {
+        "x": 300,
+        "y": 110,
+        "w": 180,
+        "h": 70,
+        "label": "5.0 / 2.0",
+        "color": "ink",
+        "show": 1
+      },
+      "h": {
+        "x": 320,
+        "y": 220,
+        "w": 80,
+        "h": 60,
+        "label": ".5",
+        "color": "red",
+        "show": 0
+      },
+      "r": {
+        "x": 260,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "2.5",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "float inputs, float answer",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "title": "mut changes the value, not the type",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "v",
+      "type": "box",
+      "x": 360,
+      "y": 150,
+      "w": 180,
+      "h": 100,
+      "label": "i32: 5",
+      "color": "teal"
+    },
+    {
+      "id": "in",
+      "type": "box",
+      "x": 90,
+      "y": 150,
+      "w": 90,
+      "h": 60,
+      "label": "8",
+      "color": "orange"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "This box is shaped for an i32.",
+      "code": "let mut x = 5;",
+      "v": {
+        "x": 360,
+        "y": 150,
+        "w": 180,
+        "h": 100,
+        "label": "i32: 5",
+        "color": "teal",
+        "show": 1
+      },
+      "in": {
+        "x": 90,
+        "y": 150,
+        "w": 90,
+        "h": 60,
+        "label": "8",
+        "color": "orange",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Another whole number fits.",
+      "code": "x = 8;",
+      "v": {
+        "x": 360,
+        "y": 150,
+        "w": 180,
+        "h": 100,
+        "label": "i32: 8",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "in": {
+        "x": 360,
+        "y": 150,
+        "w": 90,
+        "h": 60,
+        "label": "8",
+        "color": "orange",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Text arrives at the same box.",
+      "code": "x = \"hello\";",
+      "v": {
+        "x": 360,
+        "y": 150,
+        "w": 180,
+        "h": 100,
+        "label": "i32: 8",
+        "color": "teal",
+        "show": 1
+      },
+      "in": {
+        "x": 150,
+        "y": 150,
+        "w": 90,
+        "h": 60,
+        "label": "\"hello\"",
+        "color": "yellow",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "It is rejected. The type was fixed at declaration.",
+      "code": "// error[E0308]: mismatched types",
+      "v": {
+        "x": 360,
+        "y": 150,
+        "w": 180,
+        "h": 100,
+        "label": "i32: 8",
+        "color": "teal",
+        "show": 1
+      },
+      "in": {
+        "x": 90,
+        "y": 150,
+        "w": 90,
+        "h": 60,
+        "label": "\"hello\"",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "type stays i32",
+        "color": "red",
+        "show": 1
+      }
+    }
+  ]
+}

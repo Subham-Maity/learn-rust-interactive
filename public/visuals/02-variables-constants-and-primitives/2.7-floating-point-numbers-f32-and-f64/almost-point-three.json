@@ -1,0 +1,171 @@
+{
+  "title": "Close, but not equal",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "a",
+      "type": "box",
+      "x": 145,
+      "y": 150,
+      "w": 250,
+      "h": 80,
+      "label": "0.1 + 0.2",
+      "color": "teal"
+    },
+    {
+      "id": "q",
+      "type": "note",
+      "x": 300,
+      "y": 150,
+      "w": 100,
+      "h": 60,
+      "label": "==",
+      "color": "ink"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 470,
+      "y": 150,
+      "w": 170,
+      "h": 80,
+      "label": "0.3",
+      "color": "teal"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "It looks like both sides should match.",
+      "code": "0.1 + 0.2 == 0.3",
+      "a": {
+        "x": 145,
+        "y": 150,
+        "w": 250,
+        "h": 80,
+        "label": "0.1 + 0.2",
+        "color": "teal",
+        "show": 1
+      },
+      "q": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "==",
+        "color": "ink",
+        "show": 1
+      },
+      "b": {
+        "x": 470,
+        "y": 150,
+        "w": 170,
+        "h": 80,
+        "label": "0.3",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Binary floats only approximate these decimals.",
+      "code": "// f64",
+      "a": {
+        "x": 145,
+        "y": 150,
+        "w": 250,
+        "h": 80,
+        "label": "0.30000000000000004",
+        "color": "yellow",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "q": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "==",
+        "color": "ink",
+        "show": 1
+      },
+      "b": {
+        "x": 470,
+        "y": 150,
+        "w": 170,
+        "h": 80,
+        "label": "0.3",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "So exact equality says false.",
+      "code": "0.1 + 0.2 == 0.3 // false",
+      "a": {
+        "x": 145,
+        "y": 150,
+        "w": 250,
+        "h": 80,
+        "label": "0.30000000000000004",
+        "color": "yellow",
+        "show": 1
+      },
+      "q": {
+        "x": 300,
+        "y": 150,
+        "w": 100,
+        "h": 60,
+        "label": "!=",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "b": {
+        "x": 470,
+        "y": 150,
+        "w": 170,
+        "h": 80,
+        "label": "0.3",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "rounding error",
+        "color": "red",
+        "show": 1
+      }
+    }
+  ]
+}

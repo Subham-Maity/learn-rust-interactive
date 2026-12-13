@@ -1,0 +1,173 @@
+{
+  "title": "A shadow that ends at the brace",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "o",
+      "type": "box",
+      "x": 150,
+      "y": 170,
+      "w": 130,
+      "h": 80,
+      "label": "x = 5",
+      "color": "teal"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 420,
+      "y": 170,
+      "w": 230,
+      "h": 150,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    },
+    {
+      "id": "i",
+      "type": "box",
+      "x": 420,
+      "y": 180,
+      "w": 130,
+      "h": 70,
+      "label": "x = 6",
+      "color": "orange",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The outer x is 5.",
+      "code": "let x = 5;",
+      "o": {
+        "x": 150,
+        "y": 170,
+        "w": 130,
+        "h": 80,
+        "label": "x = 5",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 420,
+        "y": 170,
+        "w": 230,
+        "h": 150,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      },
+      "i": {
+        "x": 420,
+        "y": 180,
+        "w": 130,
+        "h": 70,
+        "label": "x = 6",
+        "color": "orange",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "Inside a block, a new x covers it.",
+      "code": "{ let x = x + 1; }",
+      "o": {
+        "x": 150,
+        "y": 170,
+        "w": 130,
+        "h": 80,
+        "label": "x = 5",
+        "color": "muted",
+        "show": 1
+      },
+      "b": {
+        "x": 420,
+        "y": 170,
+        "w": 230,
+        "h": 150,
+        "label": "",
+        "color": "yellow",
+        "show": 1
+      },
+      "i": {
+        "x": 420,
+        "y": 180,
+        "w": 130,
+        "h": 70,
+        "label": "x = 6",
+        "color": "orange",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "inside: x is 6",
+        "color": "orange",
+        "show": 1
+      }
+    },
+    {
+      "caption": "The block closes and the inner x is gone.",
+      "code": "}",
+      "o": {
+        "x": 150,
+        "y": 170,
+        "w": 130,
+        "h": 80,
+        "label": "x = 5",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "b": {
+        "x": 420,
+        "y": 170,
+        "w": 230,
+        "h": 150,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      },
+      "i": {
+        "x": 420,
+        "y": 250,
+        "w": 130,
+        "h": 70,
+        "label": "x = 6",
+        "color": "orange",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "outside: x is 5",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

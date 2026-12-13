@@ -10,8 +10,12 @@ published: false
 <Learn>
 - `f32` (32-bit float) and `f64` (64-bit float, default for literals) represent binary decimals with rounding approximations.
 - Integer division drops fractions toward zero (`5 / 2 == 2`), while float division needs float inputs (`5.0 / 2.0 == 2.5`).
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.7-floating-point-numbers-f32-and-f64/int-vs-float-division.json" />
 - Rust rejects mixed `integer + float` arithmetic without explicit conversion.
 - Floats include `NaN` (not-a-number value), so exact equality `==` can misbehave after rounding.
+
+<Scene src="/visuals/02-variables-constants-and-primitives/2.7-floating-point-numbers-f32-and-f64/almost-point-three.json" />
 </Learn>
 
 <Why>

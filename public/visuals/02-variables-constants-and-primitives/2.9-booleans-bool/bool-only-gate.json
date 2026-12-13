@@ -1,0 +1,172 @@
+{
+  "title": "Only true or false gets through",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "v",
+      "type": "box",
+      "x": 90,
+      "y": 150,
+      "w": 100,
+      "h": 70,
+      "label": "1",
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "type": "shield",
+      "x": 300,
+      "y": 140,
+      "w": 100,
+      "h": 60,
+      "label": "if",
+      "color": "yellow"
+    },
+    {
+      "id": "o",
+      "type": "box",
+      "x": 500,
+      "y": 150,
+      "w": 110,
+      "h": 70,
+      "label": "run",
+      "color": "teal"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "An if gate accepts only a bool.",
+      "code": "if pending { }",
+      "v": {
+        "x": 90,
+        "y": 150,
+        "w": 100,
+        "h": 70,
+        "label": "1",
+        "color": "orange",
+        "show": 1
+      },
+      "g": {
+        "x": 300,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "if",
+        "color": "yellow",
+        "show": 1
+      },
+      "o": {
+        "x": 500,
+        "y": 150,
+        "w": 110,
+        "h": 70,
+        "label": "run",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "A number is not treated as true.",
+      "code": "if 1 { } // error[E0308]",
+      "v": {
+        "x": 200,
+        "y": 150,
+        "w": 100,
+        "h": 70,
+        "label": "1",
+        "color": "red",
+        "show": 1,
+        "fx": "shake"
+      },
+      "g": {
+        "x": 300,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "if",
+        "color": "red",
+        "show": 1
+      },
+      "o": {
+        "x": 500,
+        "y": 150,
+        "w": 110,
+        "h": 70,
+        "label": "run",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "expected bool, found integer",
+        "color": "red",
+        "show": 1
+      }
+    },
+    {
+      "caption": "Ask a yes or no question instead.",
+      "code": "if pending > 0 { }",
+      "v": {
+        "x": 190,
+        "y": 150,
+        "w": 100,
+        "h": 70,
+        "label": "true",
+        "color": "teal",
+        "show": 1
+      },
+      "g": {
+        "x": 300,
+        "y": 140,
+        "w": 100,
+        "h": 60,
+        "label": "if",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "o": {
+        "x": 500,
+        "y": 150,
+        "w": 110,
+        "h": 70,
+        "label": "run",
+        "color": "teal",
+        "show": 1,
+        "fx": "pulse"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "a real bool passes",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

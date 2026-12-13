@@ -1,0 +1,258 @@
+{
+  "title": "Say what you want at the limit",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "v",
+      "type": "box",
+      "x": 300,
+      "y": 100,
+      "w": 160,
+      "h": 60,
+      "label": "255u8 + 1",
+      "color": "yellow"
+    },
+    {
+      "id": "a",
+      "type": "box",
+      "x": 100,
+      "y": 220,
+      "w": 150,
+      "h": 70,
+      "label": "checked",
+      "color": "teal"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 300,
+      "y": 220,
+      "w": 150,
+      "h": 70,
+      "label": "wrapping",
+      "color": "teal"
+    },
+    {
+      "id": "c",
+      "type": "box",
+      "x": 500,
+      "y": 220,
+      "w": 150,
+      "h": 70,
+      "label": "saturating",
+      "color": "teal"
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "One sum, three explicit methods.",
+      "code": "255u8 + 1",
+      "v": {
+        "x": 300,
+        "y": 100,
+        "w": 160,
+        "h": 60,
+        "label": "255u8 + 1",
+        "color": "yellow",
+        "show": 1
+      },
+      "a": {
+        "x": 100,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "checked",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 300,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "wrapping",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 500,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "saturating",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "checked_add returns an Option, here None.",
+      "code": "255u8.checked_add(1) // None",
+      "v": {
+        "x": 300,
+        "y": 100,
+        "w": 160,
+        "h": 60,
+        "label": "255u8 + 1",
+        "color": "yellow",
+        "show": 1
+      },
+      "a": {
+        "x": 100,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "None",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "b": {
+        "x": 300,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "wrapping",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 500,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "saturating",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "wrapping_add goes round to 0.",
+      "code": "255u8.wrapping_add(1) // 0",
+      "v": {
+        "x": 300,
+        "y": 100,
+        "w": 160,
+        "h": 60,
+        "label": "255u8 + 1",
+        "color": "yellow",
+        "show": 1
+      },
+      "a": {
+        "x": 100,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "None",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 300,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "0",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "c": {
+        "x": 500,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "saturating",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "saturating_add stops at the top.",
+      "code": "255u8.saturating_add(1) // 255",
+      "v": {
+        "x": 300,
+        "y": 100,
+        "w": 160,
+        "h": 60,
+        "label": "255u8 + 1",
+        "color": "yellow",
+        "show": 1
+      },
+      "a": {
+        "x": 100,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "None",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 300,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "0",
+        "color": "teal",
+        "show": 1
+      },
+      "c": {
+        "x": 500,
+        "y": 220,
+        "w": 150,
+        "h": 70,
+        "label": "255",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    }
+  ]
+}

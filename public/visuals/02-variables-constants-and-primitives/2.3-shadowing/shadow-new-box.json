@@ -1,0 +1,172 @@
+{
+  "title": "Same name, brand new variable",
+  "viewBox": "0 0 600 300",
+  "actors": [
+    {
+      "id": "name",
+      "type": "tag",
+      "x": 90,
+      "y": 150,
+      "w": 130,
+      "h": 56,
+      "label": "input",
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "type": "box",
+      "x": 280,
+      "y": 150,
+      "w": 120,
+      "h": 80,
+      "label": "\"42\"",
+      "color": "teal"
+    },
+    {
+      "id": "b",
+      "type": "box",
+      "x": 460,
+      "y": 150,
+      "w": 120,
+      "h": 80,
+      "label": "42",
+      "color": "teal",
+      "hidden": true
+    },
+    {
+      "id": "n",
+      "type": "note",
+      "x": 300,
+      "y": 35,
+      "w": 100,
+      "h": 60,
+      "label": "",
+      "color": "yellow",
+      "hidden": true
+    }
+  ],
+  "steps": [
+    {
+      "caption": "The name points to some text.",
+      "code": "let input = \"42\";",
+      "name": {
+        "x": 90,
+        "y": 150,
+        "w": 130,
+        "h": 56,
+        "label": "input",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 280,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "\"42\"",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 460,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "42",
+        "color": "teal",
+        "show": 0
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "",
+        "color": "yellow",
+        "show": 0
+      }
+    },
+    {
+      "caption": "A second let makes a new variable, and the type may change.",
+      "code": "let input: i32 = input.parse().unwrap();",
+      "name": {
+        "x": 90,
+        "y": 150,
+        "w": 130,
+        "h": 56,
+        "label": "input",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 280,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "\"42\"",
+        "color": "teal",
+        "show": 1
+      },
+      "b": {
+        "x": 460,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "42",
+        "color": "teal",
+        "show": 1,
+        "fx": "hop"
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "text in, number out",
+        "color": "yellow",
+        "show": 1
+      }
+    },
+    {
+      "caption": "The name now means the new one. It is immutable again.",
+      "code": "// input is 42",
+      "name": {
+        "x": 370,
+        "y": 240,
+        "w": 130,
+        "h": 56,
+        "label": "input",
+        "color": "orange",
+        "show": 1
+      },
+      "a": {
+        "x": 280,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "\"42\"",
+        "color": "muted",
+        "show": 1,
+        "fx": "ghost"
+      },
+      "b": {
+        "x": 460,
+        "y": 150,
+        "w": 120,
+        "h": 80,
+        "label": "42",
+        "color": "teal",
+        "show": 1
+      },
+      "n": {
+        "x": 300,
+        "y": 35,
+        "w": 100,
+        "h": 60,
+        "label": "old one is hidden by name",
+        "color": "teal",
+        "show": 1
+      }
+    }
+  ]
+}

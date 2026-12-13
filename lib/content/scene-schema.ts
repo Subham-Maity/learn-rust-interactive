@@ -29,6 +29,8 @@ export const SceneActorType = z.enum([
   'bug',
   'arrow',
   'person',
+  'lock',
+  'tag',
 ]);
 export type SceneActorType = z.infer<typeof SceneActorType>;
 
@@ -67,7 +69,7 @@ export const SceneActorOverrideSchema = z.object({
   show: z.union([z.literal(0), z.literal(1), z.boolean()]).optional(),
   label: z.string().optional(),
   color: SceneActorColor.optional(),
-  mood: z.enum(['ok', 'sad', 'flat']).optional(),
+  mood: z.enum(['ok', 'sad', 'flat', 'open']).optional(),
   form: z.enum(['code', 'binary']).optional(),
   pose: z.enum(['go', 'stop']).optional(),
   busy: z.union([z.literal(0), z.literal(1), z.boolean()]).optional(),
