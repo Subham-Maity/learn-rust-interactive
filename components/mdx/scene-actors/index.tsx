@@ -1,13 +1,42 @@
 import type { SceneActor } from '@/lib/content/scene-schema';
 
+function MultiLineText({
+  text,
+  y = 0,
+  lineHeight = 24,
+  className,
+}: {
+  text: string;
+  y?: number;
+  lineHeight?: number;
+  className?: string;
+}) {
+  const lines = text.split('~');
+  const startY = y - ((lines.length - 1) * lineHeight) / 2;
+  return (
+    <text y={startY} className={className}>
+      {lines.map((line, idx) => (
+        <tspan key={idx} x={0} dy={idx === 0 ? 0 : lineHeight}>
+          {line}
+        </tspan>
+      ))}
+    </text>
+  );
+}
+
 export function ActorSprite({
   actor,
   filterId,
+  labelOverride,
 }: {
   actor: SceneActor;
   filterId: string;
+  labelOverride?: string;
 }) {
   const filter = `url(#${filterId})`;
+  const label = labelOverride ?? actor.label;
+  const w = actor.w ?? 100;
+  const h = actor.h ?? 60;
 
   switch (actor.type) {
     case 'guard':
@@ -26,7 +55,7 @@ export function ActorSprite({
               <path d="M0 -90L-30 -118" />
             </g>
           </g>
-          <text y={30}>{actor.label}</text>
+          <text y={30}>{label}</text>
         </>
       );
 
@@ -45,7 +74,7 @@ export function ActorSprite({
               <path d="M17 -50V-14M-1 -32H35" />
             </g>
           </g>
-          <text y={30}>{actor.label}</text>
+          <text y={30}>{label}</text>
         </>
       );
 
@@ -56,7 +85,7 @@ export function ActorSprite({
             <rect x={-48} y={-50} width={96} height={50} rx={6} />
             <path d="M-62 -38H-48M-62 -25H-48M-62 -12H-48M48 -38H62M48 -25H62M48 -12H62" />
           </g>
-          <text y={30}>{actor.label}</text>
+          <text y={30}>{label}</text>
         </>
       );
 
@@ -71,6 +100,7 @@ export function ActorSprite({
               <path className="scene-eye" d="M-11 -74h.1M9 -74h.1" />
               <path className="m-ok" d="M-10 -62Q-1 -52 8 -62" />
               <path className="m-sad" d="M-10 -56Q-1 -66 8 -56" />
+              <path className="m-flat" d="M-10 -59H8" />
             </g>
             <g className="form-binary">
               <rect x={-32} y={-84} width={64} height={62} rx={8} />
@@ -79,7 +109,7 @@ export function ActorSprite({
             </g>
           </g>
           <text className="form-code" y={30}>
-            {actor.label}
+            {label}
           </text>
           <text className="form-binary" y={-30}>
             1010
@@ -88,6 +118,16 @@ export function ActorSprite({
       );
 
     case 'box':
+      if (actor.w !== undefined || actor.h !== undefined) {
+        return (
+          <>
+            <g className="scene-ink" filter={filter}>
+              <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={8} />
+            </g>
+            <MultiLineText text={label} y={6} />
+          </>
+        );
+      }
       return (
         <>
           <g className="scene-ink" filter={filter}>
@@ -99,7 +139,7 @@ export function ActorSprite({
           <text className="s-freed" y={-30}>
             freed
           </text>
-          <text y={30}>{actor.label}</text>
+          <text y={30}>{label}</text>
         </>
       );
 
@@ -111,7 +151,7 @@ export function ActorSprite({
             <path d="M0 -103V-45L-18 0M0 -45L18 0M0 -88L28 -70M0 -80L22 -58M12 -92L52 -12M52 -12L38 0M52 -12L52 2M52 -12L66 -2M-8 -116Q0 -111 8 -116" />
             <path className="scene-eye" d="M-8 -128h.1M8 -128h.1" />
           </g>
-          <text y={30}>{actor.label}</text>
+          <text y={30}>{label}</text>
         </>
       );
 
@@ -125,21 +165,148 @@ export function ActorSprite({
               d="M-14 -130C14 -130 -6 -76 18 -65C-6 -54 14 0 -14 0"
             />
           </g>
-          <text y={30}>{actor.label}</text>
+          <text y={30}>{label}</text>
         </>
       );
 
     case 'note': {
-      const w = actor.label.length * 12 + 24;
+      const lines = label.split('~');
+      const maxChars = Math.max(...lines.map((l) => l.length), 4);
+      const nw = actor.w ?? maxChars * 12 + 24;
+      const nh = actor.h ?? (lines.length > 1 ? lines.length * 26 + 16 : 40);
       return (
         <>
           <g className="scene-ink" filter={filter}>
-            <rect x={-w / 2} y={-20} width={w} height={40} rx={10} />
+            <rect x={-nw / 2} y={-nh / 2} width={nw} height={nh} rx={10} />
           </g>
-          <text y={8}>{actor.label}</text>
+          <MultiLineText text={label} y={7} />
         </>
       );
     }
+
+    case 'file': {
+      const fw = actor.w ?? 64;
+      const fh = actor.h ?? 78;
+      const fold = 16;
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <path
+              d={`M${-fw / 2} ${-fh / 2}H${fw / 2 - fold}L${fw / 2} ${-fh / 2 + fold}V${fh / 2}H${-fw / 2}ZM${fw / 2 - fold} ${-fh / 2}V${-fh / 2 + fold}H${fw / 2}`}
+            />
+            <path d={`M${-fw / 4} -4H${fw / 4}M${-fw / 4} 10H${fw / 6}`} />
+          </g>
+          <MultiLineText text={label} y={fh / 2 + 22} />
+        </>
+      );
+    }
+
+    case 'term': {
+      const tw = actor.w ?? 160;
+      const th = actor.h ?? 90;
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <rect x={-tw / 2} y={-th / 2} width={tw} height={th} rx={8} />
+            <path d={`M${-tw / 2} ${-th / 2 + 22}H${tw / 2}`} />
+          </g>
+          <MultiLineText text={label} y={14} />
+        </>
+      );
+    }
+
+    case 'folder': {
+      const dw = actor.w ?? 96;
+      const dh = actor.h ?? 70;
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <path
+              d={`M${-dw / 2} ${-dh / 2}H${-dw / 6}L0 ${-dh / 2 + 12}H${dw / 2}V${dh / 2}H${-dw / 2}Z`}
+            />
+          </g>
+          <MultiLineText text={label} y={8} />
+        </>
+      );
+    }
+
+    case 'gear': {
+      const r = Math.min(w, h) / 2 || 28;
+      return (
+        <>
+          <g className="scene-ink scene-gear-spin" filter={filter}>
+            <circle cx={0} cy={0} r={r} />
+            <circle cx={0} cy={0} r={r * 0.35} />
+            <path
+              d={`M0 ${-r - 6}V${r + 6}M${-r - 6} 0H${r + 6}M${-r * 0.75} ${-r * 0.75}L${r * 0.75} ${r * 0.75}M${r * 0.75} ${-r * 0.75}L${-r * 0.75} ${r * 0.75}`}
+            />
+          </g>
+          <MultiLineText text={label} y={r + 28} />
+        </>
+      );
+    }
+
+    case 'shield':
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <path d="M0 -42L34 -28V4C34 26 16 40 0 46C-16 40 -34 26 -34 4V-28Z" />
+          </g>
+          <MultiLineText text={label} y={6} />
+        </>
+      );
+
+    case 'bug':
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <ellipse cx={0} cy={0} rx={22} ry={28} />
+            <path d="M-22 -10L-36 -18M-22 0H-38M-22 10L-36 18M22 -10L36 -18M22 0H38M22 10L36 18M-8 -28L-14 -40M8 -28L14 -40" />
+            <path className="scene-eye" d="M-7 -12h.1M7 -12h.1" />
+          </g>
+          <MultiLineText text={label} y={48} />
+        </>
+      );
+
+    case 'arrow': {
+      const dx = actor.w ?? 60;
+      const dy = actor.h ?? 0;
+      const len = Math.hypot(dx, dy) || 1;
+      const ux = dx / len;
+      const uy = dy / len;
+      const px = -uy;
+      const py = ux;
+      const tipX = dx;
+      const tipY = dy;
+      const back = 12;
+      const wing = 7;
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <path d={`M0 0L${tipX} ${tipY}`} />
+            <path
+              fill="none"
+              d={`M${tipX - ux * back + px * wing} ${tipY - uy * back + py * wing}L${tipX} ${tipY}L${tipX - ux * back - px * wing} ${tipY - uy * back - py * wing}`}
+            />
+          </g>
+          {label ? <MultiLineText text={label} y={dy / 2 - 14} /> : null}
+        </>
+      );
+    }
+
+    case 'person':
+      return (
+        <>
+          <g className="scene-ink" filter={filter}>
+            <circle cx={0} cy={-44} r={18} />
+            <path d="M0 -26V14L-14 44M0 14L14 44M-22 -12H22" />
+            <path className="scene-eye" d="M-6 -47h.1M6 -47h.1" />
+            <path className="m-ok" d="M-7 -37Q0 -31 7 -37" />
+            <path className="m-sad" d="M-7 -34Q0 -40 7 -34" />
+            <path className="m-flat" d="M-7 -36H7" />
+          </g>
+          <MultiLineText text={label} y={66} />
+        </>
+      );
   }
 }
-

@@ -2,7 +2,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { TopicFrontmatter, BossFrontmatter, PhaseFrontmatter } from './schema';
-import { SceneDataSchema, findOutOfBoundsActors } from './scene-schema';
+import {
+  MAX_SCENES_PER_TOPIC,
+  SceneDataSchema,
+  findOutOfBoundsActors,
+} from './scene-schema';
 import { extractIdsFromMdx } from './loader';
 import { getAllPhases } from '@/lib/curriculum/selectors';
 
@@ -200,11 +204,11 @@ export function validateContentTree(options: {
           });
         }
       }
-      if (sceneCount > 2) {
+      if (sceneCount > MAX_SCENES_PER_TOPIC) {
         issues.push({
           file: relPath,
           rule: 'scene-max-count',
-          message: `Topic has ${sceneCount} <Scene> blocks; maximum 2 allowed per topic`,
+          message: `Topic has ${sceneCount} <Scene> blocks; maximum ${MAX_SCENES_PER_TOPIC} allowed per topic`,
         });
       }
 

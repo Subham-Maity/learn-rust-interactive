@@ -16,4 +16,3 @@ export function Scene({ src }: { src: string }) {
 
   return <ScenePlayer scene={parsed} />;
 }
-

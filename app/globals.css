@@ -190,6 +190,7 @@ code {
   --scene-red: #ff6b6b;
   --scene-yellow: #f2b84b;
   --scene-grey: #8d97a5;
+  --scene-muted: #6b7280;
 }
 .scene-svg {
   font-family: var(--font-patrick-hand), "Patrick Hand", "Comic Sans MS", cursive;
@@ -236,10 +237,35 @@ code {
 [data-form="code"] .form-binary,
 [data-form="binary"] .form-code,
 [data-mood="ok"] .m-sad,
+[data-mood="ok"] .m-flat,
 [data-mood="sad"] .m-ok,
+[data-mood="sad"] .m-flat,
+[data-mood="flat"] .m-ok,
+[data-mood="flat"] .m-sad,
 [data-pose="go"] .pose-stop,
 [data-pose="stop"] .pose-go {
   display: none;
+}
+.scene-paused * {
+  animation-play-state: paused !important;
+}
+.scene-fx-shake { animation: scene-shake 0.45s ease-in-out 2; }
+.scene-fx-hop { animation: scene-hop 0.5s ease-in-out 2; }
+.scene-fx-pulse { animation: scene-pulse 1s ease-in-out infinite; }
+.scene-fx-spin .scene-gear-spin { animation: scene-spin 1.8s linear infinite; }
+.scene-fx-ghost { opacity: 0.45 !important; }
+@keyframes scene-shake {
+  0%, 100% { margin-left: 0; }
+  25% { margin-left: -6px; }
+  75% { margin-left: 6px; }
+}
+@keyframes scene-hop {
+  0%, 100% { margin-top: 0; }
+  50% { margin-top: -10px; }
+}
+@keyframes scene-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
 }
 [data-state="full"] .s-freed,
 [data-state="freed"] .s-full {
