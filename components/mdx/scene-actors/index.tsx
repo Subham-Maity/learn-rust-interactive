@@ -172,8 +172,8 @@ export function ActorSprite({
     case 'note': {
       const lines = label.split('~');
       const maxChars = Math.max(...lines.map((l) => l.length), 4);
-      const nw = actor.w ?? maxChars * 12 + 24;
-      const nh = actor.h ?? (lines.length > 1 ? lines.length * 26 + 16 : 40);
+      const nw = Math.max(actor.w ?? 0, maxChars * 12 + 24);
+      const nh = Math.max(actor.h ?? 0, lines.length > 1 ? lines.length * 26 + 16 : 40);
       return (
         <>
           <g className="scene-ink" filter={filter}>
